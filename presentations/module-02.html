@@ -20,6 +20,22 @@
 .sync-r.pulse{animation:syncPulse 1.5s ease}
 @keyframes syncPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,110,158,0)}35%{box-shadow:0 0 0 6px rgba(29,110,158,.5)}}
 @media (prefers-reduced-motion:reduce){.sync-dim .sync-base,.sync-build .sync-base{filter:none;opacity:1}.sync-r{display:none}.sync-r.pulse{animation:none}}
+
+/* ---- mobile reflow for dense slides (WCAG 1.4.10 reflow) ---- */
+@media (max-width:700px){
+  .nslide{aspect-ratio:auto !important;height:auto !important;min-height:72vw !important;overflow:visible !important;width:100% !important}
+  .nslide .stitle{position:static !important;padding:7% 4.5% 2% !important;display:block !important}
+  .nslide [style*="position:absolute;inset:0"]{position:static !important;padding:4% 4.5% 6% !important}
+  .nslide [style*="position:absolute;left:4.5%"]{position:static !important;margin:10px 4.5% 6% !important}
+  .nslide .scene{position:static !important;padding:6% 6% 8% !important}
+  .nslide .wraprow{flex-wrap:wrap !important}
+  .nslide .wraprow>*{flex:1 1 46% !important;min-width:46% !important}
+  .nslide .wraprow svg{max-width:64px !important}
+  .nslide .takegrid{grid-template-columns:1fr 1fr !important;grid-template-rows:none !important}
+  .nslide .stackrow{flex-direction:column !important;position:static !important;padding:4% 4.5% 6% !important}
+  .nslide .stackrow>div{flex:0 0 auto !important}
+  .nslide .segbot{display:none}
+}
 </style>
 <style>
 /* ===== native video-style slides ===== */
@@ -145,15 +161,15 @@
 </header>
 
 <main class="stage" id="stage" aria-label="Lecture slides: Foundations of Global Migration">
-<section class="slide nslide cover dk" id="s1" data-kind="cover" data-audio="audio/module-02/slide-01.mp3">
+<section class="slide nslide cover" id="s1" data-kind="cover" data-audio="audio/module-02/slide-01.mp3">
 <div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
 <h2 class="sr-only">Migration Data and Global Trends</h2>
-<div class="scene" style="gap:3%">
-  <img class="lockup" src="../assets/img/RMCH_Horizontal_White_web.png" alt="Refugees and Migrants in Our Common Home">
-  <div class="lbl" style="color:#9DC7E8;letter-spacing:.16em;font-weight:700;font-size:clamp(11px,1.5cqw,17px)">GLOBAL MIGRATION 101 · FOUNDATIONS</div>
-  <h1 class="cover-title" style="color:#fff">Migration Data and<br>Global Trends</h1>
-  <p class="cover-sub tv rise" data-t="21.8" style="color:#9DC7E8">Who counts migrants, what gets missed,<br>and how do numbers shape policies and politics?</p>
-  <div class="lbl tv rise" data-t="26.0" style="color:#7FA8C9">Statistics updated December 2026 · UN DESA · UNHCR Global Trends · IOM World Migration Report · World Bank</div>
+<div class="scene">
+  <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
+  <h1 class="cover-title">Migration Data and<br>Global Trends</h1>
+  <p class="cover-sub tv rise" data-t="21.8">Who counts migrants, what gets missed,<br>and how do numbers shape policies and politics?</p>
+  <div class="lbl tv rise" data-t="26.0" style="text-align:center">Statistics updated December 2026 · UN DESA · UNHCR Global Trends · IOM World Migration Report · World Bank</div>
+  <div class="lbl" style="letter-spacing:.14em;font-weight:600">GLOBAL MIGRATION 101 · FOUNDATIONS</div>
 </div>
 <aside class="slide-notes print-notes" hidden>
 <h3>Narration transcript</h3><p>Migration generates enormous quantities of data — and yet some of the most important facts about who moves, why, and with what consequences remain stubbornly unmeasured. This module introduces the major data producers and their methods, maps the known gaps, and asks three questions that run through everything that follows: who counts migrants, what gets missed — and how do numbers shape policies and politics?</p>
@@ -321,27 +337,28 @@
 <section class="slide nslide dk" id="s5" data-kind="concept" data-audio="audio/module-02/slide-05.mp3">
 <div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
 <h2 class="stitle" style="color:#fff">The Shadows: Five Critical Data Blind Spots</h2>
-<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:11% 4% 6%">
-  <div style="flex:1 1 auto;display:flex;gap:2.5%;align-items:stretch;padding-bottom:1%">
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0">
-      <div style="width:78%;flex:1;border-radius:10px;background:radial-gradient(ellipse at 50% 42%, rgba(185,207,222,.55), rgba(185,207,222,.14) 62%, rgba(185,207,222,.05));"></div>
-      <div class="tv rise" data-t="8.1" style="text-align:center;margin-top:4%"><div style="font:800 clamp(11px,1.6cqw,18px) Montserrat,Arial;color:#fff">Undocumented</div><div style="font:600 clamp(9px,1.2cqw,13px) Inter,Arial;color:#B9CFDE;margin-top:3px">~35–40M — residual estimates, huge uncertainty</div></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:11% 4% 5.5%;gap:2%">
+  <div class="tv rise" data-t="0.5" data-tend="8.1" style="position:absolute;left:10%;right:10%;top:42%;text-align:center;font:600 italic clamp(13px,2cqw,24px) Inter,Arial;color:#B9CFDE">Every data system has a boundary — the people outside it are statistically invisible.</div>
+  <div class="wraprow" style="flex:1 1 auto;display:flex;gap:2%;align-items:stretch">
+    <div class="tv rise" data-t="8.1" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #65B4E5;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #65B4E566)" aria-hidden="true"><g fill="#65B4E5" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Undocumented</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">~35–40M — residual estimates, huge uncertainty</div></div>
     </div>
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0">
-      <div style="width:78%;flex:1;border-radius:10px;background:radial-gradient(ellipse at 50% 42%, rgba(185,207,222,.55), rgba(185,207,222,.14) 62%, rgba(185,207,222,.05));"></div>
-      <div class="tv rise" data-t="24.0" style="text-align:center;margin-top:4%"><div style="font:800 clamp(11px,1.6cqw,18px) Montserrat,Arial;color:#fff">Children</div><div style="font:600 clamp(9px,1.2cqw,13px) Inter,Arial;color:#B9CFDE;margin-top:3px">≈49M displaced by conflict &amp; violence (end-2024) — unaccompanied data patchy</div></div>
+    <div class="tv rise" data-t="24.0" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #8EC152;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #8EC15266)" aria-hidden="true"><g fill="#8EC152" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Children</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">≈49M displaced by conflict &amp; violence (end-2024) — unaccompanied data patchy</div></div>
     </div>
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0">
-      <div style="width:78%;flex:1;border-radius:10px;background:radial-gradient(ellipse at 50% 42%, rgba(185,207,222,.55), rgba(185,207,222,.14) 62%, rgba(185,207,222,.05));"></div>
-      <div class="tv rise" data-t="38.7" style="text-align:center;margin-top:4%"><div style="font:800 clamp(11px,1.6cqw,18px) Montserrat,Arial;color:#fff">Disabilities</div><div style="font:600 clamp(9px,1.2cqw,13px) Inter,Arial;color:#B9CFDE;margin-top:3px">almost entirely absent from statistics</div></div>
+    <div class="tv rise" data-t="38.7" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #EC7006;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #EC700666)" aria-hidden="true"><g fill="#EC7006" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Disabilities</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">almost entirely absent from statistics</div></div>
     </div>
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0">
-      <div style="width:78%;flex:1;border-radius:10px;background:radial-gradient(ellipse at 50% 42%, rgba(185,207,222,.55), rgba(185,207,222,.14) 62%, rgba(185,207,222,.05));"></div>
-      <div class="tv rise" data-t="48.6" style="text-align:center;margin-top:4%"><div style="font:800 clamp(11px,1.6cqw,18px) Montserrat,Arial;color:#fff">Short-term / Circular</div><div style="font:600 clamp(9px,1.2cqw,13px) Inter,Arial;color:#B9CFDE;margin-top:3px">below the one-year threshold</div></div>
+    <div class="tv rise" data-t="48.6" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #F7A803;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #F7A80366)" aria-hidden="true"><g fill="#F7A803" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Short-term / Circular</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">below the one-year threshold</div></div>
     </div>
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0">
-      <div style="width:78%;flex:1;border-radius:10px;background:radial-gradient(ellipse at 50% 42%, rgba(185,207,222,.55), rgba(185,207,222,.14) 62%, rgba(185,207,222,.05));"></div>
-      <div class="tv rise" data-t="64.2" style="text-align:center;margin-top:4%"><div style="font:800 clamp(11px,1.6cqw,18px) Montserrat,Arial;color:#fff">Nomadic</div><div style="font:600 clamp(9px,1.2cqw,13px) Inter,Arial;color:#B9CFDE;margin-top:3px">outside sedentary census frames</div></div>
+    <div class="tv rise" data-t="64.2" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #B47AB3;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #B47AB366)" aria-hidden="true"><g fill="#B47AB3" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Nomadic</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">outside sedentary census frames</div></div>
     </div>
   </div>
   <div class="tv rise" data-t="70.7" style="background:#fff;border-radius:6px;padding:1.2% 2.5%;text-align:center;font:800 clamp(13px,1.95cqw,22px) Montserrat,Arial;color:var(--navy)">If a population is not counted, it is not funded, not protected, and not represented.</div>
@@ -514,7 +531,7 @@
     </div>
     <div class="tv rise" data-t="24.4" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
       <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--navy)">Top receivers, 2024</div>
-      <div style="font:600 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--gray);line-height:1.6">India <b>$129B</b> · Mexico <b>$68B</b> · China <b>$48B</b> · Philippines <b>$40B</b> · Pakistan <b>$33B</b><br><span style="color:#8a939b">World Bank, December 2024 estimates</span></div>
+      <div style="font:600 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--gray);line-height:1.6">India <b>$129B</b> · Mexico <b>$68B</b> · China <b>$48B</b> · Philippines <b>$40B</b> · Pakistan <b>$33B</b><br><span style="color:#5d6a73">World Bank, December 2024 estimates</span></div>
     </div>
   </div>
   <div style="display:flex;gap:2%;flex:1 1 auto">
@@ -553,7 +570,7 @@
   <div class="tv rise" data-t="5.5" style="background:#fff;border:2.5px solid var(--blue);border-radius:12px;box-shadow:0 6px 22px rgba(7,63,100,.12);padding:1.2% 2.4%;text-align:center">
     <div style="font:800 clamp(12px,1.8cqw,21px) Montserrat,Arial;color:var(--navy)"><span style="color:var(--orange)">The task:</span> working individually or in groups as migration <b>analysts and fact-checkers</b>, produce a 3–4-page <i>Migration Data &amp; Public Narratives Brief</i> for a professional audience of your choice.</div>
   </div>
-  <div style="display:flex;gap:1.6%;flex:1 1 auto">
+  <div class="wraprow" style="display:flex;gap:1.6%;flex:1 1 auto">
     <div class="tv rise" data-t="17.1" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.1% 1.8%;display:flex;flex-direction:column;justify-content:center">
       <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:var(--blue)">The evidence</div>
       <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Select a migration policy or phenomenon · use <b>at least two credible data sources</b> · identify 2–3 significant trends with <b>original charts or tables</b>.</div>
@@ -594,7 +611,7 @@
 <div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
 <h2 class="stitle">Is Migration Globalizing? A Critical Look at Trends</h2>
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5%;gap:1.2%">
-  <div style="display:flex;gap:1.8%;flex:1 1 auto">
+  <div class="wraprow" style="display:flex;gap:1.8%;flex:1 1 auto">
     <div class="tv rise" data-t="6.8" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center;text-align:center">
       <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:var(--blue)">Define "globalizing"</div>
       <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">More migrants? More destinations? Stronger connections between countries?</div>
@@ -608,7 +625,7 @@
       <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Patterns vary across regions, countries, and historical periods.</div>
     </div>
   </div>
-  <div style="display:flex;gap:1.8%;flex:1 1 auto">
+  <div class="wraprow" style="display:flex;gap:1.8%;flex:1 1 auto">
     <div class="tv rise" data-t="41.7" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center;text-align:center">
       <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:var(--purple)">Examine regional connections</div>
       <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Movement between nearby countries remains central to international migration.</div>
@@ -636,7 +653,7 @@
 <section class="slide nslide" id="s13" data-kind="case" data-audio="audio/module-02/slide-13.mp3">
 <div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
 <h2 class="stitle">Weaponizing Math: The Brexit Case Study</h2>
-<div style="position:absolute;inset:0;display:flex;gap:3%;padding:11% 4.5% 6%">
+<div class="stackrow" style="position:absolute;inset:0;display:flex;gap:3%;padding:11% 4.5% 6%">
   <div style="flex:0 0 46%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%">
     <svg viewBox="0 0 380 150" style="width:96%" aria-hidden="true">
       <rect x="14" y="24" width="300" height="86" rx="14" fill="#C63D2F"/>
@@ -691,7 +708,7 @@
 <div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
 <h2 class="stitle">Takeaways: Reading Migration Data Critically</h2>
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5%;gap:1.3%">
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.3% 1.6%;flex:1 1 auto">
+  <div class="takegrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.3% 1.6%;flex:1 1 auto">
     <div class="tv rise" data-t="3.4" style="background:#F2F6F9;border-top:5px solid var(--blue);border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center">
       <div style="font:800 clamp(11px,1.5cqw,18px) Montserrat,Arial;color:var(--navy)">Distinguish migration from displacement</div>
       <div style="font:600 clamp(9.5px,1.3cqw,14.5px) Inter,Arial;color:var(--gray)"><b>304M</b> international migrants (2024) vs. <b>117.8M</b> forcibly displaced (end-2025) — different populations, different data systems.</div>
