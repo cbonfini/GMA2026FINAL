@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 12 Presentation · Media, Narratives, and Representation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#052C47;font-family:Inter,system-ui,sans-serif}
+.segbar{position:fixed;top:0;left:0;right:0;height:10px;display:flex;z-index:5}.segbar i{display:block;height:100%}
+.sg{background:#8EC152;width:22%}.sb{background:#348DBC;width:34%}.so{background:#EC7006;width:13%}.sy{background:#F7A803;width:9%}.sp{background:#B47AB3;width:10%}.ss{flex:1;background:#65B4E5}
+.stage{position:fixed;inset:10px 0 64px 0;display:flex;align-items:center;justify-content:center}
+.stage img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.bar{position:fixed;left:0;right:0;bottom:0;height:64px;background:#073F64;display:flex;align-items:center;gap:14px;padding:0 18px;color:#BEE3F8}
+.bar .lbl{font:700 14px Montserrat;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{background:#348DBC;border:none;color:#fff;font:700 15px Inter;border-radius:8px;padding:9px 16px;cursor:pointer}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar .counter{font:600 14px Inter;min-width:64px;text-align:center}
+.bar .aud{margin-left:auto;display:flex;align-items:center;gap:10px;font:600 12.5px Inter}
+.bar .toggle{background:#0d4f7d}
+.bar .toggle.on{background:#8EC152;color:#073F64}
+</style></head><body>
+<div class="segbar"><i class="sg"></i><i class="sb"></i><i class="so"></i><i class="sy"></i><i class="sp"></i><i class="ss"></i></div>
+<div class="stage"><img id="slide" src="img/module-12/slide-01.png" alt="Slide 1"></div>
+<div class="bar">
+<span class="lbl">Module 12 · Media, Narratives, and Representation</span>
+<button id="prev">&#8592; Prev</button>
+<span class="counter" id="ctr">1 / 17</span>
+<button id="next">Next &#8594;</button>
+<span class="aud">
+<button id="play" class="toggle">&#9654; Narration</button>
+<button id="auto" class="toggle">Auto-advance: off</button>
+</span>
+</div>
+<audio id="narr"></audio>
+<script>
+(function(){
+var N=17, NARR=14, i=1, auto=false, playing=false;
+var img=document.getElementById('slide'), ctr=document.getElementById('ctr'),
+    a=document.getElementById('narr'), bPlay=document.getElementById('play'),
+    bAuto=document.getElementById('auto');
+function pad(n){return (n<10?'0':'')+n}
+function show(n, keepPlay){
+  i=Math.max(1,Math.min(N,n));
+  img.src='img/module-12/slide-'+pad(i)+'.png'; img.alt='Slide '+i;
+  ctr.textContent=i+' / '+N;
+  document.getElementById('prev').disabled=(i===1);
+  document.getElementById('next').disabled=(i===N);
+  a.pause();
+  if(i<=NARR){ a.src='../audio/module-12/slide-'+pad(i)+'.mp3';
+    bPlay.disabled=false;
+    if(keepPlay&&playing){a.play().catch(function(){});} else {playing=false;bPlay.textContent='\u25B6 Narration';bPlay.classList.remove('on');}
+    if(keepPlay&&playing){bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}
+  } else { a.removeAttribute('src'); bPlay.disabled=true; playing=false; bPlay.textContent='\u25B6 Narration'; bPlay.classList.remove('on'); }
+}
+document.getElementById('prev').onclick=function(){show(i-1,true)};
+document.getElementById('next').onclick=function(){show(i+1,true)};
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key===' ')show(i+1,true);
+  if(e.key==='ArrowLeft')show(i-1,true);
+});
+bPlay.onclick=function(){
+  if(playing){a.pause();playing=false;bPlay.textContent='\u25B6 Narration';bPlay.classList.remove('on');}
+  else{a.play().then(function(){playing=true;bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}).catch(function(){});}
+};
+bAuto.onclick=function(){auto=!auto;bAuto.textContent='Auto-advance: '+(auto?'on':'off');bAuto.classList.toggle('on',auto);};
+a.addEventListener('ended',function(){ if(auto&&i<N){show(i+1,false); if(i<=NARR){a.play().then(function(){playing=true;bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}).catch(function(){});} } });
+show(1,false);
+})();
+</script></body></html>

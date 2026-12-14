@@ -1,0 +1,14 @@
+.guided-builder{margin:25px 0;padding:24px;background:#fff8df;border-left:8px solid #f7a803}
+.guided-builder h3{margin:0;color:#23698e;font-size:22px}
+.guided-builder>p{margin:7px 0 20px;color:#50504c;line-height:1.45}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.choice-grid label{font-size:13px;font-weight:700}
+.choice-grid select{display:block;width:100%;min-height:48px;margin-top:7px;padding:9px;border:2px solid #50504c;background:#fff;color:#383834;font:inherit}
+.claim-builder{margin:20px 0 0;padding:17px;background:#d6ecf9;border-top:6px solid #7d4d7c}
+.claim-builder b{display:block;color:#23698e;margin-bottom:6px}
+.claim-builder p{margin:0;line-height:1.5}
+.choice-summary{grid-column:1/-1;border-top-color:#f7a803!important}
+.choice-summary dl{display:grid;grid-template-columns:150px 1fr;gap:7px 12px;margin:0}
+.choice-summary dt{font-weight:700;color:#23698e}.choice-summary dd{margin:0}
+@media(max-width:800px){.choice-grid{grid-template-columns:1fr}.choice-summary dl{grid-template-columns:1fr}.choice-summary dd{margin-bottom:8px}}
+@media print{.guided-builder{break-inside:avoid}}

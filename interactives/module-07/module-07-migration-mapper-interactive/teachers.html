@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers’ Area — Migration Mapper</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#328CBE;--charcoal:#4B4B46;--light-blue:#64B4E6;--green:#8CC350;--gold:#F5AA00;--orange:#F06E05;--purple:#B478B4;--wash:#F7F9FB;--line:#E3E3DE;--muted:#7C7C74;--font:'Inter',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--charcoal);line-height:1.65}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+a{color:var(--blue)}
+header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1000px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-right:auto}
+.brand b{display:block;font-size:.82rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--blue);line-height:1.2}
+.brand span span{display:block;font-size:.6rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.link{font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;text-decoration:none;color:var(--charcoal)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;padding:11px 20px;border-radius:4px;border:2px solid var(--blue);color:#fff;background:var(--blue)}
+.btn:hover{background:var(--light-blue);border-color:var(--light-blue)}
+.eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:2.4px;font-weight:700;color:var(--blue);margin:0 0 12px}
+h1{font-size:clamp(2rem,5vw,3.2rem);text-transform:uppercase;letter-spacing:1px;margin:0;font-weight:800}
+h2{font-size:1.35rem;text-transform:uppercase;letter-spacing:1.1px;margin:0 0 6px;font-weight:800}
+.rule{border:0;border-top:4px solid var(--blue);margin:20px 0 0}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.wash{background:var(--wash)}
+.lede{color:#5E5E57;max-width:68ch}
+pre{background:#2E2E2A;color:#E8E8E2;padding:16px 18px;border-radius:6px;overflow:auto;font-size:.78rem;line-height:1.6;margin:12px 0 0}
+.copy{margin-top:10px;background:none;border:1px solid var(--charcoal);color:var(--charcoal);font:700 .68rem var(--font);letter-spacing:1.6px;text-transform:uppercase;padding:7px 13px;border-radius:4px;cursor:pointer}
+.copy:hover{background:var(--charcoal);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:6px;padding:20px;background:#fff}
+.box h3{margin:0 0 6px;font-size:1rem;text-transform:uppercase;letter-spacing:.8px}
+.box p{margin:0;font-size:.88rem;color:#66665F}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:.86rem}
+th{text-align:left;background:var(--charcoal);color:#fff;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;padding:9px 12px}
+td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+td b{color:var(--charcoal)}
+.pill{display:inline-block;color:#fff;font-size:.6rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+footer{background:var(--charcoal);color:#B6B6B0;padding:40px 0;font-size:.82rem}
+footer a{color:var(--light-blue)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="index.html">
+    <img src="assets/rmch-icon.png" alt="Refugees &amp; Migrants in Our Common Home" style="height:38px;width:auto;display:block">
+    <span><b>Migration Mapper</b><span>Refugees &amp; Migrants in Our Common Home</span></span>
+  </a>
+  <a class="link" href="index.html#companion">Downloads</a>
+  <a class="btn" href="module/index.html">Open the mapper</a>
+</div></header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">For faculty</p>
+    <h1>Teachers’ Area</h1>
+    <hr class="rule">
+    <p class="lede" style="margin-top:22px">Everything needed to run Migration Mapper inside a course: embed code for the
+    four major learning management systems, the SCORM package, teaching notes, and a map of what each tag family is
+    actually asking learners to claim.</p>
+    <p style="margin-top:18px">
+      <a class="btn" href="downloads/facilitator-guide.pdf" download>Facilitator guide ↓</a>
+      <a class="btn" href="downloads/migration-mapper-scorm12.zip" download style="background:var(--charcoal);border-color:var(--charcoal)">SCORM 1.2 package ↓</a>
+    </p>
+  </div>
+</section>
+
+<section class="wash">
+  <div class="wrap">
+    <p class="eyebrow">Delivery</p>
+    <h2>Embed it in your LMS</h2>
+    <hr class="rule">
+    <p class="lede" style="margin-top:20px">Paste the snippet below into an HTML or embed block. Replace the host with
+    wherever this kit is published. Canvas, Moodle, Blackboard and Brightspace all accept the same iframe.</p>
+    <pre id="embed">&lt;iframe
+  src="https://YOUR-HOST/migration-mapper/module/index.html"
+  title="Migration Mapper"
+  width="100%"
+  height="1200"
+  style="border:2px solid #328CBE;border-radius:8px"
+  loading="lazy"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</pre>
+    <button class="copy" onclick="copyEmbed()" id="copy-btn">Copy embed code</button>
+
+    <div class="grid2">
+      <div class="box"><h3>Canvas</h3><p>Rich Content Editor → Insert → Embed → paste. Or upload the SCORM zip under Settings → Apps → SCORM.</p></div>
+      <div class="box"><h3>Moodle</h3><p>Add an activity → SCORM package → upload the zip. Grading method: completion.</p></div>
+      <div class="box"><h3>Blackboard</h3><p>Build Content → Item → HTML editor → paste the iframe, or Content Market → SCORM.</p></div>
+      <div class="box"><h3>Brightspace</h3><p>Content → Upload/Create → Create a File → source view → paste the iframe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Teaching notes</p>
+    <h2>What each tag family is asking</h2>
+    <hr class="rule">
+    <table>
+      <tr><th style="width:150px">Family</th><th>The claim a learner is making</th><th style="width:230px">Where it gets argued</th></tr>
+      <tr>
+        <td><span class="pill" style="background:#F06E05">Push</span></td>
+        <td><b>“This is what made staying untenable.”</b> A causal claim about conditions at the origin. Learners over-reach here most often, collapsing a decade of pressure into one tag.</td>
+        <td>Discussion questions 01–06; writing prompt “One line, argued”.</td>
+      </tr>
+      <tr>
+        <td><span class="pill" style="background:#8CC350">Pull</span></td>
+        <td><b>“This is what made the destination reachable.”</b> Note the difference between what drew someone and what merely permitted them — a visa is not an attraction.</td>
+        <td>Discussion questions 05–08; the decision log on worksheet page 2.</td>
+      </tr>
+      <tr>
+        <td><span class="pill" style="background:#B478B4">Reception</span></td>
+        <td><b>“This is what the receiving society did.”</b> The hardest family to tag honestly, because hospitality and hostility usually coexist and are distributed unevenly across the same arrival.</td>
+        <td>Discussion questions 09–12; worksheet page 5, “Here, now”.</td>
+      </tr>
+    </table>
+    <p class="lede" style="margin-top:28px">Two learners tagging the same historical move differently is the desired
+    outcome, not a data-quality problem. The 75-minute plan builds a contested-tag exercise around exactly this.</p>
+  </div>
+</section>
+
+<section class="wash">
+  <div class="wrap">
+    <p class="eyebrow">Known limits</p>
+    <h2>What to warn students about</h2>
+    <hr class="rule">
+    <div class="grid2">
+      <div class="box"><h3>Geocoding fails on old names</h3><p>Place names are looked up live against an open gazetteer. Historical, colonial and vernacular names often return nothing. The move still records on the timeline with its tags intact.</p></div>
+      <div class="box"><h3>The line is a straight line</h3><p>The map draws origin to destination. Waypoints, returns, detentions and years of waiting are invisible unless the learner enters them as separate legs.</p></div>
+      <div class="box"><h3>The pattern sentence is crude</h3><p>It reports the most frequent tag, nothing more. Treat it as a first draft the learner is obliged to correct — worksheet page 4 is built for this.</p></div>
+      <div class="box"><h3>Nothing is saved</h3><p>Work exists only in the open browser tab. Have learners print or export to PDF before closing. The module’s print button formats the map, timeline and reflection for submission.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  Migration Mapper · Refugees &amp; Migrants in Our Common Home ·
+  <a href="index.html">Module home</a> ·
+  <a href="https://migrationandacademia.org" target="_blank" rel="noopener">migrationandacademia.org</a>
+</div></footer>
+
+<script>
+function copyEmbed(){
+  var t=document.getElementById('embed').innerText;
+  var b=document.getElementById('copy-btn');
+  navigator.clipboard.writeText(t).then(function(){
+    b.textContent='Copied';
+    setTimeout(function(){b.textContent='Copy embed code';},1800);
+  }).catch(function(){
+    b.textContent='Select the code above and copy';
+  });
+}
+</script>
+</body>
+</html>

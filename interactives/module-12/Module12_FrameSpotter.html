@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame-spotter — Module 12: Media, Narratives, and Representation</title>
+<style>
+  :root{
+    --blue:#328CBE; --blue-d:#1F5F82; --char:#4B4B46; --lblue:#64B4E6;
+    --green:#8CC350; --green-d:#5D8A33; --gold:#F5AA00; --gold-d:#8A6100;
+    --orange:#EB6E00; --orange-d:#A34D00; --purple:#B478B4; --purple-d:#7A4A7A;
+    --muted:#7A7A75; --tint:#EDF3F9; --tintw:#F7FAFD; --rule:#D9E3EA;
+    --font:"Montserrat","Gotham",Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font); color:var(--char); background:#fff;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  .wrap{flex:1 0 auto}
+  .ribbon{display:flex;height:8px;width:100%}
+  .ribbon i{display:block;height:100%}
+  .ribbon .g{flex:30.58;background:#8EC152}
+  .ribbon .b{flex:34.91;background:#348DBC}
+  .ribbon .o{flex:11.98;background:#EC7006}
+  .ribbon .y{flex:13.01;background:#F7A803}
+  .ribbon .p{flex:9.96;background:#B47AB3}
+  .ribbon.flip i{order:0}
+  .ribbon.flip .p{order:1}.ribbon.flip .y{order:2}.ribbon.flip .o{order:3}
+  .ribbon.flip .b{order:4}.ribbon.flip .g{order:5}
+
+  .wrap{max-width:920px;margin:0 auto;padding:26px 24px 40px;width:100%}
+  .eyebrow{
+    font-size:11px;font-weight:700;color:var(--blue);
+    letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px
+  }
+  h1{font-size:27px;font-weight:700;color:var(--orange);margin:0 0 8px;line-height:1.2}
+  h2{font-size:17px;font-weight:700;color:var(--char);margin:0 0 10px}
+  .lede{font-size:14.5px;margin:0 0 22px;max-width:66ch}
+  .fine{font-size:12px;color:var(--muted)}
+
+  /* ---------- frame legend ---------- */
+  .legend{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 22px}
+  .lg{background:var(--tint);border-radius:8px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .dot{width:26px;height:26px;border-radius:50%;flex:0 0 26px;margin-top:1px}
+  .lg h3{margin:0 0 3px;font-size:14px;font-weight:700}
+  .lg p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+
+  .btn{
+    font-family:var(--font);font-size:14px;font-weight:700;color:#fff;background:var(--blue);
+    border:0;border-radius:8px;padding:12px 26px;cursor:pointer;transition:filter .15s
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:focus-visible{outline:3px solid var(--lblue);outline-offset:2px}
+  .btn.ghost{background:#fff;color:var(--blue-d);border:1.5px solid var(--rule)}
+
+  /* ---------- progress ---------- */
+  .meta{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;
+        font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .bar{height:6px;background:var(--tint);border-radius:99px;overflow:hidden;margin:0 0 24px}
+  .bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .35s ease}
+
+  /* ---------- headline card ---------- */
+  .card{background:var(--tint);border-radius:10px;padding:26px 28px;margin:0 0 20px}
+  .src{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-d);margin:0 0 10px}
+  .headline{font-size:23px;font-weight:700;line-height:1.32;margin:0;color:var(--char)}
+  .headline mark{background:#FFE9A8;color:var(--char);padding:0 2px;border-radius:3px}
+
+  .prompt{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 10px}
+  .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 18px}
+  .ch{
+    font-family:var(--font);text-align:left;background:#fff;border:1.5px solid var(--rule);
+    border-radius:8px;padding:13px 15px;cursor:pointer;font-size:14px;font-weight:700;
+    color:var(--char);display:flex;gap:11px;align-items:center;transition:border-color .15s,background .15s
+  }
+  .ch:hover:not(:disabled){border-color:var(--lblue);background:var(--tintw)}
+  .ch:focus-visible{outline:3px solid var(--lblue);outline-offset:2px}
+  .ch:disabled{cursor:default}
+  .ch .dot{width:18px;height:18px;flex:0 0 18px;margin:0}
+  .ch.correct{border-color:var(--green);background:#F1F8E9}
+  .ch.wrong{border-color:var(--orange);background:#FDF0E6}
+  .ch.dim{opacity:.45}
+
+  /* ---------- feedback ---------- */
+  .fb{border-radius:10px;padding:18px 20px;margin:0 0 18px;background:var(--tintw);
+      border-left:0;display:none}
+  .fb.show{display:block}
+  .fb .verdict{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 7px}
+  .fb.ok .verdict{color:var(--green-d)}
+  .fb.no .verdict{color:var(--orange-d)}
+  .fb p{margin:0 0 9px;font-size:14px;line-height:1.55}
+  .fb p:last-child{margin-bottom:0}
+  .fb .cue{font-size:12.5px;color:var(--muted)}
+  .fb .cue b{color:var(--char)}
+
+  .actions{display:flex;gap:10px;align-items:center}
+
+  /* ---------- results ---------- */
+  .score{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
+  .score .n{font-size:52px;font-weight:700;color:var(--blue);line-height:1}
+  .score .of{font-size:15px;color:var(--muted)}
+  .verdictline{font-size:15px;font-weight:700;margin:0 0 22px}
+  .brk{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 24px}
+  .brk .lg p{color:var(--char);font-weight:700;font-size:13px}
+  .brk .lg small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+  .review{border-top:1px solid var(--rule);padding-top:16px;margin-top:4px}
+  .rv{display:flex;gap:11px;padding:9px 0;font-size:13px;align-items:flex-start;border-bottom:1px solid var(--rule)}
+  .rv:last-child{border-bottom:0}
+  .rv .mk{flex:0 0 18px;height:18px;border-radius:50%;margin-top:2px}
+  .rv .mk.y{background:var(--green)}
+  .rv .mk.n{background:var(--orange)}
+  .rv span{color:var(--muted)}
+
+  .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted);line-height:1.5}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (max-width:620px){
+    .legend,.choices,.brk{grid-template-columns:1fr}
+    .headline{font-size:19px}
+    h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon" aria-hidden="true"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i></div>
+
+<div class="wrap">
+
+  <!-- ============ INTRO ============ -->
+  <section id="intro">
+    <p class="eyebrow">Module 12 · Interactive</p>
+    <h1>Frame-spotter</h1>
+    <p class="lede">Framing is the selection and salience of certain aspects of reality — making them
+      more or less important. The same event, framed four ways, asks four different things of the reader.
+      Below are the four frames that recur across migration coverage. Read each headline, decide which
+      frame it is doing, and you will be shown the word or metaphor doing the work.</p>
+
+    <div class="legend" id="legend"></div>
+
+    <p class="fine" style="margin:0 0 22px">12 headlines · about three minutes · you need 9 correct to pass</p>
+    <button class="btn" id="start">Start</button>
+
+    <p class="foot">Headlines are composite specimens written to reproduce framing patterns documented in
+      the research literature. They are not quotations from named publications, and no headline should be
+      attributed to a real outlet. Metaphor families — flood, wave, swarm, hordes — are those identified in
+      the module's sources.</p>
+  </section>
+
+  <!-- ============ ACTIVITY ============ -->
+  <section id="quiz" hidden>
+    <div class="meta"><span id="counter">Headline 1 of 12</span><span id="running">0 correct</span></div>
+    <div class="bar"><i id="fill"></i></div>
+
+    <div class="card">
+      <p class="src" id="src">Headline specimen</p>
+      <p class="headline" id="headline"></p>
+    </div>
+
+    <p class="prompt">Which frame is this headline doing?</p>
+    <div class="choices" id="choices"></div>
+
+    <div class="fb" id="fb" role="status" aria-live="polite">
+      <p class="verdict" id="verdict"></p>
+      <p id="explain"></p>
+      <p class="cue" id="cue"></p>
+    </div>
+
+    <div class="actions"><button class="btn" id="next" hidden>Next headline</button></div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="results" hidden>
+    <p class="eyebrow">Frame-spotter · Results</p>
+    <h1 id="resultTitle">Your score</h1>
+    <div class="score"><span class="n" id="finalScore">0</span><span class="of">out of 12 correct</span></div>
+    <p class="verdictline" id="finalVerdict"></p>
+
+    <h2>Accuracy by frame</h2>
+    <div class="brk" id="breakdown"></div>
+
+    <h2>Every headline</h2>
+    <div class="review" id="review"></div>
+
+    <div class="actions" style="margin-top:24px">
+      <button class="btn" id="again">Try again</button>
+    </div>
+
+    <p class="foot">Carry this forward: the four frames are the first of the four questions in the module's
+      media comparison analysis — voice, <b>frame</b>, language, image. You will apply the same taxonomy to
+      three real sources covering one migration event.</p>
+  </section>
+
+</div>
+
+<div class="ribbon flip" aria-hidden="true" style="flex:0 0 auto"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i></div>
+
+<script>
+/* =====================================================================
+   SCORM 1.2 runtime — degrades silently to standalone when no LMS is present
+   ===================================================================== */
+var SCORM = (function () {
+  var api = null, initialised = false;
+
+  function find(win, depth) {
+    while (win && depth-- > 0) {
+      if (win.API) return win.API;
+      if (win.parent && win.parent !== win) { win = win.parent; } else { break; }
+    }
+    return null;
+  }
+  function locate() {
+    var a = find(window, 12);
+    if (!a && window.opener) a = find(window.opener, 12);
+    return a;
+  }
+  function set(k, v) { return api ? api.LMSSetValue(k, String(v)) === "true" : false; }
+
+  return {
+    init: function () {
+      api = locate();
+      if (!api) return false;
+      initialised = api.LMSInitialize("") === "true";
+      if (initialised) {
+        var status = api.LMSGetValue("cmi.core.lesson_status");
+        if (!status || status === "not attempted" || status === "") {
+          set("cmi.core.lesson_status", "incomplete");
+        }
+        set("cmi.core.score.min", 0);
+        set("cmi.core.score.max", 100);
+        api.LMSCommit("");
+      }
+      return initialised;
+    },
+    present: function () { return !!api && initialised; },
+    learner: function () {
+      return api ? (api.LMSGetValue("cmi.core.student_name") || "") : "";
+    },
+    progress: function (data) {
+      if (!initialised) return;
+      set("cmi.suspend_data", data);
+      api.LMSCommit("");
+    },
+    complete: function (percent, passed) {
+      if (!initialised) return;
+      set("cmi.core.score.raw", percent);
+      set("cmi.core.lesson_status", passed ? "passed" : "failed");
+      set("cmi.core.session_time", sessionTime());
+      api.LMSCommit("");
+    },
+    finish: function () {
+      if (!initialised) return;
+      api.LMSFinish("");
+      initialised = false;
+    }
+  };
+
+  function sessionTime() {
+    var s = Math.floor((Date.now() - START) / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return p(h) + ":" + p(m) + ":" + p(sec);
+  }
+})();
+var START = Date.now();
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+var FRAMES = {
+  threat: {
+    label: "Security / threat",
+    colour: "#EB6E00",
+    blurb: "Migration as an overwhelming force to be contained — water, insect and military metaphors."
+  },
+  burden: {
+    label: "Economic burden",
+    colour: "#F5AA00",
+    blurb: "Migration as a cost to services, housing and the taxpayer; the reader positioned as a payer."
+  },
+  victim: {
+    label: "Humanitarian victim",
+    colour: "#B478B4",
+    blurb: "Migrants as passive and helpless, awaiting rescue; sympathy granted, agency withheld."
+  },
+  contribution: {
+    label: "Cultural contribution",
+    colour: "#8CC350",
+    blurb: "Migrants as named people who act, work and contribute; the everyday, humanising register."
+  }
+};
+
+var ITEMS = [
+  { headline: "Fresh wave of migrants floods border towns as officials lose control",
+    frame: "threat", cues: ["wave", "floods", "lose control"],
+    why: "Water metaphors — flood, wave, surge, tide — convert people into an undifferentiated natural force. A force cannot be reasoned with or welcomed; it can only be contained.",
+    cue: "The frame is set before the sentence is finished: <b>wave</b> and <b>floods</b> do the work, and <b>lose control</b> supplies the implied remedy." },
+
+  { headline: "Ministers warn of swarms crossing the Channel as security is tightened",
+    frame: "threat", cues: ["swarms", "security"],
+    why: "Insect metaphors are the most efficient dehumanising device in the repertoire: a swarm has no individuals in it, so there is no one to whom obligations could be owed.",
+    cue: "<b>Swarms</b> removes personhood; <b>security</b> names the department that will respond." },
+
+  { headline: "Border under siege as hordes gather and troops deploy",
+    frame: "threat", cues: ["siege", "hordes", "troops"],
+    why: "Military vocabulary reframes an administrative process as an invasion. This is the securitizing move that Buzan, Wæver and de Wilde describe — once framed as an emergency, exceptional measures become available.",
+    cue: "<b>Siege</b> and <b>troops</b> place the story in wartime; <b>hordes</b> is the oldest invasion word in English." },
+
+  { headline: "Migrant arrivals to cost taxpayers £2.4bn a year, report claims",
+    frame: "burden", cues: ["cost taxpayers"],
+    why: "The frame is set by what comes first. Leading with the ledger positions the reader as a payer rather than a neighbour, and makes every subsequent fact a debit or a credit.",
+    cue: "<b>Cost taxpayers</b> — the same study could have led with tax contributed, and would then be a contribution headline.",
+    near: { contribution: "Close. It is an economic frame — but note the direction: the money is flowing out, and the reader is cast as the one paying." } },
+
+  { headline: "Schools and hospitals buckle under the strain of new arrivals",
+    frame: "burden", cues: ["buckle", "strain"],
+    why: "Strain metaphors present public services as a fixed pot depleted by newcomers. The framing forecloses the question of who staffs those services, and of whether the pot was adequately funded to begin with.",
+    cue: "<b>Buckle</b> and <b>strain</b> assign causation without arguing for it." },
+
+  { headline: "Councils warn housing system cannot absorb more claimants",
+    frame: "burden", cues: ["cannot absorb", "claimants"],
+    why: "'Claimants' recasts people as applicants against a scarce resource — an administrative category that carries suspicion, and one of the label choices Crawley and Skleparis show to be political rather than descriptive.",
+    cue: "<b>Cannot absorb</b> makes the limit sound physical rather than budgetary; <b>claimants</b> does the categorising." },
+
+  { headline: "Rescued from the water: the desperate families plucked from a sinking boat",
+    frame: "victim", cues: ["Rescued", "desperate", "plucked"],
+    why: "Every verb here is in the passive: the migrants are rescued, they are plucked. Sympathy is granted and agency is withheld in the same breath — the strategy Sakki and Martikainen call victimizing.",
+    cue: "<b>Plucked</b> is the tell. People are not plucked; objects are.",
+    near: { threat: "Not this one — the emotional charge is compassion, not danger. But you are right that the boat is doing rhetorical work." } },
+
+  { headline: "Helpless and hungry, refugees wait for aid at the camp gates",
+    frame: "victim", cues: ["Helpless", "wait for aid"],
+    why: "Victimizing frames invite compassion while implying dependency: worthy of rescue, incapable of self-determination. The sympathy is real, and so is the hierarchy it establishes.",
+    cue: "<b>Helpless</b> is an assessment, not an observation — and <b>wait for aid</b> makes waiting the whole of what they do." },
+
+  { headline: "Charity appeals for the voiceless children of the crossing",
+    frame: "victim", cues: ["voiceless", "appeals"],
+    why: "A story that describes people as voiceless while quoting only the charity performs the silence it names. The module's first analytical question — who is speaking? — answers itself here.",
+    cue: "<b>Voiceless</b> describes an editorial choice as though it were a property of the children." },
+
+  { headline: "The Syrian doctors keeping a rural surgery open",
+    frame: "contribution", cues: ["doctors", "keeping"],
+    why: "Naming an occupation restores individuality, and the definite article — the doctors — implies people the reader could meet. This is the normalizing strategy from the visual taxonomy, working in text.",
+    cue: "<b>Doctors</b> before <b>Syrian</b> would be stronger still; the order of adjectives is itself a framing decision." },
+
+  { headline: "How a refugee-led bakery revived the high street",
+    frame: "contribution", cues: ["refugee-led", "revived"],
+    why: "The '-led' construction places migrants in the grammatical subject position — they act on the town rather than being acted upon. Compare the passive verbs in the victim frame.",
+    cue: "<b>Refugee-led</b> and <b>revived</b> together make migrants the cause of something good." },
+
+  { headline: "New arrivals now fill one in six jobs in the care sector",
+    frame: "contribution", cues: ["fill one in six jobs"],
+    why: "The same statistic sustains either economic frame. Counted as inputs it is contribution; counted as competition it is burden. Nothing in the number decides which — the framing does.",
+    cue: "<b>Fill</b> is the pivot word. 'Take one in six jobs' would flip the frame without changing a single fact.",
+    near: { burden: "A revealing choice — this is the one headline that could go either way. The frame turns on <b>fill</b> rather than 'take': the jobs are being staffed, not seized. Burden framing counts costs; contribution framing counts inputs." } }
+];
+
+/* =====================================================================
+   State + view
+   ===================================================================== */
+var order = ITEMS.map(function (_, i) { return i; });
+var idx = 0, correct = 0, answered = false, log = [];
+
+var $ = function (id) { return document.getElementById(id); };
+
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function buildLegend() {
+  var html = "";
+  Object.keys(FRAMES).forEach(function (k) {
+    var f = FRAMES[k];
+    html += '<div class="lg"><span class="dot" style="background:' + f.colour + '"></span>' +
+            '<div><h3>' + f.label + '</h3><p>' + f.blurb + '</p></div></div>';
+  });
+  $("legend").innerHTML = html;
+}
+
+function highlight(text, cues) {
+  var out = text;
+  cues.forEach(function (c) {
+    var re = new RegExp("(" + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "i");
+    out = out.replace(re, "<mark>$1</mark>");
+  });
+  return out;
+}
+
+function render() {
+  var item = ITEMS[order[idx]];
+  answered = false;
+
+  $("counter").textContent = "Headline " + (idx + 1) + " of " + ITEMS.length;
+  $("running").textContent = correct + " correct";
+  $("fill").style.width = (idx / ITEMS.length * 100) + "%";
+  $("headline").textContent = item.headline;
+
+  var html = "";
+  Object.keys(FRAMES).forEach(function (k) {
+    html += '<button class="ch" data-frame="' + k + '">' +
+            '<span class="dot" style="background:' + FRAMES[k].colour + '"></span>' +
+            FRAMES[k].label + '</button>';
+  });
+  $("choices").innerHTML = html;
+  Array.prototype.forEach.call($("choices").children, function (b) {
+    b.addEventListener("click", function () { answer(b.dataset.frame); });
+  });
+
+  $("fb").className = "fb";
+  $("next").hidden = true;
+  $("headline").focus();
+}
+
+function answer(chosen) {
+  if (answered) return;
+  answered = true;
+
+  var item = ITEMS[order[idx]];
+  var right = chosen === item.frame;
+  if (right) correct++;
+  log.push({ headline: item.headline, frame: item.frame, chosen: chosen, right: right });
+
+  Array.prototype.forEach.call($("choices").children, function (b) {
+    b.disabled = true;
+    var f = b.dataset.frame;
+    if (f === item.frame) b.classList.add("correct");
+    else if (f === chosen) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+
+  $("headline").innerHTML = highlight(item.headline, item.cues);
+
+  var fb = $("fb");
+  fb.className = "fb show " + (right ? "ok" : "no");
+  $("verdict").textContent = right
+    ? "Correct — " + FRAMES[item.frame].label
+    : "Not quite — this is " + FRAMES[item.frame].label;
+
+  var lead = "";
+  if (!right && item.near && item.near[chosen]) lead = item.near[chosen] + " ";
+  $("explain").innerHTML = lead + item.why;
+  $("cue").innerHTML = item.cue;
+
+  $("running").textContent = correct + " correct";
+  $("fill").style.width = ((idx + 1) / ITEMS.length * 100) + "%";
+
+  SCORM.progress(JSON.stringify({ i: idx + 1, c: correct }));
+
+  $("next").hidden = false;
+  $("next").textContent = (idx === ITEMS.length - 1) ? "See results" : "Next headline";
+  $("next").focus();
+}
+
+function finish() {
+  $("quiz").hidden = true;
+  $("results").hidden = false;
+
+  var pct = Math.round(correct / ITEMS.length * 100);
+  var passed = correct >= 9;
+
+  $("finalScore").textContent = correct;
+  $("resultTitle").textContent = passed ? "You can read a frame" : "Worth another pass";
+  $("finalVerdict").textContent = passed
+    ? "That is the taxonomy working. You are ready to apply it to real coverage in the media comparison analysis."
+    : "Nine of twelve is the threshold. Look at which frame you missed most — that is usually the one whose vocabulary feels most like plain description.";
+
+  var tally = {};
+  Object.keys(FRAMES).forEach(function (k) { tally[k] = { n: 0, ok: 0 }; });
+  log.forEach(function (r) { tally[r.frame].n++; if (r.right) tally[r.frame].ok++; });
+
+  var bhtml = "";
+  Object.keys(FRAMES).forEach(function (k) {
+    var t = tally[k];
+    bhtml += '<div class="lg"><span class="dot" style="background:' + FRAMES[k].colour + '"></span>' +
+             '<div><p>' + FRAMES[k].label +
+             '<small>' + t.ok + ' of ' + t.n + ' correct</small></p></div></div>';
+  });
+  $("breakdown").innerHTML = bhtml;
+
+  var rhtml = "";
+  log.forEach(function (r) {
+    rhtml += '<div class="rv"><span class="mk ' + (r.right ? "y" : "n") + '"></span>' +
+             '<div>' + r.headline + '<br><span>' + FRAMES[r.frame].label +
+             (r.right ? "" : " · you chose " + FRAMES[r.chosen].label) + '</span></div></div>';
+  });
+  $("review").innerHTML = rhtml;
+
+  SCORM.complete(pct, passed);
+  $("again").focus();
+}
+
+/* =====================================================================
+   Wiring
+   ===================================================================== */
+buildLegend();
+
+$("start").addEventListener("click", function () {
+  shuffle(order);
+  idx = 0; correct = 0; log = [];
+  $("intro").hidden = true;
+  $("quiz").hidden = false;
+  render();
+});
+
+$("next").addEventListener("click", function () {
+  if (idx === ITEMS.length - 1) { finish(); return; }
+  idx++;
+  render();
+});
+
+$("again").addEventListener("click", function () {
+  shuffle(order);
+  idx = 0; correct = 0; log = [];
+  $("results").hidden = true;
+  $("quiz").hidden = false;
+  render();
+});
+
+$("headline").setAttribute("tabindex", "-1");
+
+SCORM.init();
+window.addEventListener("beforeunload", function () { SCORM.finish(); });
+</script>
+</body>
+</html>

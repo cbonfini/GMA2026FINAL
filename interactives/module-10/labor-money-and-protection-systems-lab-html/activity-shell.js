@@ -1,0 +1,7 @@
+(function(){
+  const c=window.activityConfig||{};const title=c.title||document.title;const key=c.key||'activity';const bar=document.querySelector('.bar');
+  if(bar){bar.replaceChildren();const name=document.createElement('b');name.textContent=title;bar.appendChild(name);}
+  const links=document.createElement('nav');links.className='teacher-link-row';links.setAttribute('aria-label','Educator resources');links.innerHTML=`<a href="teachers.html?activity=${encodeURIComponent(key)}" target="_blank" rel="noopener">Teachers' Area <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`;if(bar)bar.insertAdjacentElement('afterend',links);else document.body.prepend(links);
+  const substitutions=[[/Module\s+\d+\s+course materials\.?/gi,'World Bank Groundswell (2021).'],[/Module\s+\d+\s+assigned readings\.?/gi,'selected readings.'],[/Course figures reflect the supplied Module\s+\d+ materials\.?/gi,'Verify time-sensitive figures against current authoritative sources.'],[/the module readings/gi,'assigned or independently selected readings'],[/described in the module/gi,'described in the learning sequence'],[/The module emphasizes/gi,'Research often identifies'],[/Module synthesis/gi,'Learning synthesis']];
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){let value=node.nodeValue;substitutions.forEach(([from,to])=>value=value.replace(from,to));node.nodeValue=value;}
+})();

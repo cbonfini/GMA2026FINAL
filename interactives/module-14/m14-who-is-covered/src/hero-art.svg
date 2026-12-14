@@ -1,0 +1,76 @@
+<svg viewBox="0 0 520 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: eighteen cells arranged in five tiers — global legal instruments, the Global Compacts, international organizations, regional frameworks, and bilateral and national law. Two columns show the same eighteen cells assessed for two different families: one is mostly filled, the other mostly hatched, indicating no provision.">
+  <g font-family="Inter,Arial" fill="#5E5E57">
+    <text x="24" y="22" font-size="9.5" font-weight="700" letter-spacing="1.6">THE SAME EIGHTEEN CELLS</text>
+    <text x="150" y="44" font-size="9" font-weight="700" letter-spacing="1.2" fill="#4B4B46">A UKRAINIAN FAMILY</text>
+    <text x="330" y="44" font-size="9" font-weight="700" letter-spacing="1.2" fill="#4B4B46">A ROHINGYA FAMILY</text>
+  </g>
+
+  <g font-family="Inter,Arial" font-size="8.5" font-weight="700" fill="#66665F" letter-spacing="1.1">
+    <text x="24" y="72">GLOBAL LAW</text>
+    <text x="24" y="126">COMPACTS</text>
+    <text x="24" y="180">AGENCIES</text>
+    <text x="24" y="234">REGIONAL</text>
+    <text x="24" y="288">NATIONAL</text>
+  </g>
+  <g stroke="#E3E3DE" stroke-width="1">
+    <line x1="24" y1="82" x2="496" y2="82"/><line x1="24" y1="136" x2="496" y2="136"/>
+    <line x1="24" y1="190" x2="496" y2="190"/><line x1="24" y1="244" x2="496" y2="244"/>
+  </g>
+
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(135)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#FFFFFF"/><rect width="3" height="8" fill="#DDE4E8"/>
+    </pattern>
+  </defs>
+
+  <g stroke="#4B4B46" stroke-width="1.6">
+    <!-- Ukraine column: mostly covered -->
+    <g fill="#8CC350">
+      <rect x="150" y="56" width="46" height="18" rx="4"/><rect x="202" y="56" width="46" height="18" rx="4"/>
+      <rect x="150" y="164" width="46" height="18" rx="4"/>
+      <rect x="150" y="218" width="46" height="18" rx="4"/>
+      <rect x="150" y="272" width="46" height="18" rx="4"/><rect x="202" y="272" width="46" height="18" rx="4"/>
+    </g>
+    <g fill="#F5AA00">
+      <rect x="254" y="56" width="46" height="18" rx="4"/>
+      <rect x="150" y="110" width="46" height="18" rx="4"/>
+      <rect x="202" y="164" width="46" height="18" rx="4"/>
+    </g>
+    <g fill="#F06E05">
+      <rect x="254" y="272" width="46" height="18" rx="4"/>
+    </g>
+    <g fill="url(#hatch)">
+      <rect x="202" y="110" width="46" height="18" rx="4"/>
+      <rect x="254" y="164" width="46" height="18" rx="4"/>
+      <rect x="202" y="218" width="46" height="18" rx="4"/><rect x="254" y="218" width="46" height="18" rx="4"/>
+    </g>
+
+    <!-- Rohingya column: mostly absent -->
+    <g fill="#F5AA00">
+      <rect x="330" y="110" width="46" height="18" rx="4"/><rect x="382" y="110" width="46" height="18" rx="4"/>
+      <rect x="434" y="218" width="46" height="18" rx="4"/>
+    </g>
+    <g fill="#F06E05">
+      <rect x="330" y="56" width="46" height="18" rx="4"/>
+      <rect x="330" y="164" width="46" height="18" rx="4"/><rect x="382" y="164" width="46" height="18" rx="4"/>
+      <rect x="330" y="272" width="46" height="18" rx="4"/>
+    </g>
+    <g fill="url(#hatch)">
+      <rect x="382" y="56" width="46" height="18" rx="4"/><rect x="434" y="56" width="46" height="18" rx="4"/>
+      <rect x="434" y="164" width="46" height="18" rx="4"/>
+      <rect x="330" y="218" width="46" height="18" rx="4"/><rect x="382" y="218" width="46" height="18" rx="4"/>
+      <rect x="382" y="272" width="46" height="18" rx="4"/><rect x="434" y="272" width="46" height="18" rx="4"/>
+    </g>
+  </g>
+
+  <g font-family="Inter,Arial" font-size="8.5" fill="#5E5E57">
+    <rect x="150" y="308" width="13" height="10" rx="2" fill="#8CC350" stroke="#4B4B46" stroke-width="1.4"/>
+    <text x="168" y="317">Binds</text>
+    <rect x="212" y="308" width="13" height="10" rx="2" fill="#F5AA00" stroke="#4B4B46" stroke-width="1.4"/>
+    <text x="230" y="317">Commits</text>
+    <rect x="288" y="308" width="13" height="10" rx="2" fill="#F06E05" stroke="#4B4B46" stroke-width="1.4"/>
+    <text x="306" y="317">Contested</text>
+    <rect x="368" y="308" width="13" height="10" rx="2" fill="url(#hatch)" stroke="#4B4B46" stroke-width="1.4"/>
+    <text x="386" y="317">No provision</text>
+  </g>
+</svg>

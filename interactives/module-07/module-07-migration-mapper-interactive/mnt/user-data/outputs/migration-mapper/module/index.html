@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migration Mapper</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #328CBE;
+            --charcoal: #4B4B46;
+            --light-blue: #64B4E6;
+            --green: #8CC350;
+            --gold: #F5AA00;
+            --orange: #F06E05;
+            --purple: #B478B4;
+            --red: #D32F2F;
+            --font-main: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--charcoal);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-weight: 700; margin-top: 0; }
+
+        .uppercase-heading { text-transform: uppercase; letter-spacing: 1.5px; }
+
+        h1 { color: var(--blue); }
+
+        .divider-line { border: 0; border-top: 4px solid var(--blue); margin: 20px 0; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; margin-top: 30px; }
+
+        .setup-section {
+            background-color: #f9f9f9; padding: 30px; border-radius: 8px;
+            border: 1px solid #ddd; margin-bottom: 30px;
+        }
+
+        .setup-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+
+        .step-circle {
+            width: 32px; height: 32px; border: 2px solid var(--gold); color: var(--gold);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.1rem;
+        }
+
+        .setup-header h2 { margin: 0; font-size: 1.5rem; color: var(--charcoal); }
+
+        .story-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+
+        .story-card {
+            background: #ffffff; border: 2px solid #ddd; padding: 15px; border-radius: 6px;
+            cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: all 0.2s;
+        }
+
+        .story-card:hover { border-color: var(--light-blue); }
+        .story-card.selected { border-color: var(--blue); background-color: rgba(50, 140, 190, 0.05); }
+
+        .story-card strong { display: block; margin-bottom: 5px; color: var(--charcoal); font-size: 1rem; }
+        .story-card span { font-size: 0.85rem; color: #666; display: block; line-height: 1.3; }
+
+        .name-input-wrapper { margin-top: 25px; }
+        .name-label {
+            display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px;
+            font-weight: 700; margin-bottom: 8px; color: #666;
+        }
+
+        .toggle-btn {
+            background: none; border: none; color: var(--blue); text-decoration: underline;
+            cursor: pointer; padding: 0; font-size: 0.9rem; margin-top: 15px; font-family: inherit;
+        }
+
+        .examples-container { display: none; margin-top: 20px; border-top: 1px dashed #ccc; padding-top: 20px; }
+
+        .examples-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .example-card { background: #ffffff; border: 1px solid #ddd; padding: 15px; border-radius: 6px; }
+
+        .example-era {
+            font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px; color: #777;
+            display: block; margin-bottom: 5px; font-weight: 700;
+        }
+
+        .example-card strong { display: block; margin-bottom: 5px; font-size: 1rem; }
+        .example-card p { font-size: 0.85rem; margin: 0 0 15px 0; color: #555; line-height: 1.4; }
+
+        .btn-use {
+            background: #f9f9f9; border: 1px solid var(--charcoal); color: var(--charcoal);
+            padding: 6px 12px; font-size: 0.8rem; border-radius: 4px; cursor: pointer; font-weight: 600;
+        }
+        .btn-use:hover { background: var(--charcoal); color: #fff; }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+
+        input[type="text"], select, textarea {
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px;
+            font-family: var(--font-main); box-sizing: border-box; font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--blue); color: white; border: none; padding: 12px 20px;
+            font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+            border-radius: 4px; cursor: pointer; transition: background 0.3s; width: 100%;
+        }
+        .btn-primary:hover { background-color: var(--light-blue); }
+        .btn-primary:disabled { background-color: #999; cursor: not-allowed; }
+
+        .btn-print { background-color: var(--charcoal); margin-top: 20px; }
+        .btn-print:hover { background-color: #6a6a63; }
+
+        .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 15px; font-size: 0.85rem; }
+        .checkbox-grid label { font-weight: 400; }
+
+        #map { height: 400px; width: 100%; border-radius: 8px; border: 2px solid var(--light-blue); margin-bottom: 20px; background: #e5e3df; }
+
+        .timeline-spine { border-left: 6px solid var(--blue); padding-left: 20px; margin-left: 10px; }
+        .era-section { margin-bottom: 30px; position: relative; opacity: 0.4; }
+        .era-section.active { opacity: 1; }
+        .era-section::before { content: ''; position: absolute; left: -33px; top: 5px; width: 16px; height: 16px; background: var(--gold); border-radius: 50%; border: 3px solid #fff; }
+        .era-title { color: var(--blue); margin-bottom: 2px; }
+        .era-stats { font-size: 0.8rem; color: #777; margin-bottom: 10px; font-weight: 600; }
+
+        .move-card { background: #f4f4f4; border-left: 4px solid var(--charcoal); padding: 15px; margin-bottom: 10px; border-radius: 0 4px 4px 0; position: relative; }
+        .btn-remove-move { position: absolute; top: 10px; right: 10px; background: none; border: none; color: var(--red); font-size: 1.5rem; cursor: pointer; line-height: 1; opacity: 0.6; transition: opacity 0.2s; }
+        .btn-remove-move:hover { opacity: 1; }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-right: 20px; }
+        .tag { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; color: white; text-transform: uppercase; }
+        .tag-push { background-color: var(--orange); }
+        .tag-pull { background-color: var(--green); }
+        .tag-reception { background-color: var(--purple); }
+
+        #patterns-panel { background-color: rgba(100, 180, 230, 0.1); border: 2px solid var(--light-blue); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; }
+
+        .backlink { display: inline-block; font-size: 0.85rem; color: var(--blue); text-decoration: none; font-weight: 600; margin-bottom: 10px; }
+        .backlink:hover { text-decoration: underline; }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+            .story-types { grid-template-columns: 1fr 1fr; }
+            .examples-grid { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .no-print { display: none !important; }
+            .module-mast img { height: 42px; }
+            .grid { grid-template-columns: 1fr; display: block; margin-top: 0; }
+            .container { max-width: 100%; box-shadow: none; padding: 0; margin: 0; }
+            #map { height: 350px; page-break-inside: avoid; }
+            .timeline-spine { page-break-inside: avoid; }
+            .move-card { border-left-color: #000; page-break-inside: avoid; }
+            .btn-remove-move { display: none; }
+            textarea { border: none; background: transparent; resize: none; overflow: hidden; height: auto !important; min-height: 1in; font-family: var(--font-main); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app-container">
+    <a class="backlink no-print" href="../index.html">&larr; Back to the module home</a>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px" class="module-mast">
+        <img src="../assets/rmch-icon.png" alt="Refugees &amp; Migrants in Our Common Home" style="height:52px;width:auto;display:block">
+        <h1 class="uppercase-heading" style="margin:0">Migration Mapper</h1>
+    </div>
+
+    <div class="setup-section no-print">
+        <div class="setup-header">
+            <div class="step-circle">1</div>
+            <h2>Whose story are you following?</h2>
+        </div>
+        <p style="font-size: 0.95rem; margin-top: 0;">There's no wrong answer here. If your own family's migration history isn't available to you, a local community's history or a public figure's story works just as well for the patterns you're tracking.</p>
+
+        <div class="story-types">
+            <div class="story-card" onclick="selectStoryType(this)">
+                <strong>My own story</strong>
+                <span>A move I've personally made</span>
+            </div>
+            <div class="story-card" onclick="selectStoryType(this)">
+                <strong>My family's story</strong>
+                <span>Parents, grandparents, ancestors</span>
+            </div>
+            <div class="story-card" onclick="selectStoryType(this)">
+                <strong>A community's story</strong>
+                <span>A local or historical group</span>
+            </div>
+            <div class="story-card" onclick="selectStoryType(this)">
+                <strong>A public figure's story</strong>
+                <span>Someone documented in history</span>
+            </div>
+        </div>
+
+        <div class="name-input-wrapper">
+            <label for="story-subject" class="name-label">Name this timeline</label>
+            <input type="text" id="story-subject" placeholder="e.g., The Alvarez family — or — Olaudah Equiano">
+        </div>
+
+        <button class="toggle-btn" id="toggle-examples-btn" onclick="toggleExamples()">Show examples +</button>
+
+        <div class="examples-container" id="examples-container">
+            <div class="examples-grid">
+                <div class="example-card">
+                    <span class="example-era">Deep History</span>
+                    <strong>A Bantu-speaking migrant, Bantu expansion</strong>
+                    <p>Part of a millennia-long expansion across sub-Saharan Africa, long before modern borders existed.</p>
+                    <button class="btn-use" onclick="useExample('A Bantu-speaking migrant, Bantu expansion', 3)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Colonial &amp; Slavery</span>
+                    <strong>Olaudah Equiano</strong>
+                    <p>Enslaved as a child; later wrote one of the first widely read narratives of the Middle Passage.</p>
+                    <button class="btn-use" onclick="useExample('Olaudah Equiano', 3)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Colonial &amp; Slavery</span>
+                    <strong>A community at Igbo Landing</strong>
+                    <p>A history of resistance among enslaved Africans on the Georgia coast, 1803.</p>
+                    <button class="btn-use" onclick="useExample('A community at Igbo Landing', 2)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Industrial Migration</span>
+                    <strong>An Ellis Island immigrant family</strong>
+                    <p>Part of the ~55–60 million who crossed the Atlantic between 1850 and 1930.</p>
+                    <button class="btn-use" onclick="useExample('An Ellis Island immigrant family', 1)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Industrial Migration</span>
+                    <strong>A Chinese railroad worker, 1860s</strong>
+                    <p>Migrant labor central to the transcontinental railroad, later met with exclusionary law.</p>
+                    <button class="btn-use" onclick="useExample('A Chinese railroad worker, 1860s', 2)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Post-WWII Displacement</span>
+                    <strong>A Windrush generation traveler</strong>
+                    <p>Caribbean migrants invited to rebuild postwar Britain, later met with hostility.</p>
+                    <button class="btn-use" onclick="useExample('A Windrush generation traveler', 2)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Post-WWII Displacement</span>
+                    <strong>A Partition-era family, 1947</strong>
+                    <p>One of roughly 15 million displaced in the months around the Partition of India.</p>
+                    <button class="btn-use" onclick="useExample('A Partition-era family, 1947', 1)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Post-WWII Displacement</span>
+                    <strong>A displaced person, postwar Europe</strong>
+                    <p>One of millions who moved through DP camps in the years after 1945.</p>
+                    <button class="btn-use" onclick="useExample('A displaced person, postwar Europe', 3)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Contemporary</span>
+                    <strong>A Vietnamese "boat person," late 1970s</strong>
+                    <p>Fled by sea in the years following the Vietnam War.</p>
+                    <button class="btn-use" onclick="useExample('A Vietnamese \u0022boat person,\u0022 late 1970s', 2)">Use this</button>
+                </div>
+                <div class="example-card">
+                    <span class="example-era">Contemporary</span>
+                    <strong>A Bracero program worker</strong>
+                    <p>Contracted Mexican agricultural labor migration into the U.S., mid-20th century.</p>
+                    <button class="btn-use" onclick="useExample('A Bracero program worker', 3)">Use this</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="print-title" style="display:none; color: var(--blue);">Migration Story: <span id="print-subject-name"></span></h2>
+
+    <div class="grid">
+        <div class="no-print">
+            <div style="background: #f9f9f9; padding: 25px; border-radius: 8px; border: 1px solid #ddd;">
+                <div class="setup-header" style="margin-bottom: 20px;">
+                    <div class="step-circle" style="width:26px; height:26px; font-size:0.9rem;">2</div>
+                    <h2 style="font-size: 1.2rem;">Add a Move</h2>
+                </div>
+
+                <div class="form-group">
+                    <label>From (City, Country):</label>
+                    <input type="text" id="move-from" placeholder="e.g., Dublin, Ireland">
+                </div>
+
+                <div class="form-group">
+                    <label>To (City, Country):</label>
+                    <input type="text" id="move-to" placeholder="e.g., New York, USA">
+                </div>
+
+                <div class="form-group">
+                    <label>Era:</label>
+                    <select id="move-era">
+                        <option value="deep-history">Deep History (Pre-3000 BCE)</option>
+                        <option value="colonial">Colonial &amp; Slavery (1400s - 1800s)</option>
+                        <option value="industrial">Industrial Migration (1850 - 1930)</option>
+                        <option value="post-ww2">Post-WWII Displacement (1945 - 1970s)</option>
+                        <option value="contemporary">Contemporary (1980s - Present)</option>
+                    </select>
+                </div>
+
+                <hr style="border:0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <label style="color: var(--orange)">Push Factors (Leaving):</label>
+                <div class="checkbox-grid" id="push-factors">
+                    <label><input type="checkbox" value="War/Conflict"> War/Conflict</label>
+                    <label><input type="checkbox" value="Famine/Poverty"> Famine/Poverty</label>
+                    <label><input type="checkbox" value="Persecution"> Persecution</label>
+                    <label><input type="checkbox" value="Forced/Enslaved"> Forced/Enslaved</label>
+                    <label><input type="checkbox" value="Natural Disaster"> Natural Disaster</label>
+                    <label><input type="checkbox" value="Political Instability"> Political Instability</label>
+                    <label><input type="checkbox" value="Routine Relocation"> Routine Relocation</label>
+                </div>
+
+                <br>
+                <label style="color: var(--green)">Pull Factors (Arriving):</label>
+                <div class="checkbox-grid" id="pull-factors">
+                    <label><input type="checkbox" value="Economic Opportunity"> Econ. Opportunity</label>
+                    <label><input type="checkbox" value="Safety/Asylum"> Safety/Asylum</label>
+                    <label><input type="checkbox" value="Family Reunification"> Family</label>
+                    <label><input type="checkbox" value="Education"> Education</label>
+                    <label><input type="checkbox" value="Available Land"> Available Land</label>
+                    <label><input type="checkbox" value="Cultural Ties"> Cultural Ties</label>
+                    <label><input type="checkbox" value="Job Transfer / Temp Visa"> Job Transfer / Temp Visa</label>
+                </div>
+
+                <br>
+                <label style="color: var(--purple)">Reception Patterns:</label>
+                <div class="checkbox-grid" id="reception-patterns">
+                    <label><input type="checkbox" value="Xenia (Hospitality)"> Xenia (Hospitality)</label>
+                    <label><input type="checkbox" value="Ubuntu (Shared Humanity)"> Ubuntu</label>
+                    <label><input type="checkbox" value="Hostility/Nativism"> Hostility/Nativism</label>
+                    <label><input type="checkbox" value="Assimilation Pressure"> Assimilation Pressure</label>
+                    <label><input type="checkbox" value="Legal Exclusion"> Legal Exclusion</label>
+                    <label><input type="checkbox" value="Exploitation"> Exploitation</label>
+                    <label><input type="checkbox" value="Mixed / Indifferent"> Mixed / Indifferent</label>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <button class="btn-primary" onclick="addMove()" id="add-btn">Add Move</button>
+                </div>
+                <p id="geo-status" style="font-size: 0.8rem; color: var(--blue); text-align: center; margin-top: 10px;"></p>
+
+                <button class="btn-primary btn-print" onclick="preparePrint()">Print / Save as PDF</button>
+            </div>
+        </div>
+
+        <div class="visuals">
+            <div id="map"></div>
+
+            <div id="patterns-panel">
+                <h2 class="uppercase-heading" style="font-size:1.1rem; color:var(--blue);">Migration Patterns Detected</h2>
+                <p id="patterns-text" style="margin-bottom:0; font-size:0.95rem;"></p>
+            </div>
+
+            <div class="timeline-spine">
+                <div class="era-section" id="era-deep-history">
+                    <h3 class="era-title uppercase-heading">Deep History</h3>
+                    <div class="era-stats">Pre-3000 BCE • Early human migration patterns</div>
+                    <div class="moves-container"></div>
+                </div>
+                <div class="era-section" id="era-colonial">
+                    <h3 class="era-title uppercase-heading">Colonial &amp; Slavery</h3>
+                    <div class="era-stats">1400s–1800s • ~12.5M enslaved individuals</div>
+                    <div class="moves-container"></div>
+                </div>
+                <div class="era-section" id="era-industrial">
+                    <h3 class="era-title uppercase-heading">Industrial Migration</h3>
+                    <div class="era-stats">1850–1930 • ~55–60M in the Great Atlantic Migration</div>
+                    <div class="moves-container"></div>
+                </div>
+                <div class="era-section" id="era-post-ww2">
+                    <h3 class="era-title uppercase-heading">Post-WWII Displacement</h3>
+                    <div class="era-stats">1945–1970s • 40–60M displaced persons globally</div>
+                    <div class="moves-container"></div>
+                </div>
+                <div class="era-section" id="era-contemporary">
+                    <h3 class="era-title uppercase-heading">Contemporary</h3>
+                    <div class="era-stats">1980s–Present • Modern global mobility &amp; displacement</div>
+                    <div class="moves-container"></div>
+                </div>
+            </div>
+
+            <hr class="divider-line">
+
+            <h2 class="uppercase-heading" style="font-size: 1.2rem;">Reflection &amp; Synthesis</h2>
+            <div class="form-group">
+                <label>1. Based on the patterns summarized above, what primary forces drove this migration journey?</label>
+                <textarea rows="3" id="q1"></textarea>
+            </div>
+            <div class="form-group">
+                <label>2. How did the reception (e.g., Xenia, Ubuntu, or Hostility) impact the integration of these migrants?</label>
+                <textarea rows="3" id="q2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>3. How does this specific narrative challenge or support standard historical migration frameworks?</label>
+                <textarea rows="3" id="q3"></textarea>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const exampleData = {
+        'A Bantu-speaking migrant, Bantu expansion': [
+            { id: 1, from: "Benue-Cross Region", to: "Great Lakes Region", fromCoords: [5.5, 8.5], toCoords: [0.3, 32.5], era: "deep-history", push: ["Routine Relocation"], pull: ["Available Land"], reception: ["Mixed / Indifferent"] },
+            { id: 2, from: "Great Lakes Region", to: "Natal, South Africa", fromCoords: [0.3, 32.5], toCoords: [-29.0, 30.0], era: "deep-history", push: ["Routine Relocation"], pull: ["Available Land"], reception: ["Mixed / Indifferent", "Hostility/Nativism"] }
+        ],
+        'Olaudah Equiano': [
+            { id: 1, from: "Essaka, West Africa", to: "Barbados", fromCoords: [6.3, 7.5], toCoords: [13.19, -59.54], era: "colonial", push: ["Forced/Enslaved"], pull: [], reception: ["Exploitation", "Hostility/Nativism"] },
+            { id: 2, from: "Barbados", to: "Virginia", fromCoords: [13.19, -59.54], toCoords: [37.5, -78.5], era: "colonial", push: ["Forced/Enslaved"], pull: [], reception: ["Exploitation"] },
+            { id: 3, from: "Virginia", to: "London", fromCoords: [37.5, -78.5], toCoords: [51.5, -0.12], era: "colonial", push: ["Forced/Enslaved"], pull: [], reception: ["Mixed / Indifferent", "Assimilation Pressure"] }
+        ],
+        'A community at Igbo Landing': [
+            { id: 1, from: "Igboland, West Africa", to: "Savannah, Georgia", fromCoords: [6.3, 7.5], toCoords: [32.08, -81.09], era: "colonial", push: ["Forced/Enslaved"], pull: [], reception: ["Exploitation", "Hostility/Nativism"] }
+        ],
+        'An Ellis Island immigrant family': [
+            { id: 1, from: "Naples, Italy", to: "New York, USA", fromCoords: [40.85, 14.26], toCoords: [40.71, -74.00], era: "industrial", push: ["Famine/Poverty"], pull: ["Economic Opportunity"], reception: ["Mixed / Indifferent", "Assimilation Pressure"] },
+            { id: 2, from: "New York, USA", to: "Chicago, USA", fromCoords: [40.71, -74.00], toCoords: [41.8, -87.6], era: "industrial", push: ["Economic Opportunity"], pull: ["Job Transfer / Temp Visa", "Family Reunification"], reception: ["Assimilation Pressure"] }
+        ],
+        'A Chinese railroad worker, 1860s': [
+            { id: 1, from: "Guangdong, China", to: "San Francisco, USA", fromCoords: [23.1, 113.2], toCoords: [37.77, -122.41], era: "industrial", push: ["Famine/Poverty", "Political Instability"], pull: ["Economic Opportunity"], reception: ["Exploitation", "Legal Exclusion", "Hostility/Nativism"] }
+        ],
+        'A Windrush generation traveler': [
+            { id: 1, from: "Kingston, Jamaica", to: "London, UK", fromCoords: [18.0, -76.8], toCoords: [51.5, -0.12], era: "post-ww2", push: ["Famine/Poverty"], pull: ["Economic Opportunity"], reception: ["Hostility/Nativism", "Mixed / Indifferent"] },
+            { id: 2, from: "London, UK", to: "Birmingham, UK", fromCoords: [51.5, -0.12], toCoords: [52.48, -1.89], era: "post-ww2", push: ["Routine Relocation"], pull: ["Economic Opportunity", "Available Land"], reception: ["Hostility/Nativism"] }
+        ],
+        'A Partition-era family, 1947': [
+            { id: 1, from: "Lahore, Pakistan", to: "Delhi, India", fromCoords: [31.5, 74.3], toCoords: [28.6, 77.2], era: "post-ww2", push: ["War/Conflict", "Persecution"], pull: ["Safety/Asylum", "Cultural Ties"], reception: ["Mixed / Indifferent", "Ubuntu (Shared Humanity)"] }
+        ],
+        'A displaced person, postwar Europe': [
+            { id: 1, from: "Warsaw, Poland", to: "Munich, Germany", fromCoords: [52.2, 21.0], toCoords: [48.1, 11.5], era: "post-ww2", push: ["War/Conflict"], pull: ["Safety/Asylum"], reception: ["Mixed / Indifferent"] },
+            { id: 2, from: "Munich, Germany", to: "Chicago, USA", fromCoords: [48.1, 11.5], toCoords: [41.8, -87.6], era: "post-ww2", push: ["Famine/Poverty"], pull: ["Economic Opportunity", "Available Land"], reception: ["Assimilation Pressure"] }
+        ],
+        'A Vietnamese "boat person," late 1970s': [
+            { id: 1, from: "Ho Chi Minh City, Vietnam", to: "Pulau Bidong, Malaysia", fromCoords: [10.7, 106.6], toCoords: [5.6, 103.0], era: "contemporary", push: ["Persecution", "Political Instability"], pull: ["Safety/Asylum"], reception: ["Hostility/Nativism", "Mixed / Indifferent"] },
+            { id: 2, from: "Pulau Bidong, Malaysia", to: "Orange County, USA", fromCoords: [5.6, 103.0], toCoords: [33.7, -117.8], era: "contemporary", push: ["Routine Relocation"], pull: ["Safety/Asylum", "Family Reunification"], reception: ["Assimilation Pressure", "Mixed / Indifferent"] }
+        ],
+        'A Bracero program worker': [
+            { id: 1, from: "Michoacán, Mexico", to: "Stockton, USA", fromCoords: [19.5, -101.9], toCoords: [37.9, -121.2], era: "contemporary", push: ["Famine/Poverty"], pull: ["Job Transfer / Temp Visa", "Economic Opportunity"], reception: ["Exploitation", "Mixed / Indifferent"] }
+        ]
+    };
+
+    function selectStoryType(element) {
+        document.querySelectorAll('.story-card').forEach(card => card.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    function toggleExamples() {
+        const container = document.getElementById('examples-container');
+        const btn = document.getElementById('toggle-examples-btn');
+        if (container.style.display === 'none' || container.style.display === '') {
+            container.style.display = 'block';
+            btn.textContent = 'Hide examples -';
+        } else {
+            container.style.display = 'none';
+            btn.textContent = 'Show examples +';
+        }
+    }
+
+    function useExample(name, cardIndex) {
+        document.getElementById('story-subject').value = name;
+        const cards = document.querySelectorAll('.story-card');
+        if (cards[cardIndex]) {
+            selectStoryType(cards[cardIndex]);
+        }
+        toggleExamples();
+
+        if (exampleData[name]) {
+            moves = JSON.parse(JSON.stringify(exampleData[name]));
+            moves.forEach((m, i) => m.id = Date.now() + i);
+            renderTimeline();
+            updateMap();
+            evaluatePatterns();
+        }
+        document.getElementById('story-subject').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    let moves = [];
+    let map, polylineLayer;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        map = L.map('map').setView([20, 0], 2);
+        map.attributionControl.setPrefix('Leaflet');
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+
+        polylineLayer = L.layerGroup().addTo(map);
+
+        document.querySelectorAll('textarea').forEach(ta => {
+            ta.addEventListener('input', function() {
+                this.innerHTML = this.value;
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+                if (window.MM_progress) window.MM_progress(moves.length);
+            });
+        });
+    });
+
+    async function geocode(locationStr) {
+        try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(locationStr)}`);
+            const data = await res.json();
+            if (data && data.length > 0) return [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+        } catch (e) { console.error("Geocoding failed", e); }
+        return null;
+    }
+
+    async function addMove() {
+        const fromVal = document.getElementById('move-from').value.trim();
+        const toVal = document.getElementById('move-to').value.trim();
+        const eraVal = document.getElementById('move-era').value;
+        const statusText = document.getElementById('geo-status');
+
+        if (!fromVal || !toVal) { alert("Please enter both 'From' and 'To' locations."); return; }
+
+        const getChecked = (id) => Array.from(document.querySelectorAll(`#${id} input:checked`)).map(cb => cb.value);
+
+        statusText.textContent = "Locating on map...";
+        document.getElementById('add-btn').disabled = true;
+
+        const fromCoords = await geocode(fromVal);
+        const toCoords = await geocode(toVal);
+
+        statusText.textContent = (!fromCoords || !toCoords)
+            ? "Couldn't place one of those names on the map — the move was still added to the timeline."
+            : "";
+        document.getElementById('add-btn').disabled = false;
+
+        moves.push({
+            id: Date.now(), from: fromVal, to: toVal,
+            fromCoords, toCoords, era: eraVal,
+            push: getChecked('push-factors'),
+            pull: getChecked('pull-factors'),
+            reception: getChecked('reception-patterns')
+        });
+
+        document.getElementById('move-from').value = '';
+        document.getElementById('move-to').value = '';
+        document.querySelectorAll('.checkbox-grid input').forEach(cb => cb.checked = false);
+
+        renderTimeline();
+        updateMap();
+        evaluatePatterns();
+        if (window.MM_progress) window.MM_progress(moves.length);
+    }
+
+    function removeMove(id) {
+        moves = moves.filter(m => m.id !== id);
+        renderTimeline();
+        updateMap();
+        evaluatePatterns();
+    }
+
+    function renderTimeline() {
+        document.querySelectorAll('.moves-container').forEach(c => c.innerHTML = '');
+        document.querySelectorAll('.era-section').forEach(sec => sec.classList.remove('active'));
+
+        moves.forEach(m => {
+            const container = document.querySelector(`#era-${m.era} .moves-container`);
+            let tags = '';
+            m.push.forEach(t => tags += `<span class="tag tag-push">${t}</span>`);
+            m.pull.forEach(t => tags += `<span class="tag tag-pull">${t}</span>`);
+            m.reception.forEach(t => tags += `<span class="tag tag-reception">${t}</span>`);
+
+            container.innerHTML += `<div class="move-card">
+                <strong>${m.from} &rarr; ${m.to}</strong>
+                <button class="btn-remove-move" onclick="removeMove(${m.id})" title="Remove this move">&times;</button>
+                <div class="tags">${tags}</div>
+            </div>`;
+        });
+
+        document.querySelectorAll('.era-section').forEach(sec => {
+            if (sec.querySelector('.moves-container').children.length > 0) {
+                sec.classList.add('active');
+            }
+        });
+    }
+
+    function updateMap() {
+        polylineLayer.clearLayers();
+        const bounds = [];
+        moves.forEach(m => {
+            if (m.fromCoords && m.toCoords) {
+                L.circleMarker(m.fromCoords, { radius: 5, color: '#F06E05', fillOpacity: 1 }).addTo(polylineLayer).bindPopup(`Origin: ${m.from}`);
+                L.circleMarker(m.toCoords, { radius: 5, color: '#8CC350', fillOpacity: 1 }).addTo(polylineLayer).bindPopup(`Destination: ${m.to}`);
+                L.polyline([m.fromCoords, m.toCoords], { color: '#328CBE', weight: 3, opacity: 0.7, dashArray: '5, 10' }).addTo(polylineLayer);
+                bounds.push(m.fromCoords, m.toCoords);
+            }
+        });
+
+        if (bounds.length > 0) {
+            map.invalidateSize();
+            map.fitBounds(bounds, { padding: [50, 50] });
+        } else {
+            map.setView([20, 0], 2);
+        }
+    }
+
+    function evaluatePatterns() {
+        const panel = document.getElementById('patterns-panel');
+
+        if (moves.length < 2) {
+            panel.style.display = 'none';
+            return;
+        }
+
+        let allPush = [], allReception = [], eras = new Set();
+
+        moves.forEach(m => {
+            allPush.push(...m.push);
+            allReception.push(...m.reception);
+            const opt = document.querySelector(`#move-era option[value="${m.era}"]`);
+            let eraText = (opt ? (opt.textContent || opt.innerText || m.era) : m.era).split(' (')[0];
+            eras.add(eraText);
+        });
+
+        const getMost = (arr) => arr.length ? Object.entries(arr.reduce((a, v) => (a[v] = (a[v] || 0) + 1, a), {})).reduce((a, b) => a[1] > b[1] ? a : b)[0] : "none specified";
+
+        const eraArray = Array.from(eras);
+        const eraSpan = eraArray.length === 1 ? eraArray[0] : `${eraArray[0]} to ${eraArray[eraArray.length-1]}`;
+
+        document.getElementById('patterns-text').innerHTML = `Across the moves mapped from <strong>${eraSpan}</strong>, the most common driving force (push factor) was <strong>${getMost(allPush)}</strong>. Upon arrival, the defining reception pattern experienced was generally <strong>${getMost(allReception)}</strong>.`;
+        panel.style.display = 'block';
+    }
+
+    function preparePrint() {
+        const subject = document.getElementById('story-subject').value || 'A Custom Journey';
+        document.getElementById('print-subject-name').textContent = subject;
+        document.getElementById('print-title').style.display = 'block';
+
+        document.querySelectorAll('textarea').forEach(ta => { ta.innerHTML = ta.value; });
+        map.invalidateSize();
+
+        window.print();
+
+        setTimeout(() => {
+            document.getElementById('print-title').style.display = 'none';
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

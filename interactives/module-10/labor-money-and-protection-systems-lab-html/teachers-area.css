@@ -1,0 +1,22 @@
+.teachers-area{margin-top:70px;border-top:4px solid var(--blue);background:var(--wash);color:var(--charcoal)}
+.teachers-area__inner{max-width:1120px;margin:0 auto;padding:60px 28px 72px}
+.teachers-area__eyebrow{margin:0 0 10px;color:var(--blue);font-size:.7rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}
+.teachers-area h2{margin:0;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.teachers-area__lede{max-width:68ch;color:#5E5E57}
+.teachers-area__grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.teachers-area__box{padding:22px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.teachers-area__box h3{margin:0 0 8px;font-size:1rem;letter-spacing:.8px;text-transform:uppercase}
+.teachers-area__box p{margin:0 0 14px;color:#66665F;font-size:.9rem}
+.teachers-area__url{display:block;width:100%;margin:8px 0 12px;padding:11px;border:1px solid #7C7C74;border-radius:4px}
+.teachers-area pre{min-height:172px;margin:10px 0;padding:16px 18px;overflow:auto;border-radius:6px;background:#2E2E2A;color:#E8E8E2;font-size:.78rem;line-height:1.6;white-space:pre-wrap}
+.teachers-area__status{min-height:24px;margin-top:8px!important;color:#37571d!important;font-weight:700}
+.teachers-area details{margin-top:28px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.teachers-area summary{padding:16px 20px;color:var(--blue);font-weight:800;letter-spacing:.7px;text-transform:uppercase;cursor:pointer}
+.teachers-area__lms{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px;padding:0 20px 20px}
+.teachers-area__lms article{padding:16px 0;border-top:1px solid var(--line)}
+.teachers-area__lms h4{margin:0 0 4px;font-size:.85rem;text-transform:uppercase}
+.teachers-area__lms p{margin:0;color:#66665F;font-size:.86rem}
+.teachers-area__note{margin-top:22px;padding:16px 18px;border-left:4px solid var(--gold);background:#fff;font-size:.86rem}
+@media(max-width:760px){.teachers-area__grid,.teachers-area__lms{grid-template-columns:1fr}}
+@media print{.teachers-area{display:none}}
+

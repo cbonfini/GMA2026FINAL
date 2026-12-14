@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A choice-based service-provider simulation supporting a Venezuelan family during its first year in Bogotá. Five decisions, five integration markers, nothing scored.">
+<title>Teachers&rsquo; area &mdash; Supporting Andr&eacute;s</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#tmain">Skip to content</a>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="index.html">
+    <svg class="mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Refugees and Migrants in Our Common Home"><path d="M32 3 L58 12 V33 C58 47 46 57.5 32 61.5 C18 57.5 6 47 6 33 V12 Z" fill="#FFFFFF" stroke="#328CBE" stroke-width="4" stroke-linejoin="round"/><g transform="translate(19,26)" fill="#64B4E6"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g><g transform="translate(32,22)" fill="#8CC350"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g><g transform="translate(45,26)" fill="#F5AA00"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g><g transform="translate(25,42)" fill="#F06E05"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g><g transform="translate(39,42)" fill="#B478B4"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g></svg>
+    <span><b>Supporting Andr&eacute;s</b><span>Refugees &amp; Migrants in Our Common Home</span></span>
+  </a>
+  <a class="link" href="index.html#companion">Materials</a>
+  <a class="link" href="index.html">Overview</a>
+  <a class="btn" href="index.html#simulation">Open the simulation</a>
+</div></header>
+<div id="view-teachers" class="on"><main id="tmain"><section class="tzone" style="padding-top:56px"><div class="wrap">
+  <p class="eyebrow">For faculty</p>
+  <h2 class="section-title">Teachers&rsquo; area</h2>
+  <hr class="rule">
+  <div class="gate" id="tgate">
+    <h2>Enter the access passphrase</h2>
+    <p>This area holds the facilitator kit, the debrief map, the session plans and the LMS import instructions. Your program contact has the passphrase.</p>
+    <label for="tpw">Access passphrase</label>
+    <input type="password" id="tpw" name="tpw" autocomplete="current-password" spellcheck="false"
+           aria-describedby="tperr">
+    <div class="row">
+      <button class="btn" type="button" id="tunlock">Unlock the area</button>
+      <a class="btn ghost" href="index.html">Back to overview</a>
+    </div>
+    <p class="err" id="tperr" role="alert"></p>
+    <p class="tinynote">Learners do not need this. The simulation and all student-facing materials are open on the overview page.</p>
+  </div>
+</div></section>
+<div id="tcontent" hidden><section class="tzone" style="padding-top:56px">
+  <div class="wrap">
+    <p class="eyebrow">For faculty</p>
+    <h2 class="section-title">Running this in class</h2>
+    <hr class="rule">
+    <p class="handouts note" style="margin-top:18px">The simulation takes four to six minutes. The facilitator guide provides 30, 45 and 60-minute plans built around it, plus the Colombia background needed to teach it without further reading. Nothing is scored, and the closing screen is the debrief hook: it shows the learner&rsquo;s decision path, the barrier trail their route exposed, and which marker carried momentum while another stayed under pressure.</p>
+
+    <h3 style="margin-top:44px;text-transform:uppercase;letter-spacing:.9px">The kit</h3>
+    <table>
+      <thead><tr><th>File</th><th>Use it for</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td><b>Facilitator guide</b><br><span class="pill" style="background:#328CBE">PDF</span></td><td>Context, decision-by-decision debrief map, three session plans, misconceptions, assessment options.</td><td>Before class</td></tr>
+        <tr><td><b>Student worksheet</b><br><span class="pill" style="background:#8CC350">PDF · fillable</span></td><td>Assumption capture, decision log, barrier sorting, carry-forward page. Students can type directly into the PDF.</td><td>During and after</td></tr>
+        <tr><td><b>Discussion questions</b><br><span class="pill" style="background:#F5AA00">PDF</span></td><td>Twelve prompts across four themes for seminar or small-group work.</td><td>Debrief</td></tr>
+        <tr><td><b>Poster</b><br><span class="pill" style="background:#F06E05">PDF</span></td><td>Five barrier panels for the wall, or as a projected debrief frame.</td><td>Room or projector</td></tr>
+        <tr><td><b>SCORM 1.2 package</b><br><span class="pill" style="background:#B478B4">ZIP</span></td><td>LMS import with completion reporting and no grade item.</td><td>Setup</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:48px;text-transform:uppercase;letter-spacing:.9px">Embed it in your LMS</h3>
+    <p style="color:#5E5E57;max-width:70ch">Host the folder and point an iframe at <code>module/index.html</code>, or import the SCORM package. Both routes are self-contained and need no server-side code.</p>
+    <pre id="embed">&lt;iframe src="https://YOUR-DOMAIN/supporting-andres/module/index.html"
+        title="Supporting Andr&eacute;s: A Service-Provider Simulation in Bogot&aacute;"
+        width="100%" height="900" style="border:1px solid #E3E3DE;border-radius:8px"
+        loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</pre>
+    <button class="copy" type="button" id="copyembed">Copy embed code</button>
+
+    <div class="grid2">
+      <div class="box"><h3>Canvas</h3><p>Add the SCORM zip through <b>Settings &rarr; Apps &rarr; SCORM</b>, or create a Page and paste the iframe in the HTML editor. Set the assignment to <b>Complete/Incomplete</b>; the package reports completion only.</p></div>
+      <div class="box"><h3>Moodle</h3><p>Add an activity &rarr; <b>SCORM package</b> &rarr; upload the zip. Set <em>Grading method</em> to <b>Learning objects</b> and attempts to unlimited. A Page resource with the iframe also works.</p></div>
+      <div class="box"><h3>Blackboard</h3><p><b>Build Content &rarr; Content Package (SCORM)</b> and upload the zip. Grade as complete/incomplete. The iframe works in an Item using the HTML source view.</p></div>
+      <div class="box"><h3>Brightspace</h3><p><b>Content &rarr; Add Existing &rarr; SCORM/xAPI</b>, upload the zip, then add it as a topic. Completion tracking is on by default; no grade item is required.</p></div>
+    </div>
+
+    <h3 style="margin-top:48px;text-transform:uppercase;letter-spacing:.9px">What each decision is asking</h3>
+    <p style="color:#5E5E57;max-width:70ch">Every decision is a claim about practice rather than a right answer. This is where to take each one up in discussion.</p>
+    <table>
+      <thead><tr><th>Decision</th><th>Claim the learner is making</th><th>Where to debrief</th></tr></thead>
+      <tbody>
+        <tr><td><b>An accessible place to land</b><br><span class="pill" style="background:#328CBE">Week 1</span></td><td>&ldquo;Accessibility is worth paying for now, or it can be worked around later.&rdquo;</td><td>Questions 01&ndash;03 &#183; Worksheet p.2</td></tr>
+        <tr><td><b>Priorities without a checklist</b><br><span class="pill" style="background:#64B4E6">Month 1</span></td><td>&ldquo;Income first, status first, or coordination first &mdash; and the family gets a say in which.&rdquo;</td><td>Questions 01&ndash;03</td></tr>
+        <tr><td><b>Livelihood and dignity</b><br><span class="pill" style="background:#8CC350">Month 3</span></td><td>&ldquo;A recorded placement is not the same as a livelihood.&rdquo;</td><td>Questions 04&ndash;06</td></tr>
+        <tr><td><b>School and care together</b><br><span class="pill" style="background:#F5AA00">Month 6</span></td><td>&ldquo;Rights that exist separately have to be coordinated by somebody.&rdquo;</td><td>Questions 07&ndash;09 &#183; Worksheet p.3</td></tr>
+        <tr><td><b>From services to civic space</b><br><span class="pill" style="background:#F06E05">Month 10</span></td><td>&ldquo;Bonding, bridging or power-sharing &mdash; and who decides.&rdquo;</td><td>Questions 10&ndash;12</td></tr>
+        <tr><td><b>Read the marker panel</b><br><span class="pill" style="background:#B478B4">Review</span></td><td>&ldquo;This moved because of my decision; this moved because of the system.&rdquo;</td><td>Worksheet p.3&ndash;4</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:48px;text-transform:uppercase;letter-spacing:.9px">Three session plans</h3>
+    <table>
+      <thead><tr><th>Time</th><th>Shape</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td><b>30 minutes</b></td><td>Frame the commitments (3 min) &#183; run the simulation individually (6 min) &#183; pair comparison of decision paths and barrier trails (8 min) &#183; whole-group on structural versus individual barriers (10 min) &#183; close on the limits (3 min).</td><td>Worksheet p.2</td></tr>
+        <tr><td><b>45 minutes</b></td><td>As above, plus a second run with a deliberately different strategy (6 min) and a small-group question set from the discussion sheet (12 min).</td><td>Worksheet p.2&ndash;3</td></tr>
+        <tr><td><b>60 minutes</b></td><td>As above, plus role-mapping: assign groups the employer, the landlord, the clinic, the school and the neighborhood, and have each argue what would have to change on their side (15 min).</td><td>Carry-forward page &rarr; practice reflection</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:48px;text-transform:uppercase;letter-spacing:.9px">Four commitments to state first</h3>
+    <ul class="limits" style="max-width:74ch">
+      <li><b>Do not let the provider become the protagonist.</b> The activity puts learners at the coordinator&rsquo;s desk because that is where the decisions sit, not because that is where the story sits. Ask repeatedly what the family would say about each choice.</li>
+      <li><b>Do not treat the markers as a score.</b> They describe the family&rsquo;s situation. A route that ends with lower markers may reflect better practice under worse conditions; the developments are not earned.</li>
+      <li><b>Keep disability in every round, not one.</b> Andr&eacute;s&rsquo;s mobility shapes housing, transit, work and clinic access simultaneously. If discussion isolates it to the health round, name that.</li>
+      <li><b>Name the policy specifics as Colombian.</b> Temporary protection at this scale and duration is unusual. Resist generalizing it into &ldquo;how regularization works&rdquo; anywhere else.</li>
+    </ul>
+
+    <h3 style="margin-top:48px;text-transform:uppercase;letter-spacing:.9px">Accessibility and data</h3>
+    <div class="grid2">
+      <div class="box"><h3>Built to WCAG 2.2 AA</h3><p>Keyboard operable throughout, visible focus indicators, 44&times;44px minimum targets, a polite live region announcing each development, state carried by text as well as color, and support for reduced motion and forced colors.</p></div>
+      <div class="box"><h3>No data collection</h3><p>There is no account, no analytics and no browser storage. Responses exist in the page for the session only and disappear on reload. The print button produces a paper record if a learner needs one.</p></div>
+    </div>
+  </div>
+</section>
+</div></main></div>
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><span class="foot-mark"><svg class="mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Refugees and Migrants in Our Common Home"><path d="M32 3 L58 12 V33 C58 47 46 57.5 32 61.5 C18 57.5 6 47 6 33 V12 Z" fill="#FFFFFF" stroke="#328CBE" stroke-width="4" stroke-linejoin="round"/><g transform="translate(19,26)" fill="#64B4E6"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g><g transform="translate(32,22)" fill="#8CC350"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g><g transform="translate(45,26)" fill="#F5AA00"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g><g transform="translate(25,42)" fill="#F06E05"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g><g transform="translate(39,42)" fill="#B478B4"><circle cy="-5.6" r="3.3"/><path d="M-5 2.6 A5 5 0 0 1 5 2.6 Z"/></g></svg></span></div>
+    <div>
+      <p style="margin:0 0 8px"><b>Supporting Andr&eacute;s &mdash; A Service-Provider Simulation in Bogot&aacute;</b></p>
+      <p style="margin:0">A learning module of Refugees &amp; Migrants in Our Common Home. Global Migration 101 &#183; Cities, Communities, and Integration. Free to reproduce for classroom use.</p>
+      <p style="margin:14px 0 0"><a href="index.html#simulation">Open the simulation</a> &#183; <a href="index.html">Overview</a> &#183; <a href="index.html#companion">Companion materials</a></p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>Nothing is scored. Responses stay in the browser for the session only.</span>
+    <span>migrationandacademia.org</span>
+  </div>
+</div></footer>
+
+<script>
+function RMCHview(name){
+  var views = ['home','simulation','teachers'], i, n;
+  /* single-view pages (the teachers mirror) don't host the other views —
+     switching would blank the page, so leave it alone */
+  if (!document.getElementById('view-' + name)) { return; }
+  for (i = 0; i < views.length; i++){
+    n = document.getElementById('view-' + views[i]);
+    if (n) { n.className = (views[i] === name) ? 'on' : ''; }
+  }
+  try { window.scrollTo(0,0); } catch(e){}
+  if (name === 'teachers'){
+    var pw = document.getElementById('tpw');
+    var g = document.getElementById('tgate');
+    if (pw && g && !g.hasAttribute('hidden')) { try { pw.focus(); } catch(e){} }
+  }
+  /* replaceState throws on file:// and in sandboxed frames — the switch must not depend on it */
+  try {
+    history.replaceState(null,'', name === 'home' ? location.pathname + location.search : '#' + name);
+  } catch(e){ if (name !== 'home') { location.hash = name; } }
+}
+document.addEventListener('click', function(e){
+  var a = e.target;
+  while (a && a !== document && !(a.getAttribute && a.getAttribute('data-view'))) { a = a.parentNode; }
+  if (!a || a === document) { return; }
+  var target = a.getAttribute('data-view');
+  var hash = a.getAttribute('href') || '';
+  e.preventDefault();
+  RMCHview(target);
+  if (target === 'home' && hash.length > 1 && hash.charAt(0) === '#'){
+    var el = document.querySelector(hash);
+    if (el) { window.setTimeout(function(){ el.scrollIntoView(); }, 40); }
+  }
+});
+window.addEventListener('DOMContentLoaded', function(){
+  var h = (location.hash || '').replace('#','');
+  RMCHview(h === 'simulation' || h === 'teachers' ? h : 'home');
+  bindCopy();
+  bindGate();
+});
+function bindCopy(){
+  var c = document.getElementById('copyembed');
+  if (!c) { return; }
+  c.onclick = function(){
+    var t = document.getElementById('embed').textContent;
+    try { if (navigator.clipboard) { navigator.clipboard.writeText(t); } } catch(e){}
+    c.textContent = 'Copied';
+    window.setTimeout(function(){ c.textContent = 'Copy embed code'; }, 1600);
+  };
+}
+
+function rmchHash(s){
+  var h = 5381, i;
+  for (i = 0; i < s.length; i++){ h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; }
+  return h;
+}
+function bindGate(){
+  var gate = document.getElementById('tgate');
+  if (!gate) { return; }
+  var input = document.getElementById('tpw');
+  var err = document.getElementById('tperr');
+  function attempt(){
+    var v = (input.value || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+    if (rmchHash(v) === 1663164417){
+      gate.setAttribute('hidden','hidden');
+      var c = document.getElementById('tcontent');
+      c.removeAttribute('hidden');
+      var h = c.querySelector('h2');
+      if (h){ h.setAttribute('tabindex','-1'); h.focus(); }
+    } else {
+      err.textContent = 'That passphrase is not correct. Check with your program contact.';
+      input.value = '';
+      input.focus();
+    }
+  }
+  document.getElementById('tunlock').onclick = attempt;
+  input.onkeydown = function(e){
+    if (e.keyCode === 13 || e.key === 'Enter'){ e.preventDefault(); attempt(); }
+  };
+}
+
+</script>
+</body>
+</html>
