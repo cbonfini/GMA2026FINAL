@@ -22,11 +22,6 @@
 @media (prefers-reduced-motion:reduce){.sync-dim .sync-base,.sync-build .sync-base{filter:none;opacity:1}.sync-r{display:none}.sync-r.pulse{animation:none}}
 
 
-/* ---- s4 fit: scale fully with slide size so boxes never overlap the banner ---- */
-#s4 .bignm{font-size:clamp(22px,5cqw,58px)}
-#s4 .chip{font:600 clamp(8.5px,1.25cqw,14px) Inter,Arial !important;padding:.4% 1.3% !important;line-height:1.25 !important}
-#s4 .lbl{font-size:clamp(9.5px,1.35cqw,15px) !important;margin-top:2px !important;line-height:1.3 !important}
-#s4 .banner{font-size:clamp(11px,1.7cqw,19px) !important;padding:1% 2.5% !important}
 
 /* ---- mobile reflow for dense slides (WCAG 1.4.10 reflow) ---- */
 @media (max-width:700px){
@@ -304,29 +299,29 @@
 <section class="slide nslide" id="s4" data-kind="data" data-audio="audio/module-02/slide-04.mp3">
 <div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
 <h2 class="stitle">Global Migration by the Numbers</h2>
-<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:1.2%;padding:8.8% 5% 4%;min-height:0">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.8%;flex:1 1 auto;min-height:0">
-    <div class="tv rise" data-t="3.3" style="background:var(--navy);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2%">
-      <div class="bignm" style="color:#fff" data-count="304" data-suffix="M" data-start="3.3">304M</div>
-      <div class="lbl" style="color:#B9CFDE;text-align:center">International migrants (2024) · UN DESA</div>
-      <div class="chiprow tv rise" data-t="8.9" style="margin-top:1.5%"><span class="chip" style="background:rgba(255,255,255,.12);border-color:#65B4E5;color:#fff">≈2× the 1990 total — but just 3.7% of world population</span></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:1.6%;padding:9.5% 4.5% 4%;min-height:0">
+  <div class="wraprow" style="display:flex;gap:1.8%;flex:1 1 auto;min-height:0">
+    <div class="tv rise" data-t="3.3" style="flex:1;min-width:0;background:var(--navy);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2% 2.5%;gap:2%">
+      <div class="bignm" style="color:#fff;font-size:clamp(26px,5.2cqw,60px)" data-count="304" data-suffix="M" data-start="3.3">304M</div>
+      <div style="font:700 clamp(10px,1.45cqw,16px) Inter,Arial;color:#fff">International migrants (2024)</div>
+      <div class="tv" data-t="8.9" style="font:600 clamp(9px,1.25cqw,14px) Inter,Arial;color:#B9CFDE;line-height:1.35">≈2× the 1990 total — yet just <b style="color:#65B4E5">3.7%</b> of world population<br>UN DESA</div>
     </div>
-    <div class="tv rise" data-t="16.3" style="background:var(--navy);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2%">
-      <div class="bignm" style="color:#fff" data-count="117.8" data-dec="1" data-suffix="M" data-start="16.3">117.8M</div>
-      <div class="lbl" style="color:#B9CFDE;text-align:center">Forcibly displaced (end-2025) · UNHCR Global Trends</div>
-      <div class="chiprow tv rise" data-t="21.6" style="margin-top:1.5%"><span class="chip gc" style="color:#fff;background:rgba(142,193,82,.22)">First annual decline in a decade · still 1 in every 70 people</span></div>
+    <div class="tv rise" data-t="16.3" style="flex:1;min-width:0;background:var(--navy);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2% 2.5%;gap:2%">
+      <div class="bignm" style="color:#fff;font-size:clamp(26px,5.2cqw,60px)" data-count="117.8" data-dec="1" data-suffix="M" data-start="16.3">117.8M</div>
+      <div style="font:700 clamp(10px,1.45cqw,16px) Inter,Arial;color:#fff">Forcibly displaced (end-2025)</div>
+      <div class="tv" data-t="21.6" style="font:600 clamp(9px,1.25cqw,14px) Inter,Arial;color:#B9CFDE;line-height:1.35"><b style="color:#8EC152">First annual decline in a decade</b> — still 1 in every 70 people<br>UNHCR Global Trends</div>
     </div>
-    <div class="tv rise" data-t="28.9" style="background:var(--navy);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2%">
-      <div class="bignm" style="color:#fff;font-size:clamp(20px,4.2cqw,48px) !important">Nearly 11M</div>
-      <div class="lbl" style="color:#B9CFDE;text-align:center">The largest bilateral migration corridor: Mexico → United States</div>
-      <div class="chiprow tv rise" data-t="40.5" style="margin-top:1.5%"><span class="chip" style="background:rgba(255,255,255,.12);border-color:#65B4E5;color:#fff">Mexico-born people living in the US — stock, not annual crossings · IOM WMR 2024</span></div>
-    </div>
-    <div class="tv rise" data-t="47.4" style="background:#1FA9A5;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2%">
-      <div class="bignm" style="color:#fff;font-size:clamp(17px,3.4cqw,40px) !important">Regional connections</div>
-      <div class="lbl" style="color:#E7FFFB;text-align:center">Much international migration occurs <b>within regions</b> — nearby destinations matter alongside visible long-distance routes · IOM WMR 2024</div>
+    <div class="tv rise" data-t="28.9" style="flex:1;min-width:0;background:var(--navy);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2% 2.5%;gap:2%">
+      <div class="bignm" style="color:#fff;font-size:clamp(26px,5.2cqw,60px)">~11M</div>
+      <div style="font:700 clamp(10px,1.45cqw,16px) Inter,Arial;color:#fff">Mexico → United States, the largest corridor</div>
+      <div class="tv" data-t="40.5" style="font:600 clamp(9px,1.25cqw,14px) Inter,Arial;color:#B9CFDE;line-height:1.35"><b style="color:#65B4E5">Stock</b> of Mexico-born people living in the US — not annual crossings<br>IOM World Migration Report 2024</div>
     </div>
   </div>
-  <div class="banner tv rise" data-t="59.3">Wealthy countries dominate many migration debates — but <b>low- and middle-income countries host most of the world's refugees</b> and other people in need of international protection (68% at end-2025, UNHCR).</div>
+  <div class="tv rise" data-t="47.4" style="flex:0 0 auto;background:#1FA9A5;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:2%;padding:1.2% 3%;text-align:center">
+    <div style="font:800 clamp(12px,1.8cqw,21px) Montserrat,Arial;color:#fff;white-space:nowrap">Regional connections</div>
+    <div style="font:600 clamp(9.5px,1.35cqw,15px) Inter,Arial;color:#E7FFFB;line-height:1.35">Much international migration occurs <b>within regions</b> — nearby destinations matter alongside visible long-distance routes · IOM WMR 2024</div>
+  </div>
+  <div class="banner tv rise" data-t="59.3" style="flex:0 0 auto;font-size:clamp(11px,1.7cqw,19px);padding:1% 2.5%">Wealthy countries dominate many migration debates — but <b>low- and middle-income countries host most of the world's refugees</b> and other people in need of international protection (68% at end-2025, UNHCR).</div>
 </div>
 <aside class="slide-notes print-notes" hidden>
 <h3>Full slide detail</h3><ul>
