@@ -15,6 +15,20 @@
 .iv-mbtn[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
 .iv-mbtn[aria-pressed="true"] .iv-n{background:rgba(255,255,255,.22);color:#fff}
 .iv-mbtn:focus-visible{outline:3px solid var(--primary-300);outline-offset:2px}
+
+.iv-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:4px 0 6px}
+.iv-mcell{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.iv-mcell:hover{border-color:var(--arc,var(--primary));box-shadow:0 2px 10px rgba(7,63,100,.08)}
+.iv-mcell:focus-visible{outline:3px solid var(--primary-300);outline-offset:2px}
+.iv-mnum{flex:none;width:44px;height:34px;display:grid;place-items:center;font-weight:800;font-size:.82rem;letter-spacing:.02em;color:#fff;background:var(--arc,var(--primary));border-radius:9px}
+.iv-mtxt{display:flex;flex-direction:column;min-width:0}
+.iv-mlab{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--arc,var(--primary))}
+.iv-mname{font-size:.88rem;font-weight:600;color:var(--text);line-height:1.25}
+.iv-mcell .iv-n{margin-left:auto;flex:none;font-size:.78rem;font-weight:700;background:var(--surface-alt);border-radius:999px;padding:3px 10px;color:var(--text-muted)}
+.iv-mcell[aria-pressed="true"]{background:var(--arc,var(--primary));border-color:var(--arc,var(--primary))}
+.iv-mcell[aria-pressed="true"] .iv-mname,.iv-mcell[aria-pressed="true"] .iv-mlab{color:#fff}
+.iv-mcell[aria-pressed="true"] .iv-mnum{background:rgba(255,255,255,.22)}
+.iv-mcell[aria-pressed="true"] .iv-n{background:rgba(255,255,255,.22);color:#fff}
 </style>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap nav-inner">
@@ -27,11 +41,72 @@
 <div class="crumb"><a href="index.html">Home</a> › Interviews</div>
 <span class="mod-badge" style="--arc:var(--primary)">Video Library</span>
 <h1>Interview Library</h1>
-<p class="lede">First-person video interviews recorded for the 2026 course — refugees, students, educators, practitioners, and advocates speaking in their own words. Each interviewee has a YouTube playlist; every question is a separate short clip with a full text transcript. Clips are cross-referenced to the course modules they speak to — use the module filters or search to find voices for your teaching.</p>
+<p class="lede">First-person video interviews — refugees, students, educators, practitioners, and advocates speaking in their own words. Each interviewee has a YouTube playlist; every question is a separate short clip with a full text transcript. Clips are cross-referenced to the course modules they speak to — use the module filters or search to find voices for your teaching.</p>
 </div></section>
 <section class="section" style="padding-top:34px"><div class="wrap">
 <h2 style="font-size:1.05rem;margin:0 0 10px">Browse by module</h2>
-<div role="group" aria-label="Filter clips by module"><button class="iv-mbtn" data-mod="1" aria-pressed="false">Module 1 · Foundations <span class="iv-n">15</span></button><button class="iv-mbtn" data-mod="2" aria-pressed="false">Module 2 · Data & Trends <span class="iv-n">6</span></button><button class="iv-mbtn" data-mod="3" aria-pressed="false">Module 3 · Religion & Ethics <span class="iv-n">12</span></button><button class="iv-mbtn" data-mod="4" aria-pressed="false">Module 4 · Drivers <span class="iv-n">10</span></button><button class="iv-mbtn" data-mod="5" aria-pressed="false">Module 5 · Climate <span class="iv-n">12</span></button><button class="iv-mbtn" data-mod="6" aria-pressed="false">Module 6 · Refugees & Asylum <span class="iv-n">32</span></button><button class="iv-mbtn" data-mod="7" aria-pressed="false">Module 7 · History <span class="iv-n">1</span></button><button class="iv-mbtn" data-mod="8" aria-pressed="false">Module 8 · Journey & Experience <span class="iv-n">46</span></button><button class="iv-mbtn" data-mod="9" aria-pressed="false">Module 9 · Borders & Policy <span class="iv-n">27</span></button><button class="iv-mbtn" data-mod="10" aria-pressed="false">Module 10 · Labor & Economy <span class="iv-n">47</span></button><button class="iv-mbtn" data-mod="11" aria-pressed="false">Module 11 · Lives & Identities <span class="iv-n">34</span></button><button class="iv-mbtn" data-mod="12" aria-pressed="false">Module 12 · Media & Narratives <span class="iv-n">18</span></button><button class="iv-mbtn" data-mod="13" aria-pressed="false">Module 13 · Cities & Integration <span class="iv-n">28</span></button><button class="iv-mbtn" data-mod="14" aria-pressed="false">Module 14 · Solutions & Future <span class="iv-n">12</span></button><button class="iv-mbtn" data-mod="TG" aria-pressed="false">Teaching Guide <span class="iv-n">44</span></button><button class="iv-mbtn" id="ivClear" style="border-style:dashed">Show all</button></div>
+<div class="iv-mgrid" role="group" aria-label="Filter clips by module"><button class="iv-mcell" data-mod="1" aria-pressed="false" style="--arc:var(--arc-foundations)">
+<span class="iv-mnum">M1</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 1</span><span class="iv-mname">Foundations of Global Migration</span></span>
+<span class="iv-n">15</span>
+</button><button class="iv-mcell" data-mod="2" aria-pressed="false" style="--arc:var(--arc-foundations)">
+<span class="iv-mnum">M2</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 2</span><span class="iv-mname">Migration Data and Global Trends</span></span>
+<span class="iv-n">6</span>
+</button><button class="iv-mcell" data-mod="3" aria-pressed="false" style="--arc:var(--arc-narratives)">
+<span class="iv-mnum">M3</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 3</span><span class="iv-mname">Religion, Ethics, and Migration</span></span>
+<span class="iv-n">12</span>
+</button><button class="iv-mcell" data-mod="4" aria-pressed="false" style="--arc:var(--arc-foundations)">
+<span class="iv-mnum">M4</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 4</span><span class="iv-mname">Drivers of Migration</span></span>
+<span class="iv-n">10</span>
+</button><button class="iv-mcell" data-mod="5" aria-pressed="false" style="--arc:var(--arc-future)">
+<span class="iv-mnum">M5</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 5</span><span class="iv-mname">Climate Change and Migration</span></span>
+<span class="iv-n">12</span>
+</button><button class="iv-mcell" data-mod="6" aria-pressed="false" style="--arc:var(--arc-historical)">
+<span class="iv-mnum">M6</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 6</span><span class="iv-mname">Refugees, Asylum, and Forced Displacement</span></span>
+<span class="iv-n">32</span>
+</button><button class="iv-mcell" data-mod="7" aria-pressed="false" style="--arc:var(--arc-historical)">
+<span class="iv-mnum">M7</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 7</span><span class="iv-mname">Migration Through History</span></span>
+<span class="iv-n">1</span>
+</button><button class="iv-mcell" data-mod="8" aria-pressed="false" style="--arc:var(--arc-historical)">
+<span class="iv-mnum">M8</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 8</span><span class="iv-mname">Migration Journey and Experience</span></span>
+<span class="iv-n">46</span>
+</button><button class="iv-mcell" data-mod="9" aria-pressed="false" style="--arc:var(--arc-systems)">
+<span class="iv-mnum">M9</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 9</span><span class="iv-mname">Borders, Sovereignty, and Policy</span></span>
+<span class="iv-n">27</span>
+</button><button class="iv-mcell" data-mod="10" aria-pressed="false" style="--arc:var(--arc-systems)">
+<span class="iv-mnum">M10</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 10</span><span class="iv-mname">Migration, Labor, and the Economy</span></span>
+<span class="iv-n">47</span>
+</button><button class="iv-mcell" data-mod="11" aria-pressed="false" style="--arc:var(--arc-human)">
+<span class="iv-mnum">M11</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 11</span><span class="iv-mname">Migrant Lives and Identities</span></span>
+<span class="iv-n">34</span>
+</button><button class="iv-mcell" data-mod="12" aria-pressed="false" style="--arc:var(--arc-narratives)">
+<span class="iv-mnum">M12</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 12</span><span class="iv-mname">Media, Narratives, and Representation</span></span>
+<span class="iv-n">18</span>
+</button><button class="iv-mcell" data-mod="13" aria-pressed="false" style="--arc:var(--arc-human)">
+<span class="iv-mnum">M13</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 13</span><span class="iv-mname">Cities, Communities, and Integration</span></span>
+<span class="iv-n">28</span>
+</button><button class="iv-mcell" data-mod="14" aria-pressed="false" style="--arc:var(--arc-future)">
+<span class="iv-mnum">M14</span>
+<span class="iv-mtxt"><span class="iv-mlab">Module 14</span><span class="iv-mname">Solutions, Governance, and the Future</span></span>
+<span class="iv-n">12</span>
+</button><button class="iv-mcell" data-mod="TG" aria-pressed="false" style="--arc:var(--arc-foundations)">
+<span class="iv-mnum">TG</span>
+<span class="iv-mtxt"><span class="iv-mlab">For instructors</span><span class="iv-mname">Teaching Guide — clips on how to teach migration</span></span>
+<span class="iv-n">44</span>
+</button></div>
+<p style="margin:10px 0 0"><button class="iv-mbtn" id="ivClear" style="border-style:dashed">Show all clips</button></p>
 <p style="margin:14px 0 18px"><label for="ivFilter" style="font-weight:600">Search the library</label><br>
 <input id="ivFilter" type="search" placeholder="Filter by name, question, or transcript text…" style="margin-top:6px;width:100%;max-width:520px;padding:11px 14px;border:1px solid var(--border);border-radius:10px;font:inherit" aria-describedby="ivCount">
 <span id="ivCount" role="status" style="display:block;margin-top:6px;font-size:.88rem;color:var(--text-muted)">31 interviewees · 235 clips</span></p>
@@ -1377,7 +1452,7 @@
 (function(){
 var inp=document.getElementById('ivFilter'),count=document.getElementById('ivCount');
 var people=[].slice.call(document.querySelectorAll('.iv-person'));
-var btns=[].slice.call(document.querySelectorAll('.iv-mbtn[data-mod]'));
+var btns=[].slice.call(document.querySelectorAll('.iv-mcell[data-mod]'));
 var clearBtn=document.getElementById('ivClear');
 var activeMod=null;
 function norm(s){return (s||'').toLowerCase()}
