@@ -14,7 +14,6 @@ Until then, modules 3, 6, 8, 10, 13 and 14 show the prior (GMA101) presentations
 | 10 | Presentation/Module_10_Migration_Labor_and_the_Economy_Final.pptx | 25 MB | downloads/module-10/presentation/ |
 | 13 | Presentation/Module13-animated FINAL.pptx | 49 MB | downloads/module-13/presentation/ |
 | 14 | Presentation/M14 - slide deck -animated-FINAL.pptx | 15 MB | downloads/module-14/presentation/ |
-| 03 | SME MATERIALS/module-03-lecture-storyboard-3.docx | 12 MB | downloads/module-03/storyboard/ |
 | 04 | PDF_Readings/ — 6 large PDFs (incl. the 106 MB "Global migration – what's happening") | 13–106 MB | downloads/module-04/readings/ — the 106 MB one must be split or compressed below ~95 MB (GitHub hard limit is 100 MB) |
 | 05 | Key Determinants of Health PDF | 14 MB | downloads/module-05/readings/ |
 | 07 | Interactives/module-07-open-borders-interactive.zip | 47 MB | unzip into interactives/module-07/open-borders/ |
@@ -25,7 +24,7 @@ carried over, every module's overview/outcomes/iceberg/knowledge check intact, p
 Teaching Guide, Glossary, Resources and transcripts.
 
 ## 3. Designer requests
-- **Module 3 (Religion, Ethics, and Migration):** deck is Keynote (.key) — request a PPTX export
+- ~~**Module 3 (Religion, Ethics, and Migration):** deck is Keynote (.key) — request a PPTX export~~ **RESOLVED 14 Dec 2026:** PPTX received; branded narrated player built (17 slides + 2026 narration), module page updated.
   (the accessible HTML version stands in meanwhile). Storyboard "phonetic" docx staged.
 - **Module 9 (Borders, Sovereignty, and Policy):** no deck, narration, handouts or interactives in
   the working copy — only revised documents (storyboard, APA readings, Cole revisions). Needs the
