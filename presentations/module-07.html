@@ -1,67 +1,427 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Module 7 Presentation · Migration Through History</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture: Migration Through History — Global Migration 101</title>
+<meta name="description" content="Narrated presentation for Module 4: Drivers of Migration — understanding why people move.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/RMCH_Icon_Color_web.png">
+<link rel="stylesheet" href="../assets/css/deck.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;background:#052C47;font-family:Inter,system-ui,sans-serif}
-.segbar{position:fixed;top:0;left:0;right:0;height:10px;display:flex;z-index:5}.segbar i{display:block;height:100%}
-.sg{background:#8EC152;width:22%}.sb{background:#348DBC;width:34%}.so{background:#EC7006;width:13%}.sy{background:#F7A803;width:9%}.sp{background:#B47AB3;width:10%}.ss{flex:1;background:#65B4E5}
-.stage{position:fixed;inset:10px 0 64px 0;display:flex;align-items:center;justify-content:center}
-.stage img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.45)}
-.bar{position:fixed;left:0;right:0;bottom:0;height:64px;background:#073F64;display:flex;align-items:center;gap:14px;padding:0 18px;color:#BEE3F8}
-.bar .lbl{font:700 14px Montserrat;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar button{background:#348DBC;border:none;color:#fff;font:700 15px Inter;border-radius:8px;padding:9px 16px;cursor:pointer}
-.bar button:disabled{opacity:.4;cursor:default}
-.bar .counter{font:600 14px Inter;min-width:64px;text-align:center}
-.bar .aud{margin-left:auto;display:flex;align-items:center;gap:10px;font:600 12.5px Inter}
-.bar .toggle{background:#0d4f7d}
-.bar .toggle.on{background:#8EC152;color:#073F64}
-</style></head><body>
-<div class="segbar"><i class="sg"></i><i class="sb"></i><i class="so"></i><i class="sy"></i><i class="sp"></i><i class="ss"></i></div>
-<div class="stage"><img id="slide" src="img/module-07/slide-01.png" alt="Slide 1"></div>
-<div class="bar">
-<span class="lbl">Module 7 · Migration Through History</span>
-<button id="prev">&#8592; Prev</button>
-<span class="counter" id="ctr">1 / 18</span>
-<button id="next">Next &#8594;</button>
-<span class="aud">
-<button id="play" class="toggle">&#9654; Narration</button>
-<button id="auto" class="toggle">Auto-advance: off</button>
-</span>
-</div>
-<audio id="narr"></audio>
-<script>
-(function(){
-var N=18, NARR=17, i=1, auto=false, playing=false;
-var img=document.getElementById('slide'), ctr=document.getElementById('ctr'),
-    a=document.getElementById('narr'), bPlay=document.getElementById('play'),
-    bAuto=document.getElementById('auto');
-function pad(n){return (n<10?'0':'')+n}
-function show(n, keepPlay){
-  i=Math.max(1,Math.min(N,n));
-  img.src='img/module-07/slide-'+pad(i)+'.png'; img.alt='Slide '+i;
-  ctr.textContent=i+' / '+N;
-  document.getElementById('prev').disabled=(i===1);
-  document.getElementById('next').disabled=(i===N);
-  a.pause();
-  if(i<=NARR){ a.src='../audio/module-07/slide-'+pad(i)+'.mp3';
-    bPlay.disabled=false;
-    if(keepPlay&&playing){a.play().catch(function(){});} else {playing=false;bPlay.textContent='\u25B6 Narration';bPlay.classList.remove('on');}
-    if(keepPlay&&playing){bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}
-  } else { a.removeAttribute('src'); bPlay.disabled=true; playing=false; bPlay.textContent='\u25B6 Narration'; bPlay.classList.remove('on'); }
+.sync-wrap{position:relative;display:block;width:100%;max-height:calc(100vh - 190px)}
+.sync-wrap img.slide-art{width:100%;max-height:calc(100vh - 190px)}
+.sync-build .sync-base,.sync-dim .sync-base{transition:opacity .5s ease,filter .5s ease}
+.sync-dim .sync-base{filter:brightness(.5) saturate(.45)}
+.sync-build .sync-base{opacity:.14}
+.sync-r{position:absolute;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease;border-radius:8px;pointer-events:none}
+.sync-r.on{opacity:1}
+.sync-r.pulse{animation:syncPulse 1.5s ease}
+@keyframes syncPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,110,158,0)}35%{box-shadow:0 0 0 6px rgba(29,110,158,.5)}}
+@media (prefers-reduced-motion:reduce){.sync-dim .sync-base,.sync-build .sync-base{filter:none;opacity:1}.sync-r{display:none}.sync-r.pulse{animation:none}}
+
+
+
+/* ---- mobile reflow for dense slides (WCAG 1.4.10 reflow) ---- */
+@media (max-width:700px){
+  .nslide{aspect-ratio:auto !important;height:auto !important;min-height:72vw !important;overflow:visible !important;width:100% !important}
+  .nslide .stitle{position:static !important;padding:7% 4.5% 2% !important;display:block !important}
+  .nslide [style*="position:absolute;inset:0"]{position:static !important;padding:4% 4.5% 6% !important}
+  .nslide [style*="position:absolute;left:4.5%"]{position:static !important;margin:10px 4.5% 6% !important}
+  .nslide .scene{position:static !important;padding:6% 6% 8% !important}
+  .nslide .wraprow{flex-wrap:wrap !important}
+  .nslide .wraprow>*{flex:1 1 46% !important;min-width:46% !important}
+  .nslide .wraprow svg{max-width:64px !important}
+  .nslide .takegrid{grid-template-columns:1fr 1fr !important;grid-template-rows:none !important}
+  .nslide .stackrow{flex-direction:column !important;position:static !important;padding:4% 4.5% 6% !important}
+  .nslide .stackrow>div{flex:0 0 auto !important}
+  .nslide .segbot{display:none}
 }
-document.getElementById('prev').onclick=function(){show(i-1,true)};
-document.getElementById('next').onclick=function(){show(i+1,true)};
-document.addEventListener('keydown',function(e){
-  if(e.key==='ArrowRight'||e.key===' ')show(i+1,true);
-  if(e.key==='ArrowLeft')show(i-1,true);
-});
-bPlay.onclick=function(){
-  if(playing){a.pause();playing=false;bPlay.textContent='\u25B6 Narration';bPlay.classList.remove('on');}
-  else{a.play().then(function(){playing=true;bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}).catch(function(){});}
-};
-bAuto.onclick=function(){auto=!auto;bAuto.textContent='Auto-advance: '+(auto?'on':'off');bAuto.classList.toggle('on',auto);};
-a.addEventListener('ended',function(){ if(auto&&i<N){show(i+1,false); if(i<=NARR){a.play().then(function(){playing=true;bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}).catch(function(){});} } });
-show(1,false);
+
+/* ---- full-bleed designer slide images ---- */
+.nslide .slideimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+@media (max-width:700px){.nslide .slideimg{position:static !important;height:auto !important}}
+</style>
+<style>
+/* ===== native video-style slides ===== */
+.nslide{position:relative;background:#fff;aspect-ratio:16/9;width:min(100%,calc((100vh - 200px)*1.7778));margin-left:auto;margin-right:auto;overflow:hidden;padding:0;container-type:inline-size}
+.nslide .segbar{position:absolute;top:0;left:0;right:0;height:2.6%;display:flex;z-index:6}
+.nslide .segbar .g{background:#8EC152;width:22%}.nslide .segbar .b{background:#348DBC;width:34%}.nslide .segbar .o{background:#EC7006;width:13%}.nslide .segbar .y{background:#F7A803;width:9%}.nslide .segbar .p{background:#B47AB3;width:10%}.nslide .segbar .sp{flex:1}
+.nslide .segbot{position:absolute;bottom:0;right:0;width:46%;height:2.2%;display:flex;z-index:6}
+.nslide .segbot .b{background:#348DBC;width:55%}.nslide .segbot .g{background:#8EC152;width:20%}.nslide .segbot .o{background:#EC7006;width:15%}.nslide .segbot .p{background:#B47AB3;width:10%}
+.nslide .stitle{position:absolute;top:4.6%;left:4.5%;font-family:Montserrat,Arial;font-weight:800;color:#348DBC;font-size:clamp(15px,2.2cqw,27px);margin:0;z-index:6}
+.nslide{--blue:#348DBC;--navy:#073F64;--orange:#EC7006;--green:#8EC152;--purple:#B47AB3;--gold:#F7A803;--ltblue:#65B4E5;--gray:#545454}
+
+.nslide.dk{background:var(--navy)}
+.nslide.dk .stitle{color:#fff}
+.nslide .hot{box-shadow:0 0 0 3px var(--orange), 0 8px 24px rgba(236,112,6,.28)}
+/* timed visibility — full opacity or gone */
+.nslide .tv{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.nslide .tv.on{opacity:1;visibility:visible}
+.nslide .rise{transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,visibility .5s}
+.nslide .rise.on{transform:none}
+/* scenes */
+.nslide .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5%;padding:10.5% 7% 6%}
+.nslide .cap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);text-align:center;font-size:clamp(15px,2.3cqw,26px);line-height:1.3;max-width:82%}
+.nslide .cap em{color:var(--orange);font-style:normal}
+.nslide svg.illo{width:min(44%,400px);height:auto}
+/* chips + banners + cards */
+.nslide .chiprow{display:flex;gap:1.2%;flex-wrap:wrap;justify-content:center}
+.nslide .chip{background:rgba(52,141,188,.1);border:1.5px solid var(--blue);color:var(--navy);border-radius:99px;padding:.5% 1.6%;font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .chip.oc{border-color:var(--orange);background:rgba(236,112,6,.09)}
+.nslide .chip.gc{border-color:var(--green);background:rgba(142,193,82,.12)}
+.nslide .chip.pc{border-color:var(--purple);background:rgba(180,122,179,.12)}
+.nslide .banner{background:rgba(52,141,188,.12);border-left:6px solid var(--blue);border-radius:6px;padding:1.4% 3%;text-align:center;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(13px,1.95cqw,22px);line-height:1.35}
+.nslide .quotecard{background:#fff;border:2.5px solid var(--blue);border-radius:12px;padding:2.2% 3%;max-width:78%;box-shadow:0 6px 22px rgba(7,63,100,.12);text-align:center}
+.nslide .quotecard .qt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(15px,2.2cqw,25px);line-height:1.35}
+.nslide .quotecard .qa{color:var(--gray);font:600 clamp(11px,1.4cqw,16px) Inter,Arial;margin-top:8px}
+/* grow groups (cards share full width/height) */
+.nslide .cols{display:flex;min-height:0}
+.nslide .col{flex:1 1 0;padding:.5% 1.4%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-left:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-width:0}
+.nslide .col:first-child{border-left:0}
+.nslide .col:not(.on){flex-grow:.001;padding:0;border-left-color:transparent;overflow:hidden}
+.nslide .col svg.ic{width:clamp(30px,4.8cqw,54px);height:auto;margin:2px 0;transition:width .5s ease}
+.nslide .col h3{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.15;margin:1px 0;transition:font-size .5s ease}
+.nslide .col .d{color:var(--gray);font-size:clamp(9.5px,1.25cqw,14px);line-height:1.3;max-width:38ch;transition:font-size .5s ease}
+.nslide .grow-group[data-n="1"] .col svg.ic{width:clamp(64px,10cqw,110px)}
+.nslide .grow-group[data-n="1"] .col h3{font-size:clamp(21px,3cqw,34px)}
+.nslide .grow-group[data-n="1"] .col .d{font-size:clamp(14px,1.85cqw,20px);max-width:46ch}
+.nslide .grow-group[data-n="2"] .col svg.ic{width:clamp(48px,7.5cqw,84px)}
+.nslide .grow-group[data-n="2"] .col h3{font-size:clamp(16px,2.4cqw,27px)}
+.nslide .grow-group[data-n="2"] .col .d{font-size:clamp(12px,1.55cqw,17px)}
+.nslide .grow-group[data-n="3"] .col svg.ic{width:clamp(38px,5.8cqw,66px)}
+.nslide .grow-group[data-n="3"] .col h3{font-size:clamp(13px,1.95cqw,22px)}
+.nslide .grow-group[data-n="3"] .col .d{font-size:clamp(10.5px,1.35cqw,15px)}
+/* vertical grow rows */
+.nslide .rowsv{display:flex;flex-direction:column;min-height:0}
+.nslide .rowv{flex:1 1 0;display:flex;align-items:center;gap:2.5%;padding:.6% 2%;border-top:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-height:0}
+.nslide .rowv:first-child{border-top:0}
+.nslide .rowv:not(.on){flex-grow:.001;padding:0;border-top-color:transparent;overflow:hidden}
+.nslide .rowv .myth{flex:0 0 30%;color:var(--gray);font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .rowv .myth s{color:#9aa3ab}
+.nslide .rowv .real{flex:1;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(14px,2.1cqw,25px);line-height:1.25}
+.nslide .rowv .real em{font-style:normal;color:var(--orange)}
+.nslide .rowv .real .tealx{color:#1FA9A5}
+/* focus strip (defs slide) */
+.nslide .focus{flex:1;position:relative;margin-top:1%}
+.nslide .fpanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3.5%;padding:0 6%}
+.nslide .fpanel svg.illo{width:clamp(66px,12%,120px)}
+.nslide .fpanel .ftxt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.9cqw,22px);line-height:1.35;max-width:60ch;text-align:left}
+.nslide .fpanel .ftxt small{display:block;font:500 .72em Inter,Arial;color:var(--gray);margin-top:4px}
+.nslide .fpanel .bignum{font-family:Montserrat,Arial;font-weight:800;color:var(--purple);font-size:clamp(32px,5.6cqw,62px);line-height:1;flex:0 0 auto}
+.nslide .qband{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 3%}
+/* stats */
+.nslide .nums{display:flex;align-items:center;gap:4%;width:100%}
+.nslide .num{flex:1;text-align:center}
+.nslide .bignm{font-family:Montserrat,Arial;font-weight:800;font-size:clamp(38px,7.6cqw,88px);line-height:1;letter-spacing:-.02em}
+.nslide .n-b{color:var(--blue)}.nslide .n-o{color:var(--orange)}.nslide .n-g{color:#5a9435}.nslide .n-p{color:var(--purple)}
+.nslide .lbl{color:var(--gray);font-size:clamp(12px,1.6cqw,18px);margin-top:4px}
+.nslide .vr{width:2px;align-self:stretch;background:var(--navy);opacity:.45}
+.nslide .gridwrap{display:flex;align-items:center;gap:3%;margin-top:1%}
+.nslide .gridwrap .gcap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.85cqw,20px);line-height:1.35;max-width:44ch;text-align:left}
+.nslide .thesisline{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);text-align:center;font-size:clamp(14px,2.1cqw,23px);border-top:3px solid var(--green);padding-top:1.5%;margin-top:1%;width:78%}
+/* centered theory scenes + fluid graphics */
+.nslide .scene.theory{padding:11.5% 6.5% 6%}
+.nslide .trow{display:flex;align-items:center;justify-content:center;gap:5%;width:100%}
+.nslide .bigcirc{flex:0 0 auto;width:min(33%,310px);aspect-ratio:1;border:5px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5%;box-shadow:0 8px 26px rgba(7,63,100,.12)}
+.nslide .bigcirc h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(15px,2.5cqw,29px);margin:0 0 6px;line-height:1.12}
+.nslide .bigcirc .d{color:var(--gray);font-size:clamp(11px,1.45cqw,16px);line-height:1.35;max-width:26ch}
+.nslide .tside{flex:0 1 46%;display:flex;flex-direction:column;gap:10px;position:relative}
+.nslide .tcap{font-family:Montserrat,Arial;font-weight:600;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.4}
+.nslide .tcap small{color:var(--gray);font-weight:500}
+.nslide .fluid{position:absolute;inset:0}
+.nslide .circ{position:absolute;border:3px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.8%}
+.nslide .circ h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(11px,1.7cqw,20px);margin:0 0 3px;line-height:1.1}
+.nslide .circ .d{font-size:clamp(9px,1.15cqw,13px);color:var(--gray);line-height:1.3}
+.nslide .c-g{border-color:var(--green)}.nslide .c-o{border-color:var(--orange)}.nslide .c-p{border-color:var(--purple)}.nslide .c-y{border-color:var(--gold)}.nslide .c-lb{border-color:var(--ltblue)}
+.nslide .core{background:var(--blue);border:none}
+.nslide .core h3{color:#fff}
+.nslide .callout6{position:absolute;background:#fff;border:2px solid var(--blue);border-radius:8px;padding:.6% 1%;font-size:clamp(8px,1.05cqw,12.5px);line-height:1.3;color:var(--gray);box-shadow:2px 3px 0 rgba(7,63,100,.15);z-index:4}
+.nslide .callout6 b{display:block;color:var(--navy)}
+.nslide svg.arrowsN{position:absolute;inset:0;width:100%;height:100%}
+.nslide .inset{position:absolute;left:2.5%;bottom:5%;width:27%;background:#fff;border:2px solid var(--ltblue);border-radius:10px;padding:1.1% 1.3%;box-shadow:0 4px 14px rgba(7,63,100,.14);z-index:4}
+.nslide .inset .it{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(9px,1.15cqw,13.5px);line-height:1.25;margin-top:4px}
+.nslide .inset .it small{color:var(--gray);font-weight:500}
+/* readings + cover extras */
+.nslide .readgrid{display:flex;flex-direction:column;gap:1cqw;width:92%;margin-top:1%;flex:0 0 auto}
+.nslide .read{display:flex;align-items:center;gap:2%;background:#fff;border:1.5px solid #073F6426;border-left:6px solid var(--blue);border-radius:8px;padding:1% 2%}
+.nslide .read b{font-family:Montserrat,Arial;color:var(--navy);font-size:clamp(11.5px,1.55cqw,18px)}
+.nslide .read span{color:var(--gray);font-size:clamp(10px,1.3cqw,15px)}
+.nslide .cover-title{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(28px,5.2cqw,62px);line-height:1.08;text-align:center;margin:0;letter-spacing:-.01em}
+.nslide .cover-sub{font-family:Montserrat,Arial;font-weight:700;color:var(--blue);font-size:clamp(15px,2.4cqw,28px);text-align:center;line-height:1.3;margin:0}
+.nslide .lockup{max-width:min(34%,320px);height:auto}
+@media (prefers-reduced-motion:reduce){.nslide .tv{transition:none}.nslide .col,.nslide .rowv{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to slides</a>
+<header class="deck-top">
+  <a class="back" href="../index.html">Home</a>
+  <a class="back" href="../modules/module-07.html">← Module page</a>
+  <p class="deck-name">Migration Through History</p>
+  <div class="deck-tools">
+    <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
+    <button type="button" class="tool-btn" id="notesToggle" aria-expanded="false" aria-controls="notesPanel">Notes &amp; transcript</button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="Lecture slides: Migration Through History">
+<section class="slide nslide cover" id="s1" data-kind="cover" data-audio="audio/module-07/slide-01.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Migration Through History</h2>
+<div class="scene">
+  <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
+  <h1 class="cover-title">Migration<br>Through History</h1>
+  <p class="cover-sub tv rise" data-t="1.5">How have historical migration systems, and the norms around them, shaped the present?</p>
+  <div class="chiprow tv rise" data-t="4"><span class="chip">Deep human mobility</span><span class="chip gc">Colonialism &amp; forced migration</span><span class="chip oc">Passports &amp; the refugee regime</span></div>
+  <div class="lbl" style="letter-spacing:.14em;font-weight:600">GLOBAL MIGRATION 101 · HISTORICAL &amp; STRUCTURAL CONTEXT</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Every contemporary migration pattern has a history. The corridors that exist today, the legal frameworks that govern them, and the cultural narratives that surround them were all shaped by centuries of colonial extraction, industrial labor recruitment, forced displacement, and the slow construction of norms around hospitality and protection. This module grounds the course&#x27;s conceptual foundations in historical time.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s2" data-kind="visual" data-audio="audio/module-07/slide-02.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 2 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-02.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>According to the International Organization for Migration, migration is the movement of people away from their usual place of residence to a new place of residence, either across an international border or within a state.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s3" data-kind="visual" data-audio="audio/module-07/slide-03.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 3 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-03.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>But what is the history of migration and what are its major trends?</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s4" data-kind="visual" data-audio="audio/module-07/slide-04.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 4 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-04.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The word migration comes from the Latin migrare, which means to change or to depart to another place. Many of the words we use to talk about migration, migrant, immigrant, citizen, alien, have roots in Latin.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s5" data-kind="visual" data-audio="audio/module-07/slide-05.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 5 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-05.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>But migration has existed since before the Latin language and possibly before language altogether. While we don&#x27;t know this early history for certain, it is possible that some of the first mass migration occurred between seventy thousand to fifty thousand years ago when human populations left Africa to settle in Australia, Asia, and Europe. These early humans might have migrated because of changes in the climate or lack of adequate food supply.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s6" data-kind="visual" data-audio="audio/module-07/slide-06.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 6 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-06.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>When we speak of a migration crisis, we implicitly measure against a baseline of stable sedentariness, as if human beings were naturally rooted in place and movement is the exceptional disruptive state. But the historical record consistently contradicts this assumption. Rossi, in her survey of African migration history in the Oxford Research Encyclopedia, documents that pre-colonial Africa was characterized by extensive and complex mobility: pastoralist circuits, trade diasporas, seasonal agricultural movement, long-distance merchant networks. This was not crisis migration. It was the normal functioning of pre-modern African society. The same is true across Eurasia: the Silk Road networks, the Islamic world&#x27;s Hajj mobility, the Bantu expansion across sub-Saharan Africa over two millennia. The passport, the border patrol, the category of illegal migrant—these are inventions of the late nineteenth and early twentieth centuries. Before them, mobility was regulated differently—by guilds, religious communities, tribute systems, and patronage networks. This context is essential for students who otherwise assume today&#x27;s restrictive border regime is simply how things are.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s7" data-kind="visual" data-audio="audio/module-07/slide-07.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 7 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-07.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Any honest account of migration history must confront the transatlantic slave trade. An estimated twelve point five million enslaved Africans were forcibly transported to the Americas between approximately fifteen hundred and nineteen hundred. Roughly ten point seven million survived the Middle Passage. This is not a marginal historical footnote. It is the largest forced migration in human history outside of wartime, and it was foundational to the development of the global economy. The plantation economies it created, the racial ideologies it generated to justify it, and the political economies it established in the Americas are all living legacies that structure contemporary migration in ways that are still underappreciated. When British slavery was formally abolished in 1834, colonial planters replaced enslaved African labor with indentured labor from South Asia, an estimated half a million people transported under coercive conditions. And in Africa itself, European colonial powers created tax systems and pass laws that functioned as instruments of forced internal migration. Lio and colleagues&#x27; network analysis demonstrates that these colonial ties continue to shape migration today. People still move along the channels carved by empire.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s8" data-kind="visual" data-audio="audio/module-07/slide-08.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 8 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-08.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The late 19th and early 20th centuries witnessed what demographers call the Age of Mass Migration, the largest voluntary population movement in human history to that point. Between roughly 1850 and 1920, an estimated 55 to 60 million Europeans emigrated, most to the Americas. Ireland alone lost approximately one million people to the Great Famine of the 1840s. By 1900, there were more Irish-born people in the United States than in Ireland. Italian, Polish, Jewish, and other Southern and Eastern European immigrants transformed American cities, and they were not always welcomed. The political nativism of the 1890s and 1900s targeted these new immigrants as racially inferior, culturally unassimilable, and threatening to American identity in language remarkably similar to contemporary restrictionist discourse about Latin American and Middle Eastern immigrants. The US Immigration Act of 1924 codified this restrictionism through a national origin quota system that heavily favored Northern and Western Europeans and effectively excluded Asians entirely. The arguments have remained remarkably stable for over a century, even as the target population has changed.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s9" data-kind="visual" data-audio="audio/module-07/slide-09.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 9 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-09.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The international refugee protection system that governs asylum today was built in the aftermath of World War II, a specific historical response to a specific historical catastrophe. Between forty and sixty million people were displaced in Europe during and after the war. The Holocaust had revealed what happened when states refused protection to persecuted minorities, and the newly formed United Nations needed an institutional response. The result was the International Refugee Organization in 1946 and the 1951 Refugee Convention, initially limited to European refugees and pre-1951 events, expanded to universal application by the 1967 Protocol. At the same time, post-war decolonization generated massive displacement the convention was poorly equipped to address. The 1947 partition of India and Pakistan displacing between twelve and twenty million people. The 1948 Nakba displacing seven hundred thousand to seven hundred fifty thousand Palestinians. And even as the refugee regime was being constructed, European governments were actively recruiting labor migrants from former colonies, Turkey, and Yugoslavia, guest worker programs that created long-term settlement despite the temporary framing. As Spiegel and Malanga document, the camp-based containment model that came to dominate refugee response was never inevitable. Ubuntu-based alternatives of integration and solidarity were structurally marginalized by the Western-dominated humanitarian system.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s10" data-kind="visual" data-audio="audio/module-07/slide-10.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 10 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-10.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Colonial relationships continue to structure contemporary migration patterns with remarkable persistence. This is not cultural nostalgia; it is an empirical finding. Lio and colleagues&#x27; network analysis of global migration from 1960 to 2000 demonstrates that colonial language ties, religious connections, and former empire membership are among the strongest predictors of bilateral migration flows. Algerians migrate to France, Jamaicans to the UK, Filipinos to the United States and to Saudi Arabia through labor contracts structured during the period of American colonial influence. Frankema and De Haas, studying intra-African mobility from 1850 to 1960, show that colonial labor recruitment systems created migration infrastructures, routes, networks, urban destinations that shaped post-independence African mobility. And the Windrush scandal offers a poignant case study. British Caribbean workers legally recruited under the 1948 British Nationality Act spent decades contributing to British society, only to face deportation threats when the Home Office lost their records. The colonial labor contract was honored when labor was needed, disavowed when the workers grew old.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s11" data-kind="visual" data-audio="audio/module-07/slide-11.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 11 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-11.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Migration policy debates are sometimes reduced to a tension between security and control on one side and openness and hospitality on the other. What is often missing is the recognition that the hospitality tradition has its own long history, rooted in some of humanity&#x27;s deepest moral and religious frameworks. The ancient Greeks embedded the duty of hospitality to strangers, xenia, in religious obligation and epic literature. The Abrahamic traditions, Judaism, Christianity, and Islam, all contain explicit commandments about care for the stranger. Leviticus commands that the stranger living among you shall be treated as a citizen. The Quran commands kindness to the traveler in need. Ubuntu philosophy in Southern African traditions grounds human identity itself in communal relationship and obligation to others. These are not fringe traditions. They are core to the moral heritage of much of humanity. They do not resolve the specific policy questions about how many people to admit or how to process asylum claims, but they establish a normative baseline. The humanity of the migrant is not diminished by their status, and the capacity to welcome is a moral measure of a community&#x27;s character.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s12" data-kind="visual" data-audio="audio/module-07/slide-12.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 12 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-12.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The border regime we live within today is not the natural or inevitable way of organizing human mobility. The systematic use of passports, national origin quotas, and border enforcement is largely a 20th century construction. Before the 1880s, movement within empires and across many borders was relatively unconstrained by documentation. The 1882 Chinese Exclusion Act in the United States is often marked as a founding moment of racially organized immigration restriction in democratic politics. The 20th century then saw waves of restriction after World War I, after World War II with the refugee regime, through the Cold War, and then the managed migration era of the 1990s and 2000s. The 2018 Global Compacts on Migration and on Refugees represent the most recent multilateral effort to harmonize migration governance. But both are deliberately non-binding. States refused legally enforceable international obligations. Ferris and Kerwin, reviewing ten cases of protracted displacement, find that all three official durable solutions—voluntary return, local integration, resettlement—remain largely inaccessible for the vast majority of displaced people. This is not a series of individual failures. It is a structural condition produced by sovereign states&#x27; systematic resistance to responsibility.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s13" data-kind="visual" data-audio="audio/module-07/slide-13.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 13 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-13.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>One of the most productive and pedagogically careful exercises in migration history is the examination of historical parallels with the present. The arguments made against Italian and Jewish immigrants in early 20th century America, too different to assimilate, bringers of crime and disease, threats to the cultural fabric of the nation, are structurally nearly identical to arguments made today about Latin American and Middle Eastern immigrants. The guest worker temporary framing that Germany applied to Turkish workers in the 1960s, telling itself the workers would return home after their contracts, is the same framework applied to Gulf kafala workers today, with the same outcome: long-term settlement without legal pathways to permanent residence. Paciardi&#x27;s analysis of the EU Trust Fund for Africa shows that the contemporary strategy of outsourcing border control to African states has genealogical roots in decades of European policy aimed at preventing African migration. History does not repeat exactly. The specific populations, legal frameworks, and global political environment have changed in important ways. But the structural dynamics—economic need for cheap mobile labor, political resistance to permanent integration, scapegoating during downturns—have shown remarkable persistence across more than a century.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s14" data-kind="visual" data-audio="audio/module-07/slide-14.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 14 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-14.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Before we examine the major historical migration waves, let us establish vocabulary that will recur throughout the course. Diaspora refers to a dispersed population that maintains a shared identity connected to an original homeland. The Jewish diaspora, the Irish diaspora, the African diaspora. Diasporas are created by historical migration events and continue to shape contemporary migration through the networks and cultural ties they maintain. Chain migration, sometimes called network migration, describes how migration perpetuates itself. Once a community establishes a presence in a destination, it creates information networks, social support, and reduced transition costs that enable subsequent migrants to follow. Douglas Massey and colleagues documented this mechanism extensively in their nineteen ninety-three theoretical review, and it helps explain why migration flows often outlast the original push conditions that created them. Colonial migration encompasses enormous diversity. European settlers moving to colonized territories, indentured labor systems moving South Asian and Chinese workers across colonial plantations after abolition, forced relocation of colonized populations, protracted displacement and durable solutions round out the vocabulary we will need when we assess the contemporary protection system.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s15" data-kind="visual" data-audio="audio/module-07/slide-15.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 15 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-15.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The scale of historical migration is staggering when we engage with the actual numbers. The transatlantic slave trade, the most thoroughly documented forced migration in history, transported approximately twelve point five million enslaved Africans to the Americas between fifteen hundred and nineteen hundred according to the Trans-Atlantic Slave Trade Database maintained by scholars at Emory University and other institutions. About ten point seven million survived the Middle Passage. Roughly one point eight million died during the Atlantic crossing alone. This was not merely a migration event. It was the foundational demographic process that shaped the racial, economic, and cultural geography of the Americas. At roughly the same historical moment, the great Atlantic migration was underway. Between eighteen forty and nineteen twenty, approximately sixty million Europeans migrated to the Americas and other destinations. The United States alone received roughly twenty-five million immigrants between eighteen eighty and nineteen twenty. Ireland lost approximately half its pre-famine population in a single decade. Frankema and de Haas document a parallel age of intra-African migration between eighteen fifty and nineteen sixty. And today, UN DESA counts three hundred four million international migrants as of twenty twenty-four. These are not distant curiosities. They created the diaspora communities and migration networks that structure contemporary flows.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s16" data-kind="visual" data-audio="audio/module-07/slide-16.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 16 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-16.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>One of the most intellectually productive exercises in migration history is to examine contemporary migration rhetoric against historical examples. When the Irish arrived in the United States in the 1840s and 1850s, they were described in newspapers and political speeches as racially inferior, prone to crime and drunkenness, carriers of disease, threats to Protestant American culture, Catholic conspirators loyal to a foreign religious authority. The same rhetoric, almost word for word, has been applied to successive waves of migrants: the Chinese in the 1870s and 1880s, Italians and Eastern European Jews at the turn of the 20th century, Mexicans and Central Americans today. The Chinese Exclusion Act of 1882 was the first US immigration law to exclude an entire nationality on explicitly racial grounds, presented as protecting American workers and culture, rooted in racial hierarchy ideology, and formally repealed only in 1943. Historical analysis also illuminates the relationship between managed and irregular migration. The Bracero Program between 1942 and 1964 admitted approximately 4.6 million Mexican agricultural workers through a formal bilateral agreement. When the program ended in 1964, the labor demand it served did not disappear, and the migration networks it created did not dissolve. The result was the undocumented Mexican agricultural labor force that has characterized US agriculture ever since. Policy creates consequences that outlast the policy.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s17" data-kind="visual" data-audio="audio/module-07/slide-17.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 17 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-17.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Module seven has given us the long view. We have seen that migration is ancient, that it has been organized in radically different ways across historical periods, and that the current border regime is historically recent and contingent. We have confronted the foundational violence of the transatlantic slave trade and colonial forced labor as the structural context for global migration&#x27;s racial dimensions today. We have seen how colonial relationships continue to channel contemporary migration flows decades after formal decolonization. We have traced the construction of the international refugee protection system from its post-World War II origins to its current limitations. And we have recovered religious and cultural traditions of hospitality from ancient Greek xenia to ubuntu philosophy that offer normative resources for teaching migration with ethical depth. In the next module, we zoom in from this broad historical panorama to the human scale of the migration journey itself, the routes, the dangers, the trauma, and the profound resilience of people on the move.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s18" data-kind="visual">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 18 of 18</h2>
+<img class="slideimg" src="img/module-07/slide-18.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<p>No narration on this slide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section></main>
+
+<div class="notes-panel" id="notesPanel" hidden tabindex="-1" role="region" aria-label="Slide notes and transcript"></div>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <div class="deck-progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+  <button type="button" class="nav-btn" id="prevBtn">← Previous</button>
+  <span class="deck-counter" id="deckCounter">1 / 25</span>
+  <button type="button" class="nav-btn" id="nextBtn">Next →</button>
+</nav>
+<p class="deck-foot-note">Global Migration 101 · Refugees &amp; Migrants in Our Common Home — Villanova University · Keyboard: ← → to navigate, N for notes</p>
+<div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+<audio id="narrPlayer" preload="none"></audio>
+<script src="../assets/js/deck.js"></script>
+<script>
+/* Native slide engine — narration-synced video-style scenes.
+   Every element with data-t (and optional data-tend) is fully visible in [t, tend).
+   Final state = t→infinity (elements without data-tend). Narration OFF, reduced
+   motion, print, and audio-ended all show the final state. Timings estimated from
+   the word-for-word transcripts — edit data-t/data-tend attributes to fine-tune. */
+(function(){
+  'use strict';
+  var player = document.getElementById('narrPlayer');
+  var narrBtn = document.getElementById('narrToggle');
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.nslide'));
+
+  function applySec(sec, t){
+    sec.querySelectorAll('[data-t]').forEach(function(el){
+      var bt = parseFloat(el.getAttribute('data-t'));
+      var te = el.getAttribute('data-tend');
+      var on = (t === Infinity) ? (te === null) : (t >= bt && (te === null || t < parseFloat(te)));
+      el.classList.toggle('on', on);
+      var hot = el.getAttribute('data-hot');
+      if (hot){ var hr = hot.split('~'); el.classList.toggle('hot', t !== Infinity && t >= parseFloat(hr[0]) && t < parseFloat(hr[1])); }
+    });
+    sec.querySelectorAll('.grow-group').forEach(function(g){
+      g.setAttribute('data-n', g.querySelectorAll('.col.on').length);
+    });
+    sec.querySelectorAll('[data-count]').forEach(function(c){
+      var st = parseFloat(c.getAttribute('data-start'));
+      var target = parseFloat(c.getAttribute('data-count'));
+      var dec = parseInt(c.getAttribute('data-dec')||'0');
+      var frac = (t === Infinity) ? 1 : Math.min(1, Math.max(0,(t-st)/1.4));
+      c.textContent = (target*frac).toFixed(dec) + (c.getAttribute('data-suffix')||'');
+    });
+  }
+  function narrOn(){ return narrBtn && narrBtn.getAttribute('aria-pressed') === 'true'; }
+  function active(){ return document.querySelector('.nslide.active'); }
+
+  // final state everywhere at load
+  slides.forEach(function(s){ applySec(s, Infinity); });
+  if (reduced || !player) return;
+
+  player.addEventListener('timeupdate', function(){
+    var a = active(); if (!a) return;
+    if (narrOn() && a.getAttribute('data-audio') && player.src.indexOf(a.getAttribute('data-audio').replace('audio/','')) !== -1){
+      applySec(a, player.currentTime);
+    }
+  });
+  player.addEventListener('seeked', function(){ var a=active(); if(a && narrOn()) applySec(a, player.currentTime); });
+  player.addEventListener('ended', function(){ var a=active(); if(a) applySec(a, Infinity); });
+  if (narrBtn) narrBtn.addEventListener('click', function(){
+    setTimeout(function(){
+      var a = active(); if (!a) return;
+      applySec(a, narrOn() ? player.currentTime || 0 : Infinity);
+    }, 60);
+  });
+  // when a slide becomes active: start from 0 if narration on, else final state
+  slides.forEach(function(sec){
+    new MutationObserver(function(){
+      if (sec.classList.contains('active')) applySec(sec, narrOn() && sec.getAttribute('data-audio') ? 0 : Infinity);
+    }).observe(sec, {attributes:true, attributeFilter:['class']});
+  });
+  window.__nApply = function(id, t){ var el = document.getElementById(id); if (el) applySec(el, t === -1 ? Infinity : t); };
+  window.addEventListener('beforeprint', function(){ slides.forEach(function(s){ applySec(s, Infinity); }); });
 })();
-</script></body></html>
+</script>
+<script>
+document.querySelectorAll('.pgrid').forEach(function(g){
+  for (var i=0;i<100;i++){
+    var el = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx', 6+(i%20)*10.6); el.setAttribute('cy', 8+Math.floor(i/20)*17);
+    el.setAttribute('r', 4.2);
+    el.setAttribute('fill', (i===7||i===33||i===61||i===88) ? '#EC7006' : '#B9CFDE');
+    g.appendChild(el);
+  }
+});
+</script>
+</body>
+</html>
