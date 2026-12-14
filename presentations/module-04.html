@@ -1,67 +1,490 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Module 4 Presentation · Drivers of Migration</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture: Migration Data and Global Trends — Global Migration 101</title>
+<meta name="description" content="Narrated presentation for Module 4: Drivers of Migration — understanding why people move.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/RMCH_Icon_Color_web.png">
+<link rel="stylesheet" href="../assets/css/deck.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;background:#052C47;font-family:Inter,system-ui,sans-serif}
-.segbar{position:fixed;top:0;left:0;right:0;height:10px;display:flex;z-index:5}.segbar i{display:block;height:100%}
-.sg{background:#8EC152;width:22%}.sb{background:#348DBC;width:34%}.so{background:#EC7006;width:13%}.sy{background:#F7A803;width:9%}.sp{background:#B47AB3;width:10%}.ss{flex:1;background:#65B4E5}
-.stage{position:fixed;inset:10px 0 64px 0;display:flex;align-items:center;justify-content:center}
-.stage img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.45)}
-.bar{position:fixed;left:0;right:0;bottom:0;height:64px;background:#073F64;display:flex;align-items:center;gap:14px;padding:0 18px;color:#BEE3F8}
-.bar .lbl{font:700 14px Montserrat;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar button{background:#348DBC;border:none;color:#fff;font:700 15px Inter;border-radius:8px;padding:9px 16px;cursor:pointer}
-.bar button:disabled{opacity:.4;cursor:default}
-.bar .counter{font:600 14px Inter;min-width:64px;text-align:center}
-.bar .aud{margin-left:auto;display:flex;align-items:center;gap:10px;font:600 12.5px Inter}
-.bar .toggle{background:#0d4f7d}
-.bar .toggle.on{background:#8EC152;color:#073F64}
-</style></head><body>
-<div class="segbar"><i class="sg"></i><i class="sb"></i><i class="so"></i><i class="sy"></i><i class="sp"></i><i class="ss"></i></div>
-<div class="stage"><img id="slide" src="img/module-04/slide-01.png" alt="Slide 1"></div>
-<div class="bar">
-<span class="lbl">Module 4 · Drivers of Migration</span>
-<button id="prev">&#8592; Prev</button>
-<span class="counter" id="ctr">1 / 25</span>
-<button id="next">Next &#8594;</button>
-<span class="aud">
-<button id="play" class="toggle">&#9654; Narration</button>
-<button id="auto" class="toggle">Auto-advance: off</button>
-</span>
-</div>
-<audio id="narr"></audio>
-<script>
-(function(){
-var N=25, NARR=24, i=1, auto=false, playing=false;
-var img=document.getElementById('slide'), ctr=document.getElementById('ctr'),
-    a=document.getElementById('narr'), bPlay=document.getElementById('play'),
-    bAuto=document.getElementById('auto');
-function pad(n){return (n<10?'0':'')+n}
-function show(n, keepPlay){
-  i=Math.max(1,Math.min(N,n));
-  img.src='img/module-04/slide-'+pad(i)+'.png'; img.alt='Slide '+i;
-  ctr.textContent=i+' / '+N;
-  document.getElementById('prev').disabled=(i===1);
-  document.getElementById('next').disabled=(i===N);
-  a.pause();
-  if(i<=NARR){ a.src='../audio/module-04/slide-'+pad(i)+'.mp3';
-    bPlay.disabled=false;
-    if(keepPlay&&playing){a.play().catch(function(){});} else {playing=false;bPlay.textContent='\u25B6 Narration';bPlay.classList.remove('on');}
-    if(keepPlay&&playing){bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}
-  } else { a.removeAttribute('src'); bPlay.disabled=true; playing=false; bPlay.textContent='\u25B6 Narration'; bPlay.classList.remove('on'); }
+.sync-wrap{position:relative;display:block;width:100%;max-height:calc(100vh - 190px)}
+.sync-wrap img.slide-art{width:100%;max-height:calc(100vh - 190px)}
+.sync-build .sync-base,.sync-dim .sync-base{transition:opacity .5s ease,filter .5s ease}
+.sync-dim .sync-base{filter:brightness(.5) saturate(.45)}
+.sync-build .sync-base{opacity:.14}
+.sync-r{position:absolute;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease;border-radius:8px;pointer-events:none}
+.sync-r.on{opacity:1}
+.sync-r.pulse{animation:syncPulse 1.5s ease}
+@keyframes syncPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,110,158,0)}35%{box-shadow:0 0 0 6px rgba(29,110,158,.5)}}
+@media (prefers-reduced-motion:reduce){.sync-dim .sync-base,.sync-build .sync-base{filter:none;opacity:1}.sync-r{display:none}.sync-r.pulse{animation:none}}
+
+
+
+/* ---- mobile reflow for dense slides (WCAG 1.4.10 reflow) ---- */
+@media (max-width:700px){
+  .nslide{aspect-ratio:auto !important;height:auto !important;min-height:72vw !important;overflow:visible !important;width:100% !important}
+  .nslide .stitle{position:static !important;padding:7% 4.5% 2% !important;display:block !important}
+  .nslide [style*="position:absolute;inset:0"]{position:static !important;padding:4% 4.5% 6% !important}
+  .nslide [style*="position:absolute;left:4.5%"]{position:static !important;margin:10px 4.5% 6% !important}
+  .nslide .scene{position:static !important;padding:6% 6% 8% !important}
+  .nslide .wraprow{flex-wrap:wrap !important}
+  .nslide .wraprow>*{flex:1 1 46% !important;min-width:46% !important}
+  .nslide .wraprow svg{max-width:64px !important}
+  .nslide .takegrid{grid-template-columns:1fr 1fr !important;grid-template-rows:none !important}
+  .nslide .stackrow{flex-direction:column !important;position:static !important;padding:4% 4.5% 6% !important}
+  .nslide .stackrow>div{flex:0 0 auto !important}
+  .nslide .segbot{display:none}
 }
-document.getElementById('prev').onclick=function(){show(i-1,true)};
-document.getElementById('next').onclick=function(){show(i+1,true)};
-document.addEventListener('keydown',function(e){
-  if(e.key==='ArrowRight'||e.key===' ')show(i+1,true);
-  if(e.key==='ArrowLeft')show(i-1,true);
-});
-bPlay.onclick=function(){
-  if(playing){a.pause();playing=false;bPlay.textContent='\u25B6 Narration';bPlay.classList.remove('on');}
-  else{a.play().then(function(){playing=true;bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}).catch(function(){});}
-};
-bAuto.onclick=function(){auto=!auto;bAuto.textContent='Auto-advance: '+(auto?'on':'off');bAuto.classList.toggle('on',auto);};
-a.addEventListener('ended',function(){ if(auto&&i<N){show(i+1,false); if(i<=NARR){a.play().then(function(){playing=true;bPlay.textContent='\u275A\u275A Narration';bPlay.classList.add('on');}).catch(function(){});} } });
-show(1,false);
+
+/* ---- full-bleed designer slide images ---- */
+.nslide .slideimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+@media (max-width:700px){.nslide .slideimg{position:static !important;height:auto !important}}
+</style>
+<style>
+/* ===== native video-style slides ===== */
+.nslide{position:relative;background:#fff;aspect-ratio:16/9;width:min(100%,calc((100vh - 200px)*1.7778));margin-left:auto;margin-right:auto;overflow:hidden;padding:0;container-type:inline-size}
+.nslide .segbar{position:absolute;top:0;left:0;right:0;height:2.6%;display:flex;z-index:6}
+.nslide .segbar .g{background:#8EC152;width:22%}.nslide .segbar .b{background:#348DBC;width:34%}.nslide .segbar .o{background:#EC7006;width:13%}.nslide .segbar .y{background:#F7A803;width:9%}.nslide .segbar .p{background:#B47AB3;width:10%}.nslide .segbar .sp{flex:1}
+.nslide .segbot{position:absolute;bottom:0;right:0;width:46%;height:2.2%;display:flex;z-index:6}
+.nslide .segbot .b{background:#348DBC;width:55%}.nslide .segbot .g{background:#8EC152;width:20%}.nslide .segbot .o{background:#EC7006;width:15%}.nslide .segbot .p{background:#B47AB3;width:10%}
+.nslide .stitle{position:absolute;top:4.6%;left:4.5%;font-family:Montserrat,Arial;font-weight:800;color:#348DBC;font-size:clamp(15px,2.2cqw,27px);margin:0;z-index:6}
+.nslide{--blue:#348DBC;--navy:#073F64;--orange:#EC7006;--green:#8EC152;--purple:#B47AB3;--gold:#F7A803;--ltblue:#65B4E5;--gray:#545454}
+
+.nslide.dk{background:var(--navy)}
+.nslide.dk .stitle{color:#fff}
+.nslide .hot{box-shadow:0 0 0 3px var(--orange), 0 8px 24px rgba(236,112,6,.28)}
+/* timed visibility — full opacity or gone */
+.nslide .tv{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.nslide .tv.on{opacity:1;visibility:visible}
+.nslide .rise{transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,visibility .5s}
+.nslide .rise.on{transform:none}
+/* scenes */
+.nslide .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5%;padding:10.5% 7% 6%}
+.nslide .cap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);text-align:center;font-size:clamp(15px,2.3cqw,26px);line-height:1.3;max-width:82%}
+.nslide .cap em{color:var(--orange);font-style:normal}
+.nslide svg.illo{width:min(44%,400px);height:auto}
+/* chips + banners + cards */
+.nslide .chiprow{display:flex;gap:1.2%;flex-wrap:wrap;justify-content:center}
+.nslide .chip{background:rgba(52,141,188,.1);border:1.5px solid var(--blue);color:var(--navy);border-radius:99px;padding:.5% 1.6%;font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .chip.oc{border-color:var(--orange);background:rgba(236,112,6,.09)}
+.nslide .chip.gc{border-color:var(--green);background:rgba(142,193,82,.12)}
+.nslide .chip.pc{border-color:var(--purple);background:rgba(180,122,179,.12)}
+.nslide .banner{background:rgba(52,141,188,.12);border-left:6px solid var(--blue);border-radius:6px;padding:1.4% 3%;text-align:center;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(13px,1.95cqw,22px);line-height:1.35}
+.nslide .quotecard{background:#fff;border:2.5px solid var(--blue);border-radius:12px;padding:2.2% 3%;max-width:78%;box-shadow:0 6px 22px rgba(7,63,100,.12);text-align:center}
+.nslide .quotecard .qt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(15px,2.2cqw,25px);line-height:1.35}
+.nslide .quotecard .qa{color:var(--gray);font:600 clamp(11px,1.4cqw,16px) Inter,Arial;margin-top:8px}
+/* grow groups (cards share full width/height) */
+.nslide .cols{display:flex;min-height:0}
+.nslide .col{flex:1 1 0;padding:.5% 1.4%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-left:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-width:0}
+.nslide .col:first-child{border-left:0}
+.nslide .col:not(.on){flex-grow:.001;padding:0;border-left-color:transparent;overflow:hidden}
+.nslide .col svg.ic{width:clamp(30px,4.8cqw,54px);height:auto;margin:2px 0;transition:width .5s ease}
+.nslide .col h3{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.15;margin:1px 0;transition:font-size .5s ease}
+.nslide .col .d{color:var(--gray);font-size:clamp(9.5px,1.25cqw,14px);line-height:1.3;max-width:38ch;transition:font-size .5s ease}
+.nslide .grow-group[data-n="1"] .col svg.ic{width:clamp(64px,10cqw,110px)}
+.nslide .grow-group[data-n="1"] .col h3{font-size:clamp(21px,3cqw,34px)}
+.nslide .grow-group[data-n="1"] .col .d{font-size:clamp(14px,1.85cqw,20px);max-width:46ch}
+.nslide .grow-group[data-n="2"] .col svg.ic{width:clamp(48px,7.5cqw,84px)}
+.nslide .grow-group[data-n="2"] .col h3{font-size:clamp(16px,2.4cqw,27px)}
+.nslide .grow-group[data-n="2"] .col .d{font-size:clamp(12px,1.55cqw,17px)}
+.nslide .grow-group[data-n="3"] .col svg.ic{width:clamp(38px,5.8cqw,66px)}
+.nslide .grow-group[data-n="3"] .col h3{font-size:clamp(13px,1.95cqw,22px)}
+.nslide .grow-group[data-n="3"] .col .d{font-size:clamp(10.5px,1.35cqw,15px)}
+/* vertical grow rows */
+.nslide .rowsv{display:flex;flex-direction:column;min-height:0}
+.nslide .rowv{flex:1 1 0;display:flex;align-items:center;gap:2.5%;padding:.6% 2%;border-top:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-height:0}
+.nslide .rowv:first-child{border-top:0}
+.nslide .rowv:not(.on){flex-grow:.001;padding:0;border-top-color:transparent;overflow:hidden}
+.nslide .rowv .myth{flex:0 0 30%;color:var(--gray);font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .rowv .myth s{color:#9aa3ab}
+.nslide .rowv .real{flex:1;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(14px,2.1cqw,25px);line-height:1.25}
+.nslide .rowv .real em{font-style:normal;color:var(--orange)}
+.nslide .rowv .real .tealx{color:#1FA9A5}
+/* focus strip (defs slide) */
+.nslide .focus{flex:1;position:relative;margin-top:1%}
+.nslide .fpanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3.5%;padding:0 6%}
+.nslide .fpanel svg.illo{width:clamp(66px,12%,120px)}
+.nslide .fpanel .ftxt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.9cqw,22px);line-height:1.35;max-width:60ch;text-align:left}
+.nslide .fpanel .ftxt small{display:block;font:500 .72em Inter,Arial;color:var(--gray);margin-top:4px}
+.nslide .fpanel .bignum{font-family:Montserrat,Arial;font-weight:800;color:var(--purple);font-size:clamp(32px,5.6cqw,62px);line-height:1;flex:0 0 auto}
+.nslide .qband{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 3%}
+/* stats */
+.nslide .nums{display:flex;align-items:center;gap:4%;width:100%}
+.nslide .num{flex:1;text-align:center}
+.nslide .bignm{font-family:Montserrat,Arial;font-weight:800;font-size:clamp(38px,7.6cqw,88px);line-height:1;letter-spacing:-.02em}
+.nslide .n-b{color:var(--blue)}.nslide .n-o{color:var(--orange)}.nslide .n-g{color:#5a9435}.nslide .n-p{color:var(--purple)}
+.nslide .lbl{color:var(--gray);font-size:clamp(12px,1.6cqw,18px);margin-top:4px}
+.nslide .vr{width:2px;align-self:stretch;background:var(--navy);opacity:.45}
+.nslide .gridwrap{display:flex;align-items:center;gap:3%;margin-top:1%}
+.nslide .gridwrap .gcap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.85cqw,20px);line-height:1.35;max-width:44ch;text-align:left}
+.nslide .thesisline{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);text-align:center;font-size:clamp(14px,2.1cqw,23px);border-top:3px solid var(--green);padding-top:1.5%;margin-top:1%;width:78%}
+/* centered theory scenes + fluid graphics */
+.nslide .scene.theory{padding:11.5% 6.5% 6%}
+.nslide .trow{display:flex;align-items:center;justify-content:center;gap:5%;width:100%}
+.nslide .bigcirc{flex:0 0 auto;width:min(33%,310px);aspect-ratio:1;border:5px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5%;box-shadow:0 8px 26px rgba(7,63,100,.12)}
+.nslide .bigcirc h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(15px,2.5cqw,29px);margin:0 0 6px;line-height:1.12}
+.nslide .bigcirc .d{color:var(--gray);font-size:clamp(11px,1.45cqw,16px);line-height:1.35;max-width:26ch}
+.nslide .tside{flex:0 1 46%;display:flex;flex-direction:column;gap:10px;position:relative}
+.nslide .tcap{font-family:Montserrat,Arial;font-weight:600;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.4}
+.nslide .tcap small{color:var(--gray);font-weight:500}
+.nslide .fluid{position:absolute;inset:0}
+.nslide .circ{position:absolute;border:3px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.8%}
+.nslide .circ h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(11px,1.7cqw,20px);margin:0 0 3px;line-height:1.1}
+.nslide .circ .d{font-size:clamp(9px,1.15cqw,13px);color:var(--gray);line-height:1.3}
+.nslide .c-g{border-color:var(--green)}.nslide .c-o{border-color:var(--orange)}.nslide .c-p{border-color:var(--purple)}.nslide .c-y{border-color:var(--gold)}.nslide .c-lb{border-color:var(--ltblue)}
+.nslide .core{background:var(--blue);border:none}
+.nslide .core h3{color:#fff}
+.nslide .callout6{position:absolute;background:#fff;border:2px solid var(--blue);border-radius:8px;padding:.6% 1%;font-size:clamp(8px,1.05cqw,12.5px);line-height:1.3;color:var(--gray);box-shadow:2px 3px 0 rgba(7,63,100,.15);z-index:4}
+.nslide .callout6 b{display:block;color:var(--navy)}
+.nslide svg.arrowsN{position:absolute;inset:0;width:100%;height:100%}
+.nslide .inset{position:absolute;left:2.5%;bottom:5%;width:27%;background:#fff;border:2px solid var(--ltblue);border-radius:10px;padding:1.1% 1.3%;box-shadow:0 4px 14px rgba(7,63,100,.14);z-index:4}
+.nslide .inset .it{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(9px,1.15cqw,13.5px);line-height:1.25;margin-top:4px}
+.nslide .inset .it small{color:var(--gray);font-weight:500}
+/* readings + cover extras */
+.nslide .readgrid{display:flex;flex-direction:column;gap:1cqw;width:92%;margin-top:1%;flex:0 0 auto}
+.nslide .read{display:flex;align-items:center;gap:2%;background:#fff;border:1.5px solid #073F6426;border-left:6px solid var(--blue);border-radius:8px;padding:1% 2%}
+.nslide .read b{font-family:Montserrat,Arial;color:var(--navy);font-size:clamp(11.5px,1.55cqw,18px)}
+.nslide .read span{color:var(--gray);font-size:clamp(10px,1.3cqw,15px)}
+.nslide .cover-title{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(28px,5.2cqw,62px);line-height:1.08;text-align:center;margin:0;letter-spacing:-.01em}
+.nslide .cover-sub{font-family:Montserrat,Arial;font-weight:700;color:var(--blue);font-size:clamp(15px,2.4cqw,28px);text-align:center;line-height:1.3;margin:0}
+.nslide .lockup{max-width:min(34%,320px);height:auto}
+@media (prefers-reduced-motion:reduce){.nslide .tv{transition:none}.nslide .col,.nslide .rowv{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to slides</a>
+<header class="deck-top">
+  <a class="back" href="../index.html">Home</a>
+  <a class="back" href="../modules/module-04.html">← Module page</a>
+  <p class="deck-name">Drivers of Migration</p>
+  <div class="deck-tools">
+    <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
+    <button type="button" class="tool-btn" id="notesToggle" aria-expanded="false" aria-controls="notesPanel">Notes &amp; transcript</button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="Lecture slides: Foundations of Global Migration">
+<section class="slide nslide cover" id="s1" data-kind="cover" data-audio="audio/module-04/slide-01.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Drivers of Migration</h2>
+<div class="scene">
+  <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
+  <h1 class="cover-title">Drivers of<br>Migration</h1>
+  <p class="cover-sub tv rise" data-t="1.5">Understanding why people move</p>
+  <div class="chiprow tv rise" data-t="4"><span class="chip">Push &amp; pull — and beyond</span><span class="chip gc">Aspirations &amp; capabilities</span><span class="chip oc">Multi-causal analysis</span></div>
+  <div class="lbl" style="letter-spacing:.14em;font-weight:600">GLOBAL MIGRATION 101 · FOUNDATIONS</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Welcome to Module 4: Drivers of Migration. In this session, we will explore the complex systemic forces that shape human mobility and immobility around the globe.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s2" data-kind="visual" data-audio="audio/module-04/slide-02.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 2 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-02.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Every year, millions of people cross borders or move internally. Some flee immediate crises; others seek to escape chronic stasis. This module moves beyond simplistic labels like &#x27;economic migrant&#x27; or &#x27;environmental refugee&#x27; to establish an evidence-based, multi-causal framework. The analytical focus is not simply listing reasons for movement but understanding how aspirations, capabilities, structural forces, and social networks interact. We analyze migration as a systemic process, establishing an academically rigorous vocabulary to critique public narratives and model complex migration dynamics.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s3" data-kind="visual" data-audio="audio/module-04/slide-03.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 3 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-03.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Our analysis scales from basic multi-causal mapping to complex structural systems. We begin by establishing a precise analytical vocabulary, examine the categories of migration drivers, and progress to advanced feedback models. The goal is to move from identifying why single-cause explanations fail to conducting multi-level systems analysis across macro, meso, and micro layers. This structural approach provides the analytical tools to evaluate the competing theories and public narratives that shape global migration policy.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s4" data-kind="visual" data-audio="audio/module-04/slide-04.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 4 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-04.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Consider a smallholder farmer in rural Senegal navigating cascading crises. Public debates insist on labeling him. He is either an economic migrant or a climate refugee. Both labels fail to capture his reality. His movement is a household survival strategy, not a single-cause reaction. Long before any drought, national agricultural market structures have placed him in a precarious financial position, leaving him heavily indebted with a limited economic future. When severe drought destroys his peanut crops, it is the final precipitating stressor on an already broken financial foundation. His decision to move is the product of compounding, overlapping pressures where historical economic inequality, credit debt, and environmental shock are inseparable. Analyzing his experience through a single isolated driver misrepresents the dynamics of modern migration.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s5" data-kind="visual" data-audio="audio/module-04/slide-05.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 5 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-05.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>A rigorous analysis of migration requires a precise analytical vocabulary. A frequent pitfall in both academic and public discourse is confusing a person&#x27;s reason to migrate with their ability to do so. To analyze these pathways clearly, we distinguish long-term structural drivers, the dry tinder, from immediate triggering events, the spark. We also separate facilitators, the resources, social capital, and networks that enable movement, from barriers such as physical distance, financial costs, and legal restrictions. This vocabulary prevents the oversimplification of migration as a linear, automatic response to external pressure.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s6" data-kind="visual" data-audio="audio/module-04/slide-06.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 6 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-06.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Demographer Everett Lee&#x27;s nineteen sixty-six push-pull model remains the classic starting point for migration theory. Its enduring influence lies in its intuitive structure. Lee conceptualizes migration as the net result of origin negatives, the pushes, and destination positives, the pulls. Intervening obstacles, such as physical distance, national borders, and immigration laws, stand between these spaces. These factors do not operate in a vacuum. They are filtered through personal thresholds and subjective perceptions. The model establishes that a desire to migrate does not automatically translate into a completed journey.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s7" data-kind="visual" data-audio="audio/module-04/slide-07.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 7 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-07.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Despite its popularity, the push-pull model has severe theoretical limitations. It suffers from a microbehavioral bias, treating migrants as atomized, rational actors making mathematical trade-offs in a historical vacuum. This ignores how structural historical relationships, such as colonial ties, trade agreements, and established corridors, shape and channel human movement. Furthermore, the model is deterministic. It assumes that an environmental or economic push automatically translates into movement, overlooking the immense resources and capabilities required to migrate. To capture these dynamics, we must look beyond push-pull to the aspirations capabilities framework.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s8" data-kind="visual" data-audio="audio/module-04/slide-08.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 8 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-08.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Economic drivers are often presented as the primary cause of migration, yet they operate under highly divergent theoretical assumptions. Neoclassical models focus on wage differentials and employment disparities between countries, conceptualizing migration as an individual cost-benefit calculation for utility maximization. In contrast, the new economics of labor migration shifts the unit of analysis from the individual to the household. Here, migration is a risk-sharing strategy designed to diversify income, secure remittances, and overcome local market failures in insurance and credit. In rural Albania, this played out directly. When insufficient land left one family unable to sustain itself, the husband migrated to Greece for seasonal labor while his wife managed the household and decided how remittances were spent, prioritizing food, health, and education over reinvestment in farming. These competing economic perspectives reveal that wage gaps are not a necessary condition for movement. Rather, households strategically deploy labor to mitigate local economic precarity.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s9" data-kind="visual" data-audio="audio/module-04/slide-09.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 9 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-09.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>A persistent myth in public policy is that local economic development automatically reduces emigration. The migration hump model demonstrates that this relationship is non-linear, as seen in the Todgha Oasis Valley of Morocco. Despite significant local development, rising household incomes, and improved living standards over several decades, outmigration to Europe continued unabated. This occurred because local economic development expanded human capabilities. Families who previously harbored the desire to move but lacked the financial means could suddenly afford expensive international visas, passports, and travel costs. Emigration rates only begin to decline when local opportunities and wages reach a threshold where staying becomes competitive with moving abroad, challenging development as deterrence strategies.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s10" data-kind="visual" data-audio="audio/module-04/slide-10.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 10 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-10.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Political drivers continuously structure the environments where migration decisions are made. Macro-level conditions such as systemic corruption, state fragility, and institutional discrimination degrade local habitability over decades. These underlying conditions often combine with immediate political triggers, such as sudden policy shifts, direct persecution, or state actions that abruptly alter the timing of departure. Sudan illustrates this trajectory starkly. Decades of political fragility preceded the conflict that erupted in twenty twenty-three, and by the end of twenty twenty-five had displaced over nine million people internally and driven nearly a million more across borders. Political migration is not merely a sudden reaction to crisis; it is often the culmination of long-term structural failures in governance and human rights.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s11" data-kind="visual" data-audio="audio/module-04/slide-11.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 11 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-11.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Public narratives often portray violent conflict as an automatic, singular driver of mass flight. A systemic approach models conflict as a multi-stage process. It begins with chronic structural fragility, such as gang territorial hegemony in Central America or deep-seated ethnic and militia threats in West Africa. This background fragility establishes a high baseline of vulnerability. When violence erupts, it acts as a precipitating trigger that interacts with existing economic precarity and family networks, determining not only who moves but who has the resources to escape and who remains trapped in the zone of conflict.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s12" data-kind="visual" data-audio="audio/module-04/slide-12.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 12 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-12.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Environmental change shapes mobility through highly diverse mechanisms. We must distinguish rapid-onset shocks from slow-onset environmental decay. Rapid events such as hurricanes, floods, or earthquakes displace large populations instantly. However, empirical data from the Internal Displacement Monitoring Centre demonstrates that rapid-onset mobility is overwhelmingly internal, temporary, and localized. When Hurricane Melissa struck the Caribbean in October twenty twenty-five, Cuba preemptively evacuated seven hundred thirty-five thousand people and recorded almost no long-term displacement, while Jamaica, with far fewer preemptive evacuations, still had roughly two hundred seventy-nine thousand people displaced months later, showing how preparedness shapes outcomes as much as the hazard itself. Slow-onset decay operates on a different timeline entirely. In India&#x27;s West Bengal and Northern Bangladesh, gradual riverbank erosion has displaced tens of thousands of people with no single flashpoint at all. And unlike most rapid-onset cases, none of these households were able to return. Affected populations facing rapid shocks typically prioritize returning to rebuild their homes as soon as physical safety is restored rather than embarking on international journeys.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s13" data-kind="visual" data-audio="audio/module-04/slide-13.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 13 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-13.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>A central challenge in migration research is breaking the trap of environmental determinism. Public media frequently present a direct, simplistic link between environmental shocks and mass international migration. Empirical research demonstrates that environmental changes rarely act in isolation. Instead, they operate through crucial mediating variables, primarily livelihood decline. In Senegal, agricultural market structures put smallholder farmers in a precarious financial position, leaving many indebted before climate shocks even arrive. When drought occurs, it acts as a final push rather than a sole driver. Similarly, in the dry corridor of Guatemala, a farmer&#x27;s response to rainfall variability is dictated by off-farm income. Those with diverse income streams perceive the same climate signals but choose to stay, proving that social buffers completely mediate environmental pressure.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s14" data-kind="visual" data-audio="audio/module-04/slide-14.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 14 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-14.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Social and demographic drivers establish the baseline of migration decisions, yet they are frequently marginalized in public debates that focus solely on wages or conflict. Family dynamics, gender roles, and social structures dictate who has the agency to leave and who is expected to stay. Researchers Ortega and Macabasaag&#x27;s study on aspiring nurse migrants in the Philippines illustrates this through the concept of acquiescent immobility. Many highly trained nurses possessing the exact qualifications required to secure high-paying positions in the United States or Europe choose to remain in low-wage clinics in Manila. They prioritize caregiving responsibilities for aging parents, demonstrating how social capital, household structures, and relational obligations can actively redirect or constrain economic self-interest.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s15" data-kind="visual" data-audio="audio/module-04/slide-15.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 15 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-15.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Beyond family caregiving, migration is also shaped by marriage, education, and cultural expectations that operate somewhat independently of economic or political conditions. Marriage migration moves people across borders to join a spouse, governed as much by family reunification policy as by any labor market. Educational migration follows a related logic. Students who move abroad to study often find that the experience itself becomes a durable pathway toward longer-term settlement, gradually reshaping both the community they left and the one they join. In many regions, a broader culture of migration takes hold, where emigration becomes an expected life stage rather than an exceptional choice, particularly for young men, for whom leaving can carry social status and signal the transition into adulthood. These social and cultural drivers interact with demographic conditions such as population growth, youth unemployment, and shifting household composition. None of these conditions causes migration on its own, but each shapes how strongly other pressures are felt across a population.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s16" data-kind="visual" data-audio="audio/module-04/slide-16.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 16 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-16.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>A comprehensive understanding of any migration system requires integrating three distinct levels of analysis: macro structures, meso institutions, and micro contexts. Micro contexts encompass personal characteristics including age, gender, educational level, and subjective risk tolerance. Macro structures operate on a global scale involving wage disparities, geopolitical instability, and state border regimes. The critical, often overlooked link is the meso level. Meso institutions, including recruitment agencies, migrant networks, and smuggling operations, bridge the gap, translating macro structural constraints into localized micro level opportunities. Analyzing a migration corridor requires tracing how these three levels interact.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s17" data-kind="visual" data-audio="audio/module-04/slide-17.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 17 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-17.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Cataloguing separate drivers—economic, political, environmental, social—still leaves us with what geographer Ronald Skeldon called a list of factors lacking any framework to bring them together in an explanatory system. A genuine systems approach, first proposed by geographer Akin Mabogunje in 1970, insists that once migration begins, it does not simply respond to its original causes—it reshapes the conditions that produced it. Consider West Africa, where deforestation degrades local ecosystems, weakening agricultural livelihoods, which forces households into mobility or trapped immobility, which in turn disrupts children’s schooling and deepens the very vulnerability that drove the original shock. Each stage feeds forward into the next, while outcomes at the household level loop back to reshape structural vulnerability over time. This is not a one-way chain of cause and effect. It is a self-reinforcing system in which economic, environmental, and social drivers interact and amplify one another rather than operating in isolation. Interpreting migration at this level of complexity requires more than a list of factors—it requires tracing the loops themselves.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s18" data-kind="visual" data-audio="audio/module-04/slide-18.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 18 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-18.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>In 2002, migration scholar Jørgen Carling introduced the aspiration/ability model, which separated the desire to migrate from the capability to do so. Carling developed this framework through fieldwork in Cape Verde, where emigration is so deeply embedded in daily life that nearly every young person encounters it as a live decision. Minda, one of Carling’s informants, illustrates the voluntary non-migrant category directly. At 20, with a father who had worked abroad for years and a clear pathway available to her, she chose instead to stay, study, and become a doctor in Cape Verde. Carling argued that traditional theories overemphasize actual movement, making immobility analytically invisible. By separating aspiration and ability, the model defines three distinct categories: migrants, who possess both the desire and the capability to move; voluntary non-migrants, who choose to stay; and involuntary non-migrants, who wish to leave but are trapped by financial, social, or legal barriers. This framework shifts our focus from the act of migration itself to the structural barriers that restrict human mobility.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s19" data-kind="visual" data-audio="audio/module-04/slide-19.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 19 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-19.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Scoping reviews of involuntary immobility reveal that being trapped in place carries severe, often ignored psychological consequences. Immobility is not merely the absence of movement; it is an active, lived state of stasis that erodes well-being. In The Gambia, researcher Konrad Susso documented naps, a local idiom of distress describing the deep depression, anxiety, and social shame experienced by young men unable to emigrate, representing a blocked rite of passage to adulthood. In Iran, researchers Asaish and Kazemipour identified homo emigratorius, a state where individuals physically remain in their home country but are psychologically detached, disengaging from local civic and economic life because their cognitive energy is consumed by preparing to leave. These concepts expose the profound psychosocial costs of restricted capabilities.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s20" data-kind="visual" data-audio="audio/module-04/slide-20.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 20 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-20.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Migration scholar Hein de Haas expanded upon Carling&#x27;s model by elaborating the aspirations capabilities framework, drawing on economist Amartya Sen&#x27;s capabilities approach. De Haas conceptualizes human mobility not merely as the physical act of moving, but as the capability to choose where to live, including the option to stay. He distinguishes between the instrumental dimension of migration, using movement as a means to achieve an end like higher income, and the intrinsic dimension, human mobility as a fundamental freedom and well-being enhancing factor in its own right. This framework integrates almost all forms of mobility and immobility, demonstrating how macro structural changes shape people&#x27;s capabilities and aspirations in complex nonlinear ways.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s21" data-kind="visual" data-audio="audio/module-04/slide-21.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 21 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-21.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Migrant networks operate at the meso level to drive the process of cumulative causation. A common assumption is that if the original economic or political shock ceases, the migration flow will also stop. Sociologist Douglas Massey&#x27;s theory of cumulative causation demonstrates that once a migration flow begins, it alters the social and economic structures of both origin and destination communities. Pioneer migrants act as bridgeheads, sending back critical information, offering temporary housing, and facilitating employment. This social capital lowers the financial costs and physical risks for subsequent travelers. Over time, the network functions as a reinforcing feedback loop, turning migration into a self-perpetuating system that outlasts its original structural causes.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s22" data-kind="visual" data-audio="audio/module-04/slide-22.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 22 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-22.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Sociologist Asunción Fresneda-Flot&#x27;s situated framework humanizes our analytical lens by conceptualizing migrants not as abstract economic variables, cheap labor units, or passive subjects of regulation, but as complete persons. The framework evaluates three intersecting dimensions: the cognitive, how individuals subjectively interpret information and immigration laws; the emotional, their anxieties, hopes, and attachments to place; and the relational, the family obligations and social networks that shape their decisions. This perspective bridges macro-level structural forces with micro-level lived experiences, recognizing that rationality and emotionality are mutually reinforcing aspects of human agency.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s23" data-kind="visual" data-audio="audio/module-04/slide-23.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 23 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-23.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>State migration policies frequently suffer from structural paradoxes because they treat migration as a linear, mechanical response to control measures. The policy paradox lies in the fact that increased border restrictions and deterrence measures rarely reduce the underlying aspiration to migrate. Instead, they primarily affect the capabilities and channels of movement. Consider György, who crossed a European border alone and was turned back twice. On his third attempt, fearing another failed solo crossing, he paid a smuggler roughly one hundred and fifty dollars for a single guided crossing and was apprehended within minutes of reaching the other side. His aspiration to migrate never wavered; deterrence only changed the method. When legal pathways are closed, border enforcement does not stop migration. Rather, it increases the demand for smuggling networks, drives migrants toward more hazardous routes, and raises the financial and physical risks of the journey. Deterrence policies thus transform what could be managed, orderly movement into highly precarious, undocumented survival strategies.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s24" data-kind="visual" data-audio="audio/module-04/slide-24.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 24 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-24.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>At its core, migration happens when pressures, aspirations, opportunities, and resources come together. Four fundamental lessons guide our ongoing analysis. First, migration is inherently multi-causal, requiring us to reject single-lever explanations. Second, we must look beyond push-pull determinism to separate migration aspirations from capabilities, making involuntary immobility analytically visible. Third, migrant networks act as cumulative feedback loops that sustain migration systems long after their initial triggers have faded. Fourth, border restrictions suffer from structural paradoxes, often increasing the precarity and physical risks of the journey without reducing the underlying volume of movement. These system-level frameworks are the analytical foundation for interpreting migration as the complex adaptive process it truly is.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s25" data-kind="visual">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 25 of 25</h2>
+<img class="slideimg" src="img/module-04/slide-25.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<p>No narration on this slide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section></main>
+
+<div class="notes-panel" id="notesPanel" hidden tabindex="-1" role="region" aria-label="Slide notes and transcript"></div>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <div class="deck-progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+  <button type="button" class="nav-btn" id="prevBtn">← Previous</button>
+  <span class="deck-counter" id="deckCounter">1 / 25</span>
+  <button type="button" class="nav-btn" id="nextBtn">Next →</button>
+</nav>
+<p class="deck-foot-note">Global Migration 101 · Refugees &amp; Migrants in Our Common Home — Villanova University · Keyboard: ← → to navigate, N for notes</p>
+<div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+<audio id="narrPlayer" preload="none"></audio>
+<script src="../assets/js/deck.js"></script>
+<script>
+/* Native slide engine — narration-synced video-style scenes.
+   Every element with data-t (and optional data-tend) is fully visible in [t, tend).
+   Final state = t→infinity (elements without data-tend). Narration OFF, reduced
+   motion, print, and audio-ended all show the final state. Timings estimated from
+   the word-for-word transcripts — edit data-t/data-tend attributes to fine-tune. */
+(function(){
+  'use strict';
+  var player = document.getElementById('narrPlayer');
+  var narrBtn = document.getElementById('narrToggle');
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.nslide'));
+
+  function applySec(sec, t){
+    sec.querySelectorAll('[data-t]').forEach(function(el){
+      var bt = parseFloat(el.getAttribute('data-t'));
+      var te = el.getAttribute('data-tend');
+      var on = (t === Infinity) ? (te === null) : (t >= bt && (te === null || t < parseFloat(te)));
+      el.classList.toggle('on', on);
+      var hot = el.getAttribute('data-hot');
+      if (hot){ var hr = hot.split('~'); el.classList.toggle('hot', t !== Infinity && t >= parseFloat(hr[0]) && t < parseFloat(hr[1])); }
+    });
+    sec.querySelectorAll('.grow-group').forEach(function(g){
+      g.setAttribute('data-n', g.querySelectorAll('.col.on').length);
+    });
+    sec.querySelectorAll('[data-count]').forEach(function(c){
+      var st = parseFloat(c.getAttribute('data-start'));
+      var target = parseFloat(c.getAttribute('data-count'));
+      var dec = parseInt(c.getAttribute('data-dec')||'0');
+      var frac = (t === Infinity) ? 1 : Math.min(1, Math.max(0,(t-st)/1.4));
+      c.textContent = (target*frac).toFixed(dec) + (c.getAttribute('data-suffix')||'');
+    });
+  }
+  function narrOn(){ return narrBtn && narrBtn.getAttribute('aria-pressed') === 'true'; }
+  function active(){ return document.querySelector('.nslide.active'); }
+
+  // final state everywhere at load
+  slides.forEach(function(s){ applySec(s, Infinity); });
+  if (reduced || !player) return;
+
+  player.addEventListener('timeupdate', function(){
+    var a = active(); if (!a) return;
+    if (narrOn() && a.getAttribute('data-audio') && player.src.indexOf(a.getAttribute('data-audio').replace('audio/','')) !== -1){
+      applySec(a, player.currentTime);
+    }
+  });
+  player.addEventListener('seeked', function(){ var a=active(); if(a && narrOn()) applySec(a, player.currentTime); });
+  player.addEventListener('ended', function(){ var a=active(); if(a) applySec(a, Infinity); });
+  if (narrBtn) narrBtn.addEventListener('click', function(){
+    setTimeout(function(){
+      var a = active(); if (!a) return;
+      applySec(a, narrOn() ? player.currentTime || 0 : Infinity);
+    }, 60);
+  });
+  // when a slide becomes active: start from 0 if narration on, else final state
+  slides.forEach(function(sec){
+    new MutationObserver(function(){
+      if (sec.classList.contains('active')) applySec(sec, narrOn() && sec.getAttribute('data-audio') ? 0 : Infinity);
+    }).observe(sec, {attributes:true, attributeFilter:['class']});
+  });
+  window.__nApply = function(id, t){ var el = document.getElementById(id); if (el) applySec(el, t === -1 ? Infinity : t); };
+  window.addEventListener('beforeprint', function(){ slides.forEach(function(s){ applySec(s, Infinity); }); });
 })();
-</script></body></html>
+</script>
+<script>
+document.querySelectorAll('.pgrid').forEach(function(g){
+  for (var i=0;i<100;i++){
+    var el = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx', 6+(i%20)*10.6); el.setAttribute('cy', 8+Math.floor(i/20)*17);
+    el.setAttribute('r', 4.2);
+    el.setAttribute('fill', (i===7||i===33||i===61||i===88) ? '#EC7006' : '#B9CFDE');
+    g.appendChild(el);
+  }
+});
+</script>
+</body>
+</html>
