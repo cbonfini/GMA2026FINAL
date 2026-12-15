@@ -1088,7 +1088,7 @@ window.addEventListener('DOMContentLoaded', function () {
     function MMinitMapper() {
         if (window.__mmMapReady) return;
         window.__mmMapReady = true;
-        map = L.map('map').setView([20, 0], 2);
+        map = L.map('map').setView([20, 0], 2); window.__mmMap = map;
         map.attributionControl.setPrefix('Leaflet');
 
         document.getElementById('map').style.background = '#DCEBF4';
@@ -1111,31 +1111,77 @@ window.addEventListener('DOMContentLoaded', function () {
         try {
             var P = window.MM_PLACES; if (!P) return null;
             var norm = function(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ,.'-]/g,' ').replace(/\s+/g,' ').trim(); };
-            var q = norm(locationStr); if (!q) return null;
+            var q = norm(locationStr); if (!q) return null; var picked = (window.__mmPicked||{})[q]; if (picked) return picked;
             var parts = q.split(',').map(function(t){ return t.trim(); }).filter(Boolean);
-            var cityQ = parts[0], ctryQ = parts.length > 1 ? parts[parts.length-1] : null;
+            var cityQ = parts[0], hint = parts.length > 1 ? parts[parts.length-1] : null;
+            var STATES = {al:'alabama',ak:'alaska',az:'arizona',ar:'arkansas',ca:'california',co:'colorado',ct:'connecticut',de:'delaware',fl:'florida',ga:'georgia',hi:'hawaii',id:'idaho',il:'illinois',in:'indiana',ia:'iowa',ks:'kansas',ky:'kentucky',la:'louisiana',me:'maine',md:'maryland',ma:'massachusetts',mi:'michigan',mn:'minnesota',ms:'mississippi',mo:'missouri',mt:'montana',ne:'nebraska',nv:'nevada',nh:'new hampshire',nj:'new jersey',nm:'new mexico',ny:'new york',nc:'north carolina',nd:'north dakota',oh:'ohio',ok:'oklahoma',or:'oregon',pa:'pennsylvania',ri:'rhode island',sc:'south carolina',sd:'south dakota',tn:'tennessee',tx:'texas',ut:'utah',vt:'vermont',va:'virginia',wa:'washington',wv:'west virginia',wi:'wisconsin',wy:'wyoming',dc:'district of columbia'};
+            var PROV = {on:'ontario',qc:'quebec',bc:'british columbia',ab:'alberta',mb:'manitoba',sk:'saskatchewan',ns:'nova scotia',nb:'new brunswick',nl:'newfoundland',pe:'prince edward island'};
+            var dn = null; try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+            var isoNameCache = {};
+            function isoName(cc){ if (!(cc in isoNameCache)) { var n=''; try { n = dn ? norm(dn.of(cc)) : ''; } catch (e) {} isoNameCache[cc]=n; } return isoNameCache[cc]; }
+            function stateHint(h){
+                if (!h) return null;
+                var code = null, name = null;
+                if (STATES[h]) { code = h.toUpperCase(); }
+                else { for (var k in STATES) if (STATES[k] === h) { code = k.toUpperCase(); break; } }
+                if (code) return { cc: 'US', admin: code };
+                if (PROV[h]) return { cc: 'CA', admin: null };
+                for (var k2 in PROV) if (PROV[k2] === h) return { cc: 'CA', admin: null };
+                return null;
+            }
             var alias = P.aliases || {};
-            function countryCoords(name){
-                if (!name) return null;
-                var want = alias[name] || null, hit = null, i, c;
-                for (i = 0; i < P.countries.length; i++) { c = P.countries[i]; if (norm(c[0]) === name || (want && c[0] === want)) { hit = c; break; } }
-                if (!hit) for (i = 0; i < P.countries.length; i++) { c = P.countries[i]; if (norm(c[0]).indexOf(name) === 0) { hit = c; break; } }
+            function countryHintISO(h){
+                if (!h) return null;
+                if (h === 'usa' || h === 'us' || h === 'united states' || h === 'united states of america' || h === 'america') return 'US';
+                if (h === 'uk' || h === 'united kingdom' || h === 'britain' || h === 'england' || h === 'scotland' || h === 'wales') return 'GB';
+                var seen = {};
+                for (var i = 0; i < P.cities.length; i++) { seen[P.cities[i][1]] = 1; }
+                var ccs = Object.keys(seen), exact = null, pre = null;
+                for (var j2 = 0; j2 < ccs.length; j2++) {
+                    var nm = isoName(ccs[j2]); if (!nm) continue;
+                    if (nm === h) { exact = ccs[j2]; break; }
+                    if (!pre && nm.indexOf(h) === 0) pre = ccs[j2];
+                }
+                return exact || pre;
+            }
+            function countryCoords(nameOrIso){
+                if (!nameOrIso) return null;
+                var want = alias[nameOrIso] || null, hit = null, i2, c2;
+                for (i2 = 0; i2 < P.countries.length; i2++) { c2 = P.countries[i2]; if (norm(c2[0]) === nameOrIso || (want && c2[0] === want)) { hit = c2; break; } }
+                if (!hit) for (i2 = 0; i2 < P.countries.length; i2++) { c2 = P.countries[i2]; if (norm(c2[0]).indexOf(nameOrIso) === 0) { hit = c2; break; } }
                 return hit ? [hit[1], hit[2]] : null;
             }
-            var cand = [], i, c, n;
-            for (i = 0; i < P.cities.length; i++) { c = P.cities[i]; n = norm(c[0]); if (n === cityQ) cand.push(c); }
-            if (!cand.length) for (i = 0; i < P.cities.length; i++) { c = P.cities[i]; if (norm(c[0]).indexOf(cityQ) === 0) cand.push(c); }
+            var st = stateHint(hint);
+            var iso = st ? st.cc : countryHintISO(hint);
+            function pickCities(matchFn){
+                var out = [], i3, c3;
+                for (i3 = 0; i3 < P.cities.length; i3++) { c3 = P.cities[i3]; if (matchFn(c3)) out.push(c3); }
+                return out;
+            }
+            var exact = pickCities(function(c){ return norm(c[0]) === cityQ; });
+            var cand = exact.length ? exact : pickCities(function(c){ return norm(c[0]).indexOf(cityQ) === 0; });
+            if (cand.length && st) {
+                var inState = cand.filter(function(c){ return c[1] === st.cc && (!st.admin || c[5] === st.admin); });
+                if (!inState.length && st.admin) inState = cand.filter(function(c){ return c[1] === st.cc; });
+                cand = inState;
+            } else if (cand.length && iso) {
+                cand = cand.filter(function(c){ return c[1] === iso; });
+            }
             if (cand.length) {
-                var cc = countryCoords(ctryQ), best = null, score = -1;
-                cand.forEach(function(c){
-                    var s = c[4];
-                    if (cc) { var d = Math.pow(c[2]-cc[0],2) + Math.pow(c[3]-cc[1],2); s = -d; }
-                    if (best === null || s > score) { best = c; score = s; }
-                });
+                var best = cand[0];
+                for (var i4 = 1; i4 < cand.length; i4++) if (cand[i4][4] > best[4]) best = cand[i4];
                 return [best[2], best[3]];
             }
-            var cc2 = countryCoords(cityQ); if (cc2) return cc2;
-            var cc3 = countryCoords(ctryQ); if (cc3) return cc3;
+            if (st && st.admin) {
+                var stateCities = pickCities(function(c){ return c[1] === st.cc && c[5] === st.admin; });
+                if (stateCities.length) { var sla = 0, slo = 0; stateCities.forEach(function(c){ sla += c[2]; slo += c[3]; }); return [sla/stateCities.length, slo/stateCities.length]; }
+            }
+            if (iso) {
+                var byIso = pickCities(function(c){ return c[1] === iso; });
+                if (byIso.length) { var top = byIso[0]; for (var i5 = 1; i5 < byIso.length; i5++) if (byIso[i5][4] > top[4]) top = byIso[i5]; return [top[2], top[3]]; }
+            }
+            var cc4 = countryCoords(cityQ); if (cc4) return cc4;
+            var cc5 = countryCoords(hint); if (cc5) return cc5;
         } catch (e) { console.error("Offline place lookup failed", e); }
         return null;
     }
@@ -1157,7 +1203,7 @@ window.addEventListener('DOMContentLoaded', function () {
         const toCoords = await geocode(toVal);
 
         statusText.textContent = (!fromCoords || !toCoords)
-            ? "Couldn't place one of those names on the map — the move was still added to the timeline."
+            ? "Couldn't find one of those names in the built-in index — the move is on the timeline. Tip: for a small village, type its name, click its spot on the map to pin it, then add the move again."
             : "";
         document.getElementById('add-btn').disabled = false;
 
@@ -1284,6 +1330,113 @@ function copyEmbed(){
     b.textContent='Select the code above and copy';
   });
 }
+</script>
+<style id="mm-ac-css">
+.mm-ac{position:absolute;left:0;right:0;top:100%;z-index:4000;background:#fff;border:1px solid #c9d6df;border-radius:10px;box-shadow:0 12px 32px rgba(7,63,100,.18);margin-top:4px;max-height:280px;overflow-y:auto;display:none}
+.mm-ac.open{display:block}
+.mm-ac button{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;padding:9px 14px;border:none;background:#fff;cursor:pointer;color:#33332E}
+.mm-ac button .mm-ac-c{color:#54788f;font-size:.82rem}
+.mm-ac button:hover,.mm-ac button.active{background:#EAF2F8}
+</style>
+<script id="mm-ac-js">
+(function(){
+  'use strict';
+  var P = window.MM_PLACES; if (!P) return;
+  window.__mmPicked = window.__mmPicked || {};
+  var norm = function(t){ return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ,.'-]/g,' ').replace(/\s+/g,' ').trim(); };
+  var STATES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',DC:'Washington DC'};
+  var dn = null; try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+  var cName = {};
+  function countryName(cc){ if (!(cc in cName)) { var v = cc; try { v = dn ? dn.of(cc) : cc; } catch (e) {} cName[cc] = v; } return cName[cc]; }
+  function label(c){
+    var mid = '';
+    if (c[1] === 'US' && STATES[c[5]]) mid = STATES[c[5]] + ', ';
+    return c[0] + ', ' + mid + countryName(c[1]);
+  }
+  function search(q){
+    q = norm(q); if (q.length < 2) return [];
+    var exact = [], pre = [], i, c, n;
+    for (i = 0; i < P.cities.length; i++) {
+      c = P.cities[i]; n = norm(c[0]);
+      if (n === q) { exact.push(c); }
+      else if (n.indexOf(q) === 0) { if (pre.length < 400) pre.push(c); }
+    }
+    var byPop = function(a,b){ return b[4] - a[4]; };
+    exact.sort(byPop); pre.sort(byPop);
+    return exact.concat(pre).slice(0, 8);
+  }
+  function attach(input){
+    if (!input || input.__mmAc) return; input.__mmAc = true;
+    var wrap = input.parentElement; if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+    var box = document.createElement('div'); box.className = 'mm-ac'; box.setAttribute('role','listbox'); wrap.appendChild(box);
+    var items = [], idx = -1, timer = null;
+    function close(){ box.classList.remove('open'); box.innerHTML = ''; items = []; idx = -1; }
+    function choose(c){
+      var l = label(c);
+      input.value = l;
+      window.__mmPicked[norm(l)] = [c[2], c[3]];
+      close(); input.focus();
+    }
+    function render(list){
+      box.innerHTML = ''; items = []; idx = -1;
+      if (!list.length) { close(); return; }
+      list.forEach(function(c){
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','option');
+        var mid = (c[1] === 'US' && STATES[c[5]]) ? STATES[c[5]] + ' · ' : '';
+        b.innerHTML = '<b>' + c[0] + '</b> <span class="mm-ac-c">' + mid + countryName(c[1]) + '</span>';
+        b.addEventListener('mousedown', function(ev){ ev.preventDefault(); choose(c); });
+        box.appendChild(b); items.push({el: b, c: c});
+      });
+      box.classList.add('open');
+    }
+    input.addEventListener('input', function(){
+      clearTimeout(timer);
+      var v = input.value;
+      timer = setTimeout(function(){ render(search(v)); }, 90);
+    });
+    input.addEventListener('keydown', function(e){
+      if (!box.classList.contains('open')) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        idx = e.key === 'ArrowDown' ? Math.min(idx + 1, items.length - 1) : Math.max(idx - 1, 0);
+        items.forEach(function(it, k){ it.el.classList.toggle('active', k === idx); });
+        items[idx].el.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); choose(items[idx].c); }
+      else if (e.key === 'Escape') { close(); }
+    });
+    input.addEventListener('blur', function(){ setTimeout(close, 150); });
+  }
+  var lastInput = null, pinNote = null;
+  function notify(input, msg){
+    if (pinNote) pinNote.remove();
+    pinNote = document.createElement('div');
+    pinNote.textContent = msg;
+    pinNote.style.cssText = 'position:absolute;left:0;top:100%;margin-top:4px;background:#073F64;color:#fff;font-size:.82rem;padding:5px 12px;border-radius:8px;z-index:4001';
+    input.parentElement.appendChild(pinNote);
+    setTimeout(function(){ if (pinNote) { pinNote.remove(); pinNote = null; } }, 2600);
+  }
+  function hookMap(){
+    if (window.__mmClickHook) return;
+    var m = window.__mmMap;
+    if (m && m.on) {
+      window.__mmClickHook = true;
+      m.on('click', function(ev){
+        if (!lastInput) return;
+        var v = lastInput.value.trim();
+        if (!v) return;
+        window.__mmPicked[norm(v)] = [Math.round(ev.latlng.lat*100)/100, Math.round(ev.latlng.lng*100)/100];
+        notify(lastInput, '\u{1F4CD} \u201C' + v + '\u201D pinned to the spot you clicked');
+      });
+    }
+  }
+  setInterval(hookMap, 700);
+  function init(){
+    var f = document.getElementById('move-from'), t = document.getElementById('move-to');
+    attach(f); attach(t);
+    [f, t].forEach(function(el){ if (el) el.addEventListener('focus', function(){ lastInput = el; }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 </body>
 </html>
