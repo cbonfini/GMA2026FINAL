@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Map Builder — A Learning Lab from Refugees &amp; Migrants in Our Common Home</title>
+<meta name="description" content="An interactive learning module in which students classify real evidence from six migration cases into drivers, triggers, facilitators, and barriers, with immediate feedback on their reasoning.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#328CBE; --charcoal:#4B4B46; --light-blue:#64B4E6; --green:#8CC350;
+  --gold:#F5AA00; --orange:#F06E05; --purple:#B478B4;
+  --paper:#FFFFFF; --wash:#F7F9FB; --line:#E3E3DE; --muted:#7C7C74;
+  --font:'Inter',Arial,Helvetica,sans-serif;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--charcoal);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:2.4px;font-weight:700;color:var(--blue);margin:0 0 14px}
+.eyebrow.gold{color:var(--gold)}
+h1,h2,h3,h4{font-weight:800;margin:0;letter-spacing:-.01em}
+.section-title{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;text-transform:uppercase;letter-spacing:1.2px;font-weight:800}
+.rule{border:0;border-top:4px solid var(--blue);margin:22px 0 0}
+.rule.thin{border-top-width:2px}
+.lede{font-size:1.05rem;color:#5E5E57;max-width:62ch}
+section{padding:76px 0;border-bottom:1px solid var(--line)}
+section.wash{background:var(--wash)}
+
+header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-right:auto}
+.brand .mark{width:auto;height:38px;flex:0 0 auto;display:block}
+.brand b{display:block;font-size:.82rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--blue);line-height:1.2}
+.brand span span{display:block;font-size:.6rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.nav a.link{font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;text-decoration:none;color:var(--charcoal)}
+.nav a.link:hover{color:var(--blue)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;padding:11px 20px;border-radius:4px;border:2px solid var(--blue);color:#fff;background:var(--blue);transition:.2s}
+.btn:hover{background:var(--light-blue);border-color:var(--light-blue)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.lg{font-size:.8rem;padding:15px 28px}
+@media(max-width:820px){.nav .link.hide-sm{display:none}}
+
+.hero{padding:70px 0 0;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;text-transform:uppercase;letter-spacing:.5px;margin:6px 0 0}
+.hero .sub{font-size:1.15rem;color:#5E5E57;margin:22px 0 0;max-width:52ch}
+.hero .sub em{color:var(--charcoal);font-style:normal;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.meta-row{display:flex;flex-wrap:wrap;gap:26px;margin:34px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.meta-row div{font-size:.68rem;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.meta-row b{display:block;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--charcoal);font-weight:700}
+.hero-art{border:1px solid var(--line);border-radius:10px;background:var(--wash);padding:26px}
+.hero-art figcaption{font-size:.68rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-top:14px;font-weight:700}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px}}
+
+.two{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px}
+@media(max-width:900px){.two{grid-template-columns:1fr;gap:26px}}
+.pull{border-left:4px solid var(--gold);padding:4px 0 4px 20px;margin:28px 0 0}
+.pull p{margin:0;font-size:1.02rem;color:#5E5E57}
+.pull cite{display:block;margin-top:10px;font-style:normal;font-size:.68rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+.obj-list{display:grid;grid-template-columns:1fr 1fr;gap:30px 44px;margin-top:38px}
+@media(max-width:820px){.obj-list{grid-template-columns:1fr}}
+.obj{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.obj .n{font-size:1.5rem;font-weight:800;color:var(--light-blue);line-height:1}
+.obj h3{font-size:1.02rem;margin-bottom:4px}
+.obj p{margin:0;font-size:.93rem;color:#5E5E57}
+
+.sub-label{font-size:.7rem;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;color:var(--blue);margin:0 0 10px}
+.sub-rule{border:0;border-top:1px solid var(--line);margin:0 0 26px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:6px;background:#fff;padding:24px 22px 20px;display:flex;flex-direction:column;transition:.2s}
+.card:hover{border-color:var(--light-blue);box-shadow:0 6px 18px rgba(50,140,190,.08)}
+.card .icon{width:26px;height:26px;color:var(--blue);margin-bottom:22px}
+.card .kind{font-size:.62rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:6px}
+.card h3{font-size:1.12rem;text-transform:uppercase;letter-spacing:.9px;line-height:1.2;margin-bottom:10px}
+.card p{margin:0 0 20px;font-size:.86rem;color:#66665F;line-height:1.55}
+.card .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.card .foot a{font-size:.68rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;text-decoration:none;color:var(--blue)}
+.card .foot a:hover{text-decoration:underline}
+
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:40px}
+@media(max-width:900px){.figs{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.figs{grid-template-columns:1fr}}
+.fig{border-top:4px solid var(--blue);padding-top:16px}
+.fig b{display:block;font-size:2.1rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+.fig span{display:block;font-size:.86rem;color:#66665F;margin-top:8px}
+.fig small{display:block;margin-top:10px;font-size:.64rem;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.fig:nth-child(2){border-color:var(--orange)}
+.fig:nth-child(3){border-color:var(--gold)}
+.fig:nth-child(4){border-color:var(--purple)}
+
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px;align-items:start}
+@media(max-width:820px){.legend{grid-template-columns:1fr 1fr}}
+.leg-chip{border-radius:4px;padding:14px 16px}
+.leg-chip b{display:block;font-size:.8rem;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+.leg-chip span{display:block;font-size:.82rem;color:#66665F}
+.leg-chip.driver{background:#F1EBF4;border-left:4px solid var(--purple)}
+.leg-chip.driver b{color:#8A5D91}
+.leg-chip.trigger{background:#FDECE0;border-left:4px solid var(--orange)}
+.leg-chip.trigger b{color:var(--orange)}
+.leg-chip.facilitator{background:#E9F3FA;border-left:4px solid var(--blue)}
+.leg-chip.facilitator b{color:var(--blue)}
+.leg-chip.barrier{background:#EEEEEC;border-left:4px solid var(--charcoal)}
+.leg-chip.barrier b{color:var(--charcoal)}
+
+.init{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:center}
+@media(max-width:820px){.init{grid-template-columns:1fr}}
+.close{text-align:center;padding:96px 0}
+.close h2{font-size:clamp(2rem,5vw,3.2rem);text-transform:uppercase;letter-spacing:1px}
+.close p{max-width:60ch;margin:22px auto 30px;color:#5E5E57}
+
+footer{background:var(--charcoal);color:#DDDDD8;padding:60px 0 40px;border:0}
+footer a{color:var(--light-blue)}
+.foot-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:44px}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr;gap:26px}}
+.foot-mark{width:auto;height:96px;background:#fff;padding:12px 16px;border-radius:8px}
+footer b.ft{display:block;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:10px}
+footer p{font-size:.85rem;color:#B6B6B0;margin:0 0 14px}
+.foot-bar{border-top:1px solid #5F5F58;margin-top:36px;padding-top:18px;font-size:.72rem;color:#9A9A93;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="gma-sitebar" style="font-family:Montserrat,Arial,sans-serif;background:#fff;border-bottom:1px solid #e4ecf2;padding:9px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:9999"><a href="../../../index.html" style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;color:#073F64;text-decoration:none;letter-spacing:.03em"><img src="../../../assets/img/RMCH_Icon_Color_web.png" alt="" style="height:26px;width:auto">GLOBAL MIGRATION 101</a><nav aria-label="Course site" style="margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;font-family:Inter,Arial,sans-serif;font-size:.84rem"><a href="../../../index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Home</a><a href="../../../modules.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Modules</a><a href="../../../presentations/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Lectures</a><a href="../../../interactives.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;background:#eef4f9;color:#073F64;font-weight:600;white-space:nowrap">Interactives</a><a href="../../../interviews.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Interviews</a><a href="../../../glossary/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Glossary</a><a href="../../../resources.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Resources</a><a href="../../../teaching-guide.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Teaching Guide</a></nav></div><script>if(window.self!==window.top){var gsb=document.getElementById('gma-sitebar');if(gsb)gsb.style.display='none';}</script>
+
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/rmch-icon.png" alt="Refugees &amp; Migrants in Our Common Home">
+      <span><b>Case Map Builder</b><span>Refugees &amp; Migrants in Our Common Home</span></span>
+    </a>
+    <a class="link hide-sm" href="#companion">Downloads</a>
+    <a class="link hide-sm" href="teachers.html">Teachers&rsquo; Area</a>
+    <a class="btn" href="module/index.html">Open the builder</a>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Learning Lab &middot; Opening Minds, Hearts, and Hands</p>
+      <p style="margin:0;font-size:.95rem;color:var(--muted);font-weight:600">A mapping instrument, not a quiz</p>
+      <h1>Case Map<br>Builder</h1>
+      <p class="sub"><em>&ldquo;No single factor is ever the whole story.&rdquo;</em> Students read real evidence from
+      six documented migration cases and classify each piece into a driver, trigger, facilitator, or barrier
+      &mdash; with immediate feedback explaining the reasoning behind every answer.</p>
+      <div class="cta-row">
+        <a class="btn lg" href="module/index.html">Open the builder</a>
+        <a class="btn lg ghost" href="#companion">Companion materials</a>
+      </div>
+      <div class="meta-row">
+        <div><b>10&ndash;15 min</b>Solo practice</div>
+        <div><b>6 real cases</b>Each with its own evidence</div>
+        <div><b>4 categories</b>Driver, trigger, facilitator, barrier</div>
+        <div><b>No account</b>Runs in the browser</div>
+      </div>
+    </div>
+
+    <figure class="hero-art">
+      <svg viewBox="0 0 520 320" role="img" aria-label="An evidence statement being sorted into one of four labeled categories: driver, trigger, facilitator, barrier.">
+        <rect width="520" height="320" rx="8" fill="#F0F5F9"/>
+        <rect x="30" y="130" width="200" height="70" rx="8" fill="#fff" stroke="#4B4B46" stroke-width="2"/>
+        <text x="130" y="158" text-anchor="middle" font-family="Inter,Arial" font-size="10.5" fill="#4B4B46">"A severe drought destroys</text>
+        <text x="130" y="174" text-anchor="middle" font-family="Inter,Arial" font-size="10.5" fill="#4B4B46">his entire peanut harvest."</text>
+        <g stroke="#9a988e" stroke-width="1.6" fill="none">
+          <line x1="230" y1="150" x2="300" y2="60"/>
+          <line x1="230" y1="160" x2="300" y2="130"/>
+          <line x1="230" y1="170" x2="300" y2="210"/>
+          <line x1="230" y1="180" x2="300" y2="270"/>
+        </g>
+        <g font-family="Inter,Arial" font-size="12" font-weight="700">
+          <rect x="300" y="40" width="180" height="38" rx="8" fill="#F1EBF4" stroke="#B478B4" stroke-width="2"/>
+          <text x="390" y="64" text-anchor="middle" fill="#8A5D91">DRIVER</text>
+          <rect x="300" y="110" width="180" height="38" rx="8" fill="#FDECE0" stroke="#F06E05" stroke-width="2.5"/>
+          <text x="390" y="134" text-anchor="middle" fill="#F06E05">TRIGGER &#10003;</text>
+          <rect x="300" y="190" width="180" height="38" rx="8" fill="#E9F3FA" stroke="#328CBE" stroke-width="2"/>
+          <text x="390" y="214" text-anchor="middle" fill="#328CBE">FACILITATOR</text>
+          <rect x="300" y="252" width="180" height="38" rx="8" fill="#EEEEEC" stroke="#4B4B46" stroke-width="2"/>
+          <text x="390" y="276" text-anchor="middle" fill="#4B4B46">BARRIER</text>
+        </g>
+      </svg>
+      <figcaption>Classify the evidence &mdash; the lab explains why, either way</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Lab overview</p>
+      <h2 class="section-title">What this<br>lab is</h2>
+      <hr class="rule">
+    </div>
+    <div>
+      <p class="lede">Case Map Builder presents students with six real, documented migration cases &mdash;
+      a Senegalese fisherman, a Guatemalan farming family, a nurse who chooses to stay in Manila, and others
+      &mdash; broken into individual pieces of evidence. For each piece, students choose whether it's a driver,
+      a trigger, a facilitator, or a barrier, using the lab's own working definitions.</p>
+
+      <p class="lede">Every answer gets an explanation, right or wrong, tied to the specific reasoning behind
+      that classification &mdash; not just whether the click was correct. Several cases include at least one
+      genuinely ambiguous item on purpose: a factor that looks like a driver in one context and a barrier in
+      another. Not every case uses all four categories, and the lab doesn't force one.</p>
+
+      <p class="lede">A running score tracks progress through each case, and students can move between cases
+      freely to compare how the same category shows up differently across different lives.</p>
+
+      <div class="pull">
+        <p>The point isn't landing on the "right" click every time. It's noticing that the same fact can
+        belong to a different category depending on what else is true in that person's life.</p>
+        <cite>&mdash; from the facilitator guide</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wash">
+  <div class="wrap">
+    <p class="eyebrow">Learning objectives</p>
+    <h2 class="section-title">Paired learning outcomes</h2>
+    <hr class="rule">
+    <div class="gma-paired" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:16px 0 6px;max-width:1000px"><div><h3 style="margin:0 0 10px;font-size:1rem">Undergraduate</h3><ol style="margin:0;padding-left:20px;font-size:.95rem;line-height:1.5"><li style="margin:0 0 8px">Identify and explain the major economic, political, social, environmental, and conflict-related drivers of migration</li><li style="margin:0 0 8px">Explain the push-pull model, recognise its limitations, and describe how migration drivers interact and change over time</li><li style="margin:0 0 8px">Distinguish between the desire to migrate and the resources or capacity required to move, including the influence of migrant networks</li><li style="margin:0 0 8px">Apply a multi-causal framework to analyse real migration flows or case studies</li></ol></div><div><h3 style="margin:0 0 10px;font-size:1rem">Graduate</h3><ol style="margin:0;padding-left:20px;font-size:.95rem;line-height:1.5"><li style="margin:0 0 8px">Analyze how structural, historical, institutional, and individual factors interact to shape migration decisions, mobility, and immobility</li><li style="margin:0 0 8px">Develop and interpret systems models that show the complex relationships among migration drivers, aspirations, capabilities, resources, and migrant networks</li><li style="margin:0 0 8px">Critically evaluate competing theories and dominant public narratives about migration using evidence from real migration flows or case studies</li></ol></div></div><p style="margin:12px 0 0;font-size:.85rem;opacity:.75">Paired learning outcomes of Module 4, which this lab supports.</p>
+  </div>
+</section>
+
+<section id="companion">
+  <div class="wrap">
+    <p class="eyebrow">For facilitators</p>
+    <h2 class="section-title">Companion materials</h2>
+    <hr class="rule">
+    <p class="lede" style="margin-top:24px">The lab runs as solo practice, in class or as pre-work, followed by
+    discussion. Teaching with it? The <a href="teachers.html">Teachers&rsquo; Area</a> has a copy-paste embed
+    code for Canvas, Moodle, Blackboard, and Brightspace, plus teaching notes.</p>
+
+    <div style="margin-top:44px">
+      <p class="sub-label">Instructor essentials</p>
+      <hr class="sub-rule">
+      <div class="cards">
+
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/>
+          </svg>
+          <p class="kind">PDF</p>
+          <h3>Facilitator Guide</h3>
+          <p>Learning objectives, session plans, discussion prompts organized by theme, and guidance on
+          debriefing disagreements with the lab's own classifications.</p>
+          <div class="foot"><a href="downloads/facilitator-guide.pdf" download>Download PDF &darr;</a></div>
+        </article>
+
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16.5 12 21l9-4.5"/>
+          </svg>
+          <p class="kind">PDF</p>
+          <h3>Discussion Questions</h3>
+          <p>Seminar-ready prompts organized by theme: classification precision, context-dependence, and the
+          single-cause narratives students bring in with them.</p>
+          <div class="foot"><a href="downloads/discussion-questions.pdf" download>Download PDF &darr;</a></div>
+        </article>
+
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 5h13v9H8l-5 4z"/><path d="M8 5V3h13v9h-3"/>
+          </svg>
+          <p class="kind">PDF</p>
+          <h3>Student Worksheet</h3>
+          <p>A take-home companion: a place to log your score and reasoning per case, then apply the same
+          framework by hand to a migration story of your own choosing.</p>
+          <div class="foot"><a href="downloads/student-worksheet.pdf" download>Download PDF &darr;</a></div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wash">
+  <div class="wrap">
+    <p class="eyebrow">Context</p>
+    <h2 class="section-title">The four categories, at a glance</h2>
+    <hr class="rule">
+    <div class="legend">
+      <div class="leg-chip driver"><b>Driver</b><span>A long-term structural condition present before any single event.</span></div>
+      <div class="leg-chip trigger"><b>Trigger</b><span>The immediate event that changes the timing of a decision.</span></div>
+      <div class="leg-chip facilitator"><b>Facilitator</b><span>A resource or connection that makes movement easier.</span></div>
+      <div class="leg-chip barrier"><b>Barrier</b><span>A condition &mdash; legal, financial, or relational &mdash; that makes movement harder.</span></div>
+    </div>
+    <p style="margin-top:28px;font-style:italic;color:#5E5E57;max-width:70ch">The same condition can occupy more
+    than one box depending on the case. That's not an error in the lab &mdash; it's the point students are
+    meant to notice.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap init">
+    <img class="mark" src="assets/rmch-icon.png" alt="Refugees &amp; Migrants in Our Common Home" style="width:140px;height:auto">
+    <div>
+      <p class="eyebrow gold">The initiative</p>
+      <h2 class="section-title">Refugees &amp; Migrants in Our Common Home</h2>
+      <hr class="rule">
+      <p class="lede" style="margin-top:20px">RMCH is a global initiative mobilizing academic communities for
+      action on forced displacement, led by <strong>Villanova University</strong> in partnership with Catholic
+      universities and research institutes worldwide.</p>
+      <p class="lede">Its mission is to open minds through rigorous scholarship, open hearts through encounter,
+      and open hands through concrete solidarity with people on the move.</p>
+    </div>
+  </div>
+</section>
+
+<section class="close" style="background:var(--blue);color:#fff;border:0">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#DCEFFA">Ready?</p>
+    <h2 style="color:#fff">Open the builder.</h2>
+    <p style="color:#EAF4FB">Six cases, four categories, and a reason behind every answer.</p>
+    <a class="btn lg" style="background:#fff;color:var(--blue);border-color:#fff" href="module/index.html">Open the builder</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <img class="foot-mark" src="assets/rmch-icon.png" alt="Refugees &amp; Migrants in Our Common Home">
+    </div>
+    <div>
+      <b class="ft">About this lab</b>
+      <p>A practice tool built for Global Migration 101. Six cases are drawn from documented reporting and
+      course readings, each broken into evidence for classification.</p>
+      <b class="ft" style="margin-top:18px">Sources include</b>
+      <p>Lee (1966); Massey et al. (1993); Carling (2002); de Haas (2021); UNHCR Global Trends; IDMC Global
+      Report on Internal Displacement.</p>
+    </div>
+  </div>
+  <div class="wrap foot-bar">
+    <span>&copy; Refugees &amp; Migrants in Our Common Home</span>
+    <span><a href="https://www.migrationandacademia.org" target="_blank" rel="noopener">migrationandacademia.org</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
