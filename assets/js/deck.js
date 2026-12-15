@@ -46,7 +46,7 @@
     fill.style.width = (((i + 1) / total) * 100) + '%';
     prevBtn.disabled = i === 0;
     nextBtn.disabled = i === total - 1;
-    if (history.replaceState) history.replaceState(null, '', '#/' + (i + 1));
+    try { if (history.replaceState) history.replaceState(null, '', '#/' + (i + 1)); } catch (e) { /* sandboxed iframes (LMS embeds, previews) forbid URL updates */ }
     announcer.textContent = slideLabel(i);
     renderNotes(i);
     if (focusSlide) { s.setAttribute('tabindex', '-1'); s.focus({ preventScroll: false }); }
