@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a City Changed a Treaty — Tracing Municipal Influence on the Global Compact for Migration</title>
+<meta name="description" content="An interactive trace of how city governments inserted non-discriminatory access to essential services into the Global Compact for Safe, Orderly and Regular Migration — and what followed.">
+<style>
+/* ============ tokens ============ */
+:root{
+  --blue:#226C97;          /* darkened from brand #328CBE for AA text contrast */
+  --blue-brand:#328CBE;
+  --blue-light:#64B4E6;
+  --charcoal:#4B4B46;
+  --ink:#2B2B27;
+  --green:#4E7722;         /* darkened brand green for text use */
+  --green-brand:#8CC350;
+  --yellow:#F5AA00;
+  --orange:#A8460A;        /* darkened brand orange for text use */
+  --orange-brand:#F06E05;
+  --purple:#8A4F8A;        /* darkened brand purple for text use */
+  --purple-brand:#B478B4;
+  --paper:#FBFAF7;
+  --paper-2:#F4F2ED;
+  --muted:#6A6A65;
+  --white:#fff;
+  --rule:rgba(75,75,70,.16);
+  --rule-strong:rgba(75,75,70,.30);
+
+  --ff:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --r-sm:3px; --r-md:6px; --r-lg:10px;
+  --sh:0 1px 2px rgba(43,43,39,.05),0 8px 24px -12px rgba(43,43,39,.14);
+  --maxw:1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+body{
+  margin:0;background:var(--paper);color:var(--charcoal);
+  font-family:var(--ff);font-size:1.0625rem;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{color:var(--ink);line-height:1.14;margin:0;letter-spacing:-.015em}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+strong{color:var(--ink);font-weight:600}
+em{font-style:italic}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue-brand);outline-offset:2px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--ink);color:#fff;padding:.75rem 1.1rem;font-weight:600}
+.skip:focus{left:.5rem;top:.5rem}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:clamp(1.15rem,4vw,2.75rem)}
+.wrap-narrow{max-width:820px}
+
+/* ============ header ============ */
+.site-head{border-bottom:1px solid var(--rule);background:var(--white);position:sticky;top:0;z-index:20}
+.head-inner{display:flex;align-items:center;gap:.85rem;min-height:60px}
+.mark{color:var(--blue-brand);display:block;width:26px;height:26px;flex:none}
+.mark svg{width:100%;height:100%;display:block}
+.head-title{margin:0;font-weight:700;font-size:.95rem;letter-spacing:.02em;color:var(--ink)}
+.head-kicker{margin:0 0 0 auto;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+
+/* ============ hero ============ */
+.hero{padding-block:clamp(2.75rem,6vw,4.75rem) clamp(2.25rem,5vw,3.5rem)}
+.eyebrow{font-size:.73rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue);margin:0 0 1rem}
+h1{font-size:clamp(2.15rem,6.4vw,4rem);font-weight:800;letter-spacing:-.032em;max-width:20ch}
+.lede{margin-top:1.35rem;font-size:clamp(1.08rem,1.9vw,1.28rem);line-height:1.55;max-width:60ch;color:var(--charcoal)}
+
+.orient{display:grid;gap:1px;margin-top:clamp(2rem,4vw,3rem);background:var(--rule);
+  grid-template-columns:1.15fr .85fr;border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden}
+.orient-card{background:var(--white);padding:clamp(1.35rem,2.6vw,2rem)}
+.orient-card--alt{background:var(--paper-2)}
+.orient-card h2{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:1.05rem}
+.steps{margin:0;padding-left:1.35rem;font-size:.965rem}
+.steps li{margin-bottom:.7rem;padding-left:.15rem}
+.steps li:last-child{margin-bottom:0}
+.steps li::marker{font-weight:700;color:var(--blue)}
+.orient-card--alt p{font-size:.965rem}
+.orient-out{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--rule-strong)}
+.orient-out span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--charcoal);margin-bottom:.3rem}
+.note{margin-top:1.4rem;font-size:.86rem;color:var(--muted)}
+
+/* ============ section chrome ============ */
+section{scroll-margin-top:70px}
+.sec-head{max-width:66ch;margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+.sec-num{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue);margin:0 0 .55rem}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:800;letter-spacing:-.026em}
+.sec-intro{margin-top:.9rem;font-size:1rem}
+
+.trace{padding-block:clamp(2.5rem,5vw,4rem);border-top:2px solid var(--ink);background:var(--white)}
+.clause{padding-block:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--rule);background:var(--paper-2)}
+.chain-sec{padding-block:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--rule);background:var(--white)}
+.check-sec{padding-block:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--rule);background:var(--paper-2)}
+.limits{padding-block:clamp(2.25rem,4vw,3.25rem);border-top:1px solid var(--rule);background:var(--white)}
+.takeaway{padding-block:clamp(2.5rem,5vw,4rem);border-top:2px solid var(--ink);background:var(--paper)}
+
+/* ============ progress ============ */
+.progress{display:flex;align-items:center;gap:.9rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.progress-bar{flex:1 1 200px;max-width:340px;height:5px;background:var(--rule);border-radius:99px;overflow:hidden}
+.progress-bar span{display:block;height:100%;width:0;background:var(--blue-brand);transition:width .35s ease}
+#progressText{margin:0;font-size:.8rem;font-weight:600;letter-spacing:.03em;color:var(--ink)}
+
+/* ============ trace grid ============ */
+.trace-grid{display:grid;grid-template-columns:280px 1fr;gap:clamp(1.5rem,3vw,2.75rem);align-items:start}
+.rail{position:sticky;top:76px}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{position:relative}
+.station{
+  display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:baseline;
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;font:inherit;color:var(--charcoal);
+  padding:.62rem .7rem;border-radius:var(--r-md);min-height:44px;position:relative;
+}
+.station:hover{background:var(--paper-2)}
+.station .dot{
+  width:11px;height:11px;border-radius:50%;border:2px solid var(--rule-strong);background:var(--white);
+  flex:none;position:relative;top:.42em;transition:background .2s,border-color .2s
+}
+.station.seen .dot{background:var(--blue-light);border-color:var(--blue)}
+.station[aria-selected="true"]{background:var(--ink);color:#fff}
+.station[aria-selected="true"] .dot{background:var(--yellow);border-color:var(--yellow)}
+.station[aria-selected="true"] .st-yr{color:#fff;opacity:.85}
+.station .st-txt{display:block}
+.station .st-yr{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.12rem}
+.station .st-t{display:block;font-size:.9rem;font-weight:500;line-height:1.32}
+.rail li:not(:last-child)::after{
+  content:"";position:absolute;left:1.18rem;top:2.05rem;bottom:-.35rem;width:2px;background:var(--rule)
+}
+
+/* ============ panel ============ */
+.panel{
+  background:var(--white);border:1px solid var(--rule);border-radius:var(--r-lg);
+  padding:clamp(1.35rem,3vw,2.4rem);box-shadow:var(--sh);min-height:420px
+}
+.panel-top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.15rem}
+.tag{
+  font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  padding:.3rem .58rem;border-radius:var(--r-sm);color:var(--ink);white-space:nowrap
+}
+.tag--date{background:var(--ink);color:#fff}
+.tag--scale{border:1px solid currentColor}
+.scale-city{color:var(--green)} .scale-city .sw-dot{background:var(--green-brand)}
+.scale-net{color:var(--purple)} .scale-net .sw-dot{background:var(--purple-brand)}
+.scale-state{color:var(--blue)} .scale-state .sw-dot{background:var(--blue-brand)}
+.tag--mech{background:var(--paper-2);color:var(--charcoal)}
+.sw-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:.4rem;vertical-align:.05em}
+.panel h3{font-size:clamp(1.3rem,2.6vw,1.85rem);font-weight:700;letter-spacing:-.022em;margin-bottom:.9rem}
+.panel .body p{font-size:1.0125rem}
+.panel .body{max-width:62ch}
+
+/* scale ladder */
+.ladder{margin:1.5rem 0;padding:1rem 1.1rem;background:var(--paper-2);border-radius:var(--r-md)}
+.ladder-cap{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--charcoal);margin:0 0 .7rem}
+.ladder ul{list-style:none;margin:0;padding:0;display:grid;gap:.32rem}
+.ladder li{display:grid;grid-template-columns:16px 1fr;gap:.6rem;align-items:center;font-size:.85rem;font-weight:500;color:var(--muted)}
+.ladder li.on{font-weight:700;color:var(--ink)}
+.ladder .bar{height:8px;border-radius:2px;background:var(--rule-strong);width:100%}
+.ladder li.on .bar{background:var(--blue-brand)}
+.ladder li span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.shift{margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--rule-strong)}
+.shift-cap{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--orange);margin:0 0 .4rem}
+.shift p{font-size:1rem;color:var(--ink);font-weight:500}
+.quote{margin:1.35rem 0 0;padding:1rem 1.15rem;background:var(--paper-2);border-radius:var(--r-md);font-size:.95rem}
+.quote p{margin:0 0 .5rem}
+.quote cite{display:block;font-size:.78rem;font-style:normal;font-weight:600;letter-spacing:.02em;color:var(--charcoal)}
+.src-line{margin-top:1.35rem;font-size:.8rem;color:var(--muted)}
+
+.panel-nav{display:flex;align-items:center;gap:1rem;margin-top:1.15rem;flex-wrap:wrap}
+.pos-label{margin:0 auto;font-size:.8rem;font-weight:600;letter-spacing:.05em;color:var(--ink);order:0}
+
+/* ============ buttons ============ */
+.btn{
+  font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
+  background:var(--ink);color:#fff;border:1px solid var(--ink);
+  padding:.66rem 1.1rem;border-radius:var(--r-md);min-height:44px
+}
+.btn:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.btn-ghost:hover:not(:disabled){background:var(--paper-2);color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+
+/* ============ switch ============ */
+.switch{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--white);border:1px solid var(--rule-strong);border-radius:var(--r-md);margin-bottom:1.5rem}
+.switch--wide{margin-bottom:1.75rem}
+.sw{
+  font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;border:0;background:none;color:var(--charcoal);
+  padding:.6rem .95rem;border-radius:var(--r-sm);min-height:44px
+}
+.sw:hover{background:var(--paper-2);color:var(--ink)}
+.sw.is-on{background:var(--ink);color:#fff}
+
+/* ============ doc (clause tracer) ============ */
+.doc{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-lg);padding:clamp(1.35rem,3vw,2.15rem);box-shadow:var(--sh)}
+.doc-label{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--blue);margin:0 0 .3rem}
+.doc h3{font-size:1.2rem;font-weight:700;margin-bottom:1rem}
+.doc-quote{font-size:1rem;line-height:1.62;padding:1.1rem 1.25rem;background:var(--paper-2);border-radius:var(--r-md);margin:0 0 1.15rem}
+.doc-quote p{margin:0 0 .75rem}
+.ins{background:#FFF0C2;color:var(--ink);font-weight:700;padding:.06em .22em;border-radius:2px;box-shadow:0 1px 0 var(--yellow)}
+.doc-notes{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.doc-notes li{display:grid;grid-template-columns:auto 1fr;gap:.65rem;font-size:.94rem}
+.doc-notes .bullet{font-weight:800;color:var(--blue);line-height:1.5}
+.reveal{margin-top:1.4rem;border-top:1px solid var(--rule-strong);padding-top:1rem}
+.reveal summary{cursor:pointer;font-weight:600;font-size:.95rem;color:var(--ink);min-height:32px;padding:.25rem 0}
+.reveal summary:hover{color:var(--blue)}
+.reveal p{margin-top:.8rem;font-size:.97rem;max-width:64ch}
+
+/* ============ chain ============ */
+.chain{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden}
+.chain li{background:var(--white);padding:clamp(1.15rem,2.4vw,1.7rem);display:grid;grid-template-columns:auto 1fr;gap:clamp(.9rem,2vw,1.5rem);align-items:start}
+.chain .step-n{font-size:.7rem;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.chain li.is-fail{background:#FDF4EE}
+.chain li.is-fail .step-n{background:var(--orange)}
+.chain h3{font-size:1.06rem;font-weight:700;margin-bottom:.45rem}
+.chain p{font-size:.965rem;margin:0}
+.chain .when{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:.3rem}
+.chain li.is-fail .when{color:var(--orange)}
+
+/* ============ quiz ============ */
+.quiz{display:grid;gap:1rem}
+.q{background:var(--white);border:1px solid var(--rule);border-radius:var(--r-lg);padding:clamp(1.15rem,2.4vw,1.6rem)}
+.q-stem{margin:0 0 1rem;font-size:1rem;color:var(--ink);font-weight:500}
+.q-opts{display:flex;gap:.6rem;flex-wrap:wrap}
+.opt{font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;background:var(--white);border:1px solid var(--rule-strong);
+  color:var(--ink);padding:.6rem 1rem;border-radius:var(--r-md);min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--ink);background:var(--paper-2)}
+.opt.picked-right{background:#EEF6E4;border-color:var(--green);color:var(--green)}
+.opt.picked-wrong{background:#FBEDE4;border-color:var(--orange);color:var(--orange)}
+.opt.is-answer{border-color:var(--green);border-width:2px}
+.opt:disabled{cursor:default}
+.fb{margin:1rem 0 0;font-size:.94rem;padding:.85rem 1rem;border-radius:var(--r-md);background:var(--paper-2)}
+.fb .verdict{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin-bottom:.35rem}
+.fb.ok .verdict{color:var(--green)}
+.fb.no .verdict{color:var(--orange)}
+.quiz-score{margin-top:1.25rem;font-size:.95rem;font-weight:600;color:var(--ink)}
+
+/* ============ limits ============ */
+.limit-list{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem 2.5rem;grid-template-columns:repeat(2,1fr)}
+.limit-list li{padding-top:1rem;border-top:2px solid var(--ink)}
+.limit-list h3{font-size:1.02rem;font-weight:700;margin-bottom:.4rem}
+.limit-list p{font-size:.94rem;margin:0}
+
+/* ============ takeaway ============ */
+.take-form{display:grid;gap:1.5rem}
+.field label{display:block;font-size:.97rem;font-weight:600;color:var(--ink);margin-bottom:.6rem;max-width:66ch}
+textarea{
+  width:100%;font:inherit;font-size:1rem;color:var(--charcoal);background:var(--white);
+  border:1px solid var(--rule-strong);border-radius:var(--r-md);padding:.85rem 1rem;resize:vertical;line-height:1.55
+}
+textarea::placeholder{color:var(--muted);opacity:1}
+textarea:focus{border-color:var(--blue)}
+.take-actions{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.copy-msg{margin:0;font-size:.87rem;font-weight:600;color:var(--green)}
+
+/* ============ footer ============ */
+.site-foot{border-top:1px solid var(--rule);background:var(--white);padding-block:clamp(2rem,4vw,3rem)}
+.foot-h{font-size:.73rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:1rem}
+.src{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;max-width:78ch}
+.src li{font-size:.86rem;line-height:1.5;padding-left:1rem;position:relative}
+.src li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--blue-brand)}
+.src a{word-break:break-word}
+.foot-note{margin-top:1.75rem;padding-top:1.1rem;border-top:1px solid var(--rule);font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+
+/* ============ responsive ============ */
+@media (max-width:1000px){
+  .trace-grid{grid-template-columns:1fr}
+  .rail{position:static;margin-bottom:1.35rem;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.4rem}
+  .rail ol{display:flex;gap:.5rem;min-width:max-content}
+  .rail li:not(:last-child)::after{display:none}
+  .station{flex-direction:column;width:auto;border:1px solid var(--rule-strong);min-width:9.5rem;
+    grid-template-columns:1fr;gap:.35rem;align-items:start}
+  .station .dot{top:0}
+  .station .st-t{font-size:.82rem}
+  .limit-list{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .orient{grid-template-columns:1fr}
+  body{font-size:1rem}
+  .panel{min-height:0}
+  .switch{display:grid;width:100%}
+  .sw{text-align:left}
+  .panel-nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .pos-label{order:-1;grid-column:1/-1;margin:0}
+  .chain li{grid-template-columns:1fr}
+  .chain .step-n{margin-bottom:.2rem}
+}
+@media (max-width:420px){
+  .head-kicker{display:none}
+}
+
+@media print{
+  .site-head,.panel-nav,.switch,.progress,.btn{display:none}
+  body{background:#fff}
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23328CBE'/%3E%3Cpath d='M16 25V9m0 0-5 5m5-5 5 5' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none" focusable="false">
+        <line x1="4" y1="33" x2="36" y2="33" stroke="currentColor" stroke-width="2"/>
+        <line x1="4" y1="22" x2="36" y2="22" stroke="currentColor" stroke-width="2" stroke-opacity=".45"/>
+        <line x1="4" y1="11" x2="36" y2="11" stroke="currentColor" stroke-width="2" stroke-opacity=".45"/>
+        <path d="M20 35V6m0 0-6 6.5M20 6l6 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <p class="head-title">Cities as Governance Actors</p>
+    <p class="head-kicker">Interactive case trace</p>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ORIENTATION -->
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <p class="eyebrow">Global migration governance</p>
+    <h1 id="hero-h">How a city changed a treaty</h1>
+    <p class="lede">In 2018, 164 states adopted the Global Compact for Safe, Orderly and Regular Migration. Buried in Objective 15 is a phrase that no state proposed first: <strong>non-discriminatory access</strong> to health services and public education, regardless of a person&rsquo;s immigration status. That phrase came from mayors. Two years later it was the difference between a working COVID-19 vaccination campaign and a failed one.</p>
+
+    <div class="orient">
+      <div class="orient-card">
+        <h2>What you&rsquo;ll do</h2>
+        <ol class="steps">
+          <li>Trace ten moments, from cities working on the margins of an intergovernmental process to a formal local and regional delegation at the 2026 review.</li>
+          <li>Compare the draft language with the adopted text and find the inserted clause.</li>
+          <li>Follow the clause forward into the pandemic, and test a counterfactual.</li>
+          <li>Sort four governance moves by direction of influence, then write down what you conclude.</li>
+        </ol>
+      </div>
+      <div class="orient-card orient-card--alt">
+        <h2>Why it matters</h2>
+        <p>The standard model of international governance runs in one direction: states negotiate, then sub-national governments implement. This case does not fit that model. Influence ran <em>upward</em> &mdash; from municipal service counters into treaty text &mdash; and then downward again into local practice.</p>
+        <p class="orient-out"><span>What you leave with</span> A short written position on whether cities are genuine actors in this system or well-organized lobbyists &mdash; and the evidence to argue it either way.</p>
+      </div>
+    </div>
+    <p class="note">Roughly 20&ndash;25 minutes. Nothing is submitted or stored; your notes stay in this browser tab until you copy them out.</p>
+  </section>
+
+  <!-- THE TRACE -->
+  <section class="trace" aria-labelledby="trace-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-num">Part one</p>
+        <h2 id="trace-h">The trace</h2>
+        <p class="sec-intro">Ten moments across thirteen years. Each one is tagged with the <strong>scale</strong> it took place at and the <strong>mechanism</strong> cities were using. Move through them in order &mdash; the argument is cumulative.</p>
+      </div>
+
+      <div class="progress" role="status">
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p id="progressText">0 of 10 moments opened</p>
+      </div>
+
+      <div class="trace-grid">
+        <nav class="rail" aria-label="Timeline of moments">
+          <ol id="rail" role="tablist" aria-orientation="vertical"></ol>
+        </nav>
+
+        <div class="panel-col">
+          <article id="panel" class="panel" role="tabpanel" tabindex="0" aria-live="polite"></article>
+          <div class="panel-nav">
+            <button type="button" id="prevBtn" class="btn btn-ghost">&larr; Previous</button>
+            <p id="posLabel" class="pos-label"></p>
+            <button type="button" id="nextBtn" class="btn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLAUSE TRACER -->
+  <section class="clause" aria-labelledby="clause-h">
+    <div class="wrap wrap-narrow">
+      <div class="sec-head">
+        <p class="sec-num">Part two</p>
+        <h2 id="clause-h">Find the inserted clause</h2>
+        <p class="sec-intro">Below is the substance of what the negotiations started with, and what they ended with. Switch between them and watch what appears. Several member states &mdash; among them the European Union, China and Australia &mdash; argued for limiting access to essential services for migrants in irregular status.</p>
+      </div>
+
+      <div class="switch" role="group" aria-label="Choose draft or adopted text">
+        <button type="button" class="sw is-on" data-doc="draft" aria-pressed="true">Negotiating draft, 2017</button>
+        <button type="button" class="sw" data-doc="final" aria-pressed="false">Adopted text, December 2018</button>
+      </div>
+
+      <div class="doc" id="doc" aria-live="polite"></div>
+
+      <details class="reveal">
+        <summary>What actually changed, in one sentence</summary>
+        <p>A logic that belongs to service delivery &mdash; you cannot sort the people in front of you by immigration status and still run a school or a clinic &mdash; was written into an intergovernmental instrument as a standard states asked each other to facilitate. It is non-binding. It is also now the reference point.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONSEQUENCE -->
+  <section class="chain-sec" aria-labelledby="chain-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-num">Part three</p>
+        <h2 id="chain-h">Where the clause went next</h2>
+        <p class="sec-intro">A phrase in a non-binding compact is easy to dismiss. Follow it forward three years and it becomes harder. Then remove it and see what happens.</p>
+      </div>
+
+      <div class="switch switch--wide" role="group" aria-label="Choose actual outcome or counterfactual">
+        <button type="button" class="sw is-on" data-chain="actual" aria-pressed="true">What happened</button>
+        <button type="button" class="sw" data-chain="counter" aria-pressed="false">Counterfactual: the clause is never inserted</button>
+      </div>
+
+      <ol class="chain" id="chain" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- DIRECTION CHECK -->
+  <section class="check-sec" aria-labelledby="check-h">
+    <div class="wrap wrap-narrow">
+      <div class="sec-head">
+        <p class="sec-num">Part four</p>
+        <h2 id="check-h">Which way is the influence running?</h2>
+        <p class="sec-intro">Four moves from this case and its surroundings. For each one, decide whether authority or influence is traveling <strong>downward</strong> (an intergovernmental decision reaching local government) or <strong>upward</strong> (local practice reaching the intergovernmental level). One is deliberately awkward.</p>
+      </div>
+      <div id="quiz" class="quiz"></div>
+      <p id="quizScore" class="quiz-score" role="status"></p>
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section class="limits" aria-labelledby="limits-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-num">Part five</p>
+        <h2 id="limits-h">Four reasons not to overread this</h2>
+        <p class="sec-intro">The case is strong evidence for upward influence. It is not evidence that cities have become co-equal parties, and the authors of the study it rests on say so directly.</p>
+      </div>
+      <ul class="limit-list" id="limitList"></ul>
+    </div>
+  </section>
+
+  <!-- TAKEAWAY -->
+  <section class="takeaway" aria-labelledby="take-h">
+    <div class="wrap wrap-narrow">
+      <div class="sec-head">
+        <p class="sec-num">Part six</p>
+        <h2 id="take-h">Your position</h2>
+        <p class="sec-intro">Two questions. Answer in a few sentences each &mdash; specific enough that someone could disagree with you. Then copy your answers out; they are the raw material for a stronger argument about who the actors in this system actually are.</p>
+      </div>
+
+      <form class="take-form" id="takeForm">
+        <div class="field">
+          <label for="q1">Are cities genuine actors in global migration governance, or effective lobbyists inside a state-run process? Point to the moment in the trace that decides it for you.</label>
+          <textarea id="q1" name="q1" rows="5" placeholder="The moment that decides it for me is&hellip;"></textarea>
+        </div>
+        <div class="field">
+          <label for="q2">When a city guarantees services to residents its national government is trying to remove, whom is it accountable to &mdash; and what makes that accountability legitimate?</label>
+          <textarea id="q2" name="q2" rows="5" placeholder="It is accountable to&hellip; and that is legitimate because&hellip;"></textarea>
+        </div>
+        <div class="take-actions">
+          <button type="button" class="btn" id="copyBtn">Copy my answers</button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+          <p class="copy-msg" id="copyMsg" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <h2 class="foot-h">Sources</h2>
+    <ul class="src">
+      <li>Colleen Thouez and Raphaela Schweiger, &ldquo;From Local Action to Global Influence: How Cities Shape Governance in a Polycentric World,&rdquo; <em>Social Sciences</em> 15(5): 304, 2026. <a href="https://doi.org/10.3390/socsci15050304">doi.org/10.3390/socsci15050304</a></li>
+      <li>Global Compact for Safe, Orderly and Regular Migration, UN General Assembly resolution A/RES/73/195, 2018 &mdash; Objective 15. <a href="https://www.un.org/en/development/desa/population/migration/generalassembly/docs/globalcompact/A_RES_73_195.pdf">Full text (PDF)</a></li>
+      <li>Stephen A. Matlin, Alyna C. Smith and Jessica Merone, &ldquo;The Challenge of Reaching Undocumented Migrants with COVID-19 Vaccination,&rdquo; <em>International Journal of Environmental Research and Public Health</em> 19: 9973, 2022. <a href="https://doi.org/10.3390/ijerph19169973">doi.org/10.3390/ijerph19169973</a></li>
+      <li>Mayors Migration Council, <em>IMRF Summary Report 2022: Local Governments at the First Review of the Global Compact for Migration</em>. <a href="https://mayorsmigrationcouncil.org/news/imrf-summary-report-2022/">mayorsmigrationcouncil.org</a></li>
+      <li>Steven Morris, &ldquo;Bristol mayor to ask UN to give cities greater role in migration talks,&rdquo; <em>The Guardian</em>, 15 May 2018. <a href="https://www.theguardian.com/uk-news/2018/may/15/bristol-mayor-marvin-rees-to-ask-un-to-give-cities-greater-role-in-migration-talks">theguardian.com</a></li>
+      <li>Barbara Oomen, &ldquo;Cities of Refuge: Rights, Culture and the Creation of Cosmopolitan Cityzenship,&rdquo; 2019 &mdash; on the practical, symbolic and jurisgenerative functions of city networks.</li>
+    </ul>
+    <p class="foot-note">Refugees &amp; Migrants in Our Common Home &middot; Global Migration 101</p>
+  </div>
+</footer>
+
+
+
+<script>
+/* ------------------------------------------------------------------
+   SCORM 1.2 run-time wrapper.
+
+   Reports two things to the LMS:
+     - cmi.core.lesson_status  ("incomplete" -> "completed")
+     - cmi.core.score.raw      (0-100, from the four sorting items)
+
+   Also stores a compact resume record in cmi.suspend_data so a learner
+   who leaves part-way through does not have to start again.
+
+   If no LMS API is present (opened as a plain web page, or previewed
+   outside a course), every method becomes a no-op and the activity
+   behaves exactly as it does standalone. Nothing here is required for
+   the activity to work.
+   ------------------------------------------------------------------ */
+window.SCORM = (function () {
+  "use strict";
+
+  var api = null;
+  var live = false;
+  var startedAt = new Date();
+  var finished = false;
+  var lockedComplete = false; // true if the LMS already had a final status
+
+  /* ---------- locate the API ---------- */
+
+  /* Reading a property off a cross-origin window throws a SecurityError.
+     That happens whenever this page is framed by a different origin — an
+     LMS preview pane, a course-page embed, a plain iframe on a website.
+     Every hop is therefore guarded individually: a blocked frame just ends
+     the search instead of taking the whole activity down with it. */
+  function peek(win) {
+    try { return win.API || null; } catch (e) { return null; }
+  }
+
+  function scan(win) {
+    var depth = 0;
+    while (win && depth < 500) {
+      var found = peek(win);
+      if (found) return found;
+      var up;
+      try { up = win.parent; } catch (e) { return null; }
+      if (!up || up === win) return null;
+      win = up;
+      depth++;
+    }
+    return null;
+  }
+
+  function find() {
+    var found = null;
+    try { found = scan(window); } catch (e) { found = null; }
+    if (!found) {
+      try { if (window.opener) found = scan(window.opener); } catch (e) { /* blocked */ }
+    }
+    if (!found) {
+      try { if (window.top && window.top.opener) found = scan(window.top.opener); } catch (e) { /* blocked */ }
+    }
+    return found;
+  }
+
+  /* ---------- primitives ---------- */
+
+  function get(key) {
+    if (!live) return "";
+    try {
+      var v = api.LMSGetValue(key);
+      return v === null || v === undefined ? "" : String(v);
+    } catch (e) { live = false; return ""; }
+  }
+
+  function set(key, val) {
+    if (!live) return false;
+    try { return api.LMSSetValue(key, String(val)) === "true"; }
+    catch (e) { live = false; return false; }
+  }
+
+  function commit() {
+    if (!live) return false;
+    try { return api.LMSCommit("") === "true"; }
+    catch (e) { live = false; return false; }
+  }
+
+  /* ---------- session time, HHHH:MM:SS.SS ---------- */
+
+  function sessionTime() {
+    var ms = new Date().getTime() - startedAt.getTime();
+    var s = Math.floor(ms / 1000);
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    var cs = Math.floor((ms % 1000) / 10);
+    function p(n, w) { n = String(n); while (n.length < w) n = "0" + n; return n; }
+    return p(h, 4) + ":" + p(m, 2) + ":" + p(sec, 2) + "." + p(cs, 2);
+  }
+
+  /* ---------- public ---------- */
+
+  var self = {
+
+    available: function () { return live; },
+
+    /* Returns the resume record the LMS held, or null. */
+    init: function () {
+      try { api = find(); } catch (e) { api = null; }
+      if (!api) return null;
+
+      try {
+        if (api.LMSInitialize("") !== "true") {
+          var err = api.LMSGetLastError();
+          // 101 = general exception; some LMSs return false when already initialised
+          if (err !== "0" && err !== "101") return null;
+        }
+      } catch (e) { api = null; return null; }
+      live = true;
+
+      var status = get("cmi.core.lesson_status");
+      if (status === "not attempted" || status === "" || status === "browsed") {
+        set("cmi.core.lesson_status", "incomplete");
+      } else if (status === "completed" || status === "passed" || status === "failed") {
+        lockedComplete = true;
+      }
+
+      // A numeric grade needs a declared range in SCORM 1.2.
+      set("cmi.core.score.min", "0");
+      set("cmi.core.score.max", "100");
+      commit();
+
+      var raw = get("cmi.suspend_data");
+      var resume = null;
+      if (raw) {
+        try { resume = JSON.parse(raw); } catch (e) { resume = null; }
+      }
+      if (resume && typeof resume !== "object") resume = null;
+      return resume;
+    },
+
+    /* Compact resume record. Kept well under the 4096-character
+       ceiling SCORM 1.2 puts on cmi.suspend_data. */
+    save: function (state) {
+      if (!live) return;
+      var packed = JSON.stringify(state);
+      if (packed.length > 4000) return; // never risk a truncated write
+      set("cmi.suspend_data", packed);
+      set("cmi.core.lesson_location", String(state.at || 0));
+      commit();
+    },
+
+    /* raw is 0-100. */
+    score: function (raw) {
+      if (!live) return;
+      set("cmi.core.score.raw", String(Math.round(raw)));
+      commit();
+    },
+
+    complete: function () {
+      if (!live || lockedComplete) return;
+      set("cmi.core.lesson_status", "completed");
+      lockedComplete = true;
+      commit();
+    },
+
+    finish: function (suspending) {
+      if (!live || finished) return;
+      finished = true;
+      set("cmi.core.session_time", sessionTime());
+      set("cmi.core.exit", suspending && !lockedComplete ? "suspend" : "");
+      commit();
+      try { api.LMSFinish(""); } catch (e) { /* session already torn down */ }
+      live = false;
+    }
+  };
+
+  /* Close the session cleanly however the learner leaves. */
+  function bye() { try { self.finish(true); } catch (e) { /* never block unload */ } }
+  window.addEventListener("pagehide", bye);
+  window.addEventListener("beforeunload", bye);
+  window.addEventListener("unload", bye);
+
+  return self;
+})();
+
+</script>
+<script>
+/* How a city changed a treaty — interactive case trace */
+(function () {
+  "use strict";
+
+  /* ---------------- DATA ---------------- */
+
+  var SCALES = {
+    city:  { label: "City",              cls: "scale-city",  rank: 0 },
+    net:   { label: "City networks",     cls: "scale-net",   rank: 1 },
+    state: { label: "Inter-state",       cls: "scale-state", rank: 2 }
+  };
+
+  var LADDER = [
+    { key: "state", text: "Inter-state negotiation" },
+    { key: "net",   text: "Transnational city networks" },
+    { key: "city",  text: "City administration" }
+  ];
+
+  var STATIONS = [
+    {
+      year: "Before 2015",
+      nav: "Groundwork on the margins",
+      title: "Cities work the margins of somebody else's process",
+      scale: "city",
+      mech: "Advocacy groundwork",
+      body: [
+        "Long before there was a compact to influence, the United Nations Institute for Training and Research and a handful of pioneering cities were building a case for municipal involvement — largely on the margins of the Global Forum on Migration and Development, an inter-state process where cities had no seat.",
+        "The constraints were exactly what you would expect of an actor with no formal standing: limited resources, fragmented organisation, and no dedicated coordination platform. What existed was a relationship network and an argument nobody had yet been forced to answer."
+      ],
+      shift: "Cities are present at the venue but absent from the text.",
+      src: "Thouez & Schweiger 2026, §4.2; Schweiger 2023, pp. 91–96."
+    },
+    {
+      year: "2016–2017",
+      nav: "Early drafts, no local language",
+      title: "The drafts arrive without local government in them",
+      scale: "state",
+      mech: "Baseline",
+      body: [
+        "The New York Declaration set two compacts in motion, and the negotiating architecture that followed was conventional: member states negotiate, a secretariat drafts, and implementation is somebody else's problem later.",
+        "Early drafts carried no substantive provision on the institutional role of local authorities. On the question that mattered most to city administrations — who is entitled to walk into a clinic or enrol a child in school — the text left the matter to national discretion. This is the baseline. Everything that follows is measured against it."
+      ],
+      shift: "The default model is in force: states decide, municipalities implement.",
+      src: "Thouez & Schweiger 2026, §4.2.1."
+    },
+    {
+      year: "2017",
+      nav: "A withdrawal opens a gap",
+      title: "A national withdrawal creates room",
+      scale: "state",
+      mech: "Opportunity structure",
+      body: [
+        "In December 2017 the United States withdrew from the compact process under the first Trump administration. The immediate reading was loss: the largest destination country in the world walked out of a negotiation about migration.",
+        "The second-order effect was different. The withdrawal altered the diplomatic landscape and created what the literature calls opportunity structures — openings in which non-state and sub-state actors can consolidate advocacy. With no federal delegation speaking for them, American cities began asserting leadership in their own right, and the co-facilitation team, UN actors and philanthropic institutions had reason to help them do it."
+      ],
+      shift: "A vacancy at the national level becomes an entry point at the municipal one.",
+      src: "Thouez & Schweiger 2026, §4.2.1 and §4.2.3; Allen 2017."
+    },
+    {
+      year: "2017–2018",
+      nav: "Mobilisation",
+      title: "Roughly forty cities file as one",
+      scale: "net",
+      mech: "Coalition building",
+      body: [
+        "Through the consultations and intergovernmental negotiations, municipal actors expanded their visibility and coordination sharply. An informal coalition of approximately forty cities, led by New York City, coordinated inputs and submitted consensus-based proposals through the Global Forum process. Metropolis and United Cities and Local Governments played supporting roles; the Mayoral Forum and philanthropic funders worked to institutionalise municipal participation inside an inter-state process.",
+        "In parallel, horizontal peer-learning structures were producing governance innovation with no national mandate behind them at all: Solidarity Cities in Europe, City of Sanctuary in the United Kingdom and Ireland. Marvin Rees, then Mayor of Bristol, intervened during formal negotiations to argue for a greater role for local authorities.",
+        "The substantive inputs were specific: draft language clarifying the institutional role of local authorities, proposals on service delivery and local implementation, and practice-based evidence on labour-market integration, anti-discrimination measures and municipal identification systems."
+      ],
+      shift: "Influence is relational, not formal — coordinated submissions and agenda articulation, never a vote.",
+      src: "Thouez & Schweiger 2026, §4.2.1 and §4.2.3; Morris, The Guardian, 15 May 2018."
+    },
+    {
+      year: "2018",
+      nav: "The contested clause",
+      title: "The most contested question in the room",
+      scale: "state",
+      mech: "Norm entrepreneurship",
+      body: [
+        "One of the most contested issues in the whole negotiation concerned access to essential services for migrants in irregular status. Several member states — among them the European Union, China and Australia — argued for limiting such access. The underlying dispute was whether the needs of migrants in vulnerable situations could be handled separately from those of asylum seekers and refugees.",
+        "Mayors pressed a different point, and pressed it as a matter of operational fact rather than principle: once a person is inside the jurisdiction of a city, the city cannot distinguish between residents on the basis of immigration status when providing basic services. Treating undocumented residents by a different standard produces what municipal officials described as disjunctive effects — a clinic that turns people away still has an epidemic; a school that refuses enrolment still has children out of school."
+      ],
+      quote: {
+        text: "A growing number of mayors have insisted that they cannot distinguish between people in their cities based on their immigration status when providing essential or basic services.",
+        cite: "Thouez & Schweiger, From Local Action to Global Influence, 2026"
+      },
+      shift: "The argument that wins is not a rights claim but an implementation claim.",
+      src: "Thouez & Schweiger 2026, §4.2.2."
+    },
+    {
+      year: "December 2018",
+      nav: "The insertion",
+      title: "The phrase enters the adopted text",
+      scale: "state",
+      mech: "Codification",
+      body: [
+        "The Global Compact for Safe, Orderly and Regular Migration was adopted at Marrakech in December 2018 and endorsed by the General Assembly. In the final text, language was included calling for the facilitation of non-discriminatory access — to health services under Objective 15(a), and to public education under Objective 15(f).",
+        "The compact is explicitly non-binding, and that limit is real: states made political commitments, not legal obligations. What the formulation did accomplish is narrower and still significant. A service-delivery logic that originated in municipal practice was incorporated into an intergovernmental framework, where it can be cited, measured and invoked. The authors of the study describe cities here as de facto norm-setters inside a highly politicised inter-state negotiation."
+      ],
+      shift: "Local practice becomes codified international language. This is the moment the direction of influence reverses.",
+      src: "GCM, A/RES/73/195, Objective 15(a) and 15(f); Thouez & Schweiger 2026, §4.2.2."
+    },
+    {
+      year: "2019–2021",
+      nav: "Institutional embedding",
+      title: "The win is converted into machinery",
+      scale: "net",
+      mech: "Institutional embedding",
+      body: [
+        "A clause is fragile; a seat is durable. The momentum from the negotiations was channelled into permanent mechanisms: the Mayors Migration Council, the Mayors Mechanism inside the Global Forum on Migration and Development, the inclusion of cities in the Migration Multi-Partner Trust Fund, and — decisively — inclusion in the modalities for the compact's own review process.",
+        "In 2021 the UN Secretary-General's report on compact implementation identified local governments as allies to promote and implement the compact. None of this displaced state authority over migration policy. It expanded the governance architecture around it, adding structured channels through which municipal actors participate."
+      ],
+      shift: "Cities stop needing an opportunity structure, because they now have standing.",
+      src: "Thouez & Schweiger 2026, §4.2.3; UNGA 2021; GFMD Mayors Mechanism 2022."
+    },
+    {
+      year: "2020–2021",
+      nav: "The pandemic test",
+      title: "The clause is tested by an epidemic",
+      scale: "city",
+      mech: "Downstream consequence",
+      body: [
+        "Three years after adoption, the provision stopped being a drafting question. During the COVID-19 pandemic it became evident that a vaccination policy reaching only those with legal status would constitute an outright failure at stopping transmission — quite apart from the humanitarian objection.",
+        "A virus does not check documents. Excluding undocumented residents from vaccination campaigns would have defeated the public-health objective of the campaigns themselves, and cities were the level of government that had to run them. The norm cities had anchored in 2018 turned out to describe a condition of the policy working at all."
+      ],
+      quote: {
+        text: "Policies that would only vaccinate those with legal status would constitute an utter failure in stopping its propagation, not to mention associated humanitarian imperatives.",
+        cite: "Thouez 2022, cited in Thouez & Schweiger 2026"
+      },
+      shift: "What looked like municipal special pleading in 2018 reads as foresight in 2021.",
+      src: "Matlin, Smith & Merone, IJERPH 19:9973, 2022; Thouez & Schweiger 2026, §4.2.2."
+    },
+    {
+      year: "2022",
+      nav: "First review forum",
+      title: "Cities show up to the first review as a bloc",
+      scale: "net",
+      mech: "Institutional embedding",
+      body: [
+        "At the first International Migration Review Forum, the networks built after 2018 coordinated a substantial municipal presence and formalised city commitments to compact implementation. This is the payoff of the embedding work: participation no longer depended on a sympathetic co-facilitator or a national delegation's absence.",
+        "The distinction worth holding onto is between visibility and authority. Cities had secured the first and a channel toward the second. They still had no vote."
+      ],
+      shift: "Participation becomes routine rather than negotiated each time.",
+      src: "Mayors Migration Council, IMRF Summary Report 2022."
+    },
+    {
+      year: "4–8 May 2026",
+      nav: "Second review forum",
+      title: "An organized local and regional delegation",
+      scale: "net",
+      mech: "Institutional embedding",
+      body: [
+        "The compact's second quadrennial review closed on 8 May 2026 with the adoption of a Progress Declaration reaffirming that all migrants are rights holders regardless of status — the same principle that entered the text through Objective 15 eight years earlier.",
+        "Local and regional governments participated as an organized delegation, and United Cities and Local Governments ran the forum inside a wider campaign it framed as one hundred days of local multilateralism. Meanwhile the United States did not attend, and on 11 May the State Department confirmed it would not associate itself with the outcome, restating its 2017 rejection of the compact.",
+        "Set those two facts beside each other. A state declined an obligation it never had, publicly, and the framework proceeded. A tier of government with no formal treaty standing arrived organized, credentialled and campaigning. Eight years on, the actor the model predicted would be absent is the one in the room."
+      ],
+      shift: "Influence in this system runs upward as well as downward — and by 2026 the upward channel is the more institutionalised of the two.",
+      src: "Second International Migration Review Forum, UN General Assembly, New York, 4–8 May 2026; US State Department statement, 11 May 2026."
+    }
+  ];
+
+  var DOCS = {
+    draft: {
+      label: "Negotiating draft, 2017",
+      title: "What the process started with",
+      quote: "<p>States commit to strengthen the capacity of national authorities to provide services to migrants, <strong>in accordance with applicable national legislation and policy</strong>, and to cooperate with relevant stakeholders in the implementation of this Compact.</p>",
+      note: "Paraphrase of the drafting position, not a verbatim quotation of any single draft.",
+      notes: [
+        "No substantive provision on the institutional role of local authorities.",
+        "Service access left to national discretion — which in practice means access follows immigration status.",
+        "Cities appear, if at all, inside the undifferentiated category of &ldquo;relevant stakeholders&rdquo;.",
+        "Several member states, including the European Union, China and Australia, were arguing to limit access for migrants in irregular status."
+      ]
+    },
+    final: {
+      label: "Adopted text, December 2018",
+      title: "Objective 15 — Provide access to basic services for migrants",
+      quote: "<p><strong>15(a)</strong> &mdash; Enact laws and take measures to ensure that service delivery does not amount to discrimination on the grounds of &hellip; migration status &hellip; by incorporating <span class=\"ins\">non-discriminatory access</span> to basic services in&nbsp;national and local legislation.</p><p><strong>15(f)</strong> &mdash; Provide inclusive and equitable quality education to <span class=\"ins\">migrant children and youth</span> &hellip; including by strengthening the capacity of education systems.</p>",
+      note: "Abridged from the adopted compact, A/RES/73/195. Thouez and Schweiger identify 15(a) as the health limb and 15(f) as the public-education limb of the non-discriminatory access provision cities carried into the text.",
+      notes: [
+        "&ldquo;Non-discriminatory access&rdquo; is codified — the phrase mayors had been using about their own clinics and schools.",
+        "The institutional role of local authorities is recognized, and cities are named in implementation and review modalities.",
+        "Still non-binding: a state may implement, partially implement, or ignore it without legal consequence.",
+        "Cities never held a vote. Influence ran through coordinated submissions, coalition-building and agenda articulation."
+      ]
+    }
+  };
+
+  var CHAINS = {
+    actual: [
+      { when: "2015–2018", title: "Municipal practice", text: "City administrations cannot sort the people at the counter by immigration status and still deliver a functioning clinic, school or shelter. This is not a value statement; it is a description of how service delivery works." },
+      { when: "December 2018", title: "Codification", text: "That logic enters the adopted compact as non-discriminatory access to health services and public education, under Objective 15." },
+      { when: "2019–2021", title: "Embedding", text: "The Mayors Migration Council, the Mayors Mechanism and inclusion in the review modalities give municipal actors a standing channel rather than a one-off opening." },
+      { when: "2020–2021", title: "The pandemic", text: "Vaccination campaigns have to reach everyone present in a jurisdiction to suppress transmission. The compact language, and the municipal networks behind it, supply an established reference point for including undocumented residents." },
+      { when: "Outcome", title: "The public-health objective survives contact with reality", text: "Reaching undocumented residents remained difficult and uneven. But the argument for excluding them had already been answered at the level where policy is written, three years before the emergency arrived." }
+    ],
+    counter: [
+      { when: "2015–2018", title: "Municipal practice", text: "Unchanged. Cities still cannot run a clinic that turns residents away and call the result public health." },
+      { when: "December 2018", title: "No codification", text: "Objective 15 leaves service access to national legislation and policy. The positions advanced by the European Union, China and Australia carry.", fail: true },
+      { when: "2019–2021", title: "Weaker embedding", text: "Without a substantive win to point to, the case for permanent municipal mechanisms is thinner. Cities remain stakeholders, consulted at the discretion of others.", fail: true },
+      { when: "2020–2021", title: "The pandemic", text: "The question of whether to vaccinate undocumented residents is opened from scratch, under emergency conditions, in dozens of national capitals at once — with no agreed international reference point and no organized municipal counterparty.", fail: true },
+      { when: "Outcome", title: "The campaign defeats its own objective", text: "A vaccination program that reaches only documented residents leaves reservoirs of transmission untouched. The epidemiological objective fails on its own terms — which is the point of the case: the clause was not a concession to cities, it was a condition of the policy working.", fail: true }
+    ]
+  };
+
+  var QUIZ = [
+    {
+      stem: "The compact asks states to incorporate non-discriminatory access to basic services into national <em>and local</em> legislation, and a municipality amends its ordinances to comply.",
+      answer: "down",
+      fb: "Downward. This is the conventional model working as advertised: an intergovernmental commitment reaching local government, which implements it. Nothing unusual here — which is exactly why the rest of the case is unusual."
+    },
+    {
+      stem: "Roughly forty cities, coordinated by New York City, submit consensus proposals on service delivery and municipal identification systems into the negotiations, and elements appear in the final text.",
+      answer: "up",
+      fb: "Upward. Municipal practice is translated into codified international language by actors with no vote — the authors call this norm entrepreneurship, or the jurisgenerative function of city networks: contributing to the production of new norms rather than merely applying them."
+    },
+    {
+      stem: "The United States withdraws from the compact process in 2017, and American cities respond by asserting leadership in the negotiations themselves.",
+      answer: "up",
+      fb: "Upward, though it is the awkward one. The opening was created by a national decision cities did not make and would not have chosen. Influence still traveled upward — but it traveled through a gap in the state-centric system rather than through a door that system had built. Municipal agency here is real and conditional at once."
+    },
+    {
+      stem: "Local and regional governments attend the 2026 review as an organized delegation, inside review modalities that cities helped negotiate in 2018.",
+      answer: "up",
+      fb: "Upward. And note what has changed since 2018: cities are no longer arguing their way in through someone else's absence. The channel itself is one they built. This is institutional embedding — the most durable of the three mechanisms in the case."
+    }
+  ];
+
+  var LIMITS = [
+    { h: "No formal authority", p: "Cities never voted, and still cannot. Influence was exercised through coordinated submissions, coalition-building and agenda articulation. The compact remains an agreement among states." },
+    { h: "The opening was not theirs to make", p: "The decisive shift in the diplomatic landscape was a national withdrawal. Municipal agency was amplified by an opportunity structure cities did not create and could not rely on repeating." },
+    { h: "Capacity is wildly uneven", p: "The study draws on cities with resources, autonomy and network access. It does not account for failed initiatives, resistant municipalities, or contexts where municipal capacity is severely constrained. The patterns hold under enabling conditions, not universally." },
+    { h: "The trend can reverse", p: "Rising political polarisation and fiscal retrenchment narrow cities' room to manoeuvre, and municipal capacity stays embedded in national legal and fiscal frameworks. Cuts to development, climate and humanitarian funding constrain experimentation and scaling." }
+  ];
+
+  /* ---------------- helpers ---------------- */
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  /* ---------------- trace ---------------- */
+
+  var railEl = document.getElementById("rail");
+  var panelEl = document.getElementById("panel");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var posLabel = document.getElementById("posLabel");
+  var progressFill = document.getElementById("progressFill");
+  var progressText = document.getElementById("progressText");
+
+  var current = 0;
+  var seen = [];
+
+  /* Resume record from the LMS, when the activity is launched inside one.
+     Null when it is opened as a plain web page. Reporting to an LMS must
+     never be able to stop the activity running, so every call into the
+     wrapper is isolated. */
+  var resume = null;
+  try { if (window.SCORM) resume = window.SCORM.init(); } catch (e) { resume = null; }
+
+  /* Reports progress to the LMS. Safe to call at any time: it no-ops
+     when there is no LMS, and when the quiz has not been built yet. */
+  function scormSync() {
+    try {
+      if (!window.SCORM || !window.SCORM.available()) return;
+      var done = typeof answered === "number" ? answered : 0;
+      var got = typeof correct === "number" ? correct : 0;
+      window.SCORM.save({ seen: seen, at: current, ans: picks || [] });
+      if (done === QUIZ.length) window.SCORM.score((got / QUIZ.length) * 100);
+      if (seen.length === STATIONS.length && done === QUIZ.length) window.SCORM.complete();
+    } catch (e) { /* reporting is best-effort; the activity carries on */ }
+  }
+
+  STATIONS.forEach(function (s, i) {
+    var li = el("li");
+    var b = el("button", "station");
+    b.type = "button";
+    b.id = "st-" + i;
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", "panel");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.innerHTML =
+      '<span class="dot" aria-hidden="true"></span>' +
+      '<span class="st-txt"><span class="st-yr">' + s.year + "</span>" +
+      '<span class="st-t">' + s.nav + "</span></span>";
+    b.addEventListener("click", function () { show(i, true); });
+    b.addEventListener("keydown", railKeys);
+    li.appendChild(b);
+    railEl.appendChild(li);
+  });
+
+  function railKeys(e) {
+    var keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    if (keys[e.key]) {
+      e.preventDefault();
+      var n = (current + keys[e.key] + STATIONS.length) % STATIONS.length;
+      show(n, true);
+    } else if (e.key === "Home") {
+      e.preventDefault(); show(0, true);
+    } else if (e.key === "End") {
+      e.preventDefault(); show(STATIONS.length - 1, true);
+    }
+  }
+
+  function ladderHTML(activeKey) {
+    var rows = LADDER.map(function (r) {
+      var on = r.key === activeKey ? " on" : "";
+      return '<li class="' + on.trim() + '"><span class="bar" aria-hidden="true"></span><span>' + r.text + "</span></li>";
+    }).join("");
+    return '<div class="ladder"><p class="ladder-cap">Scale of action</p><ul>' + rows + "</ul></div>";
+  }
+
+  function show(i, focusTab) {
+    current = i;
+    var s = STATIONS[i];
+    var sc = SCALES[s.scale];
+
+    if (seen.indexOf(i) === -1) seen.push(i);
+
+    Array.prototype.forEach.call(railEl.querySelectorAll(".station"), function (b, n) {
+      var sel = n === i;
+      b.setAttribute("aria-selected", sel ? "true" : "false");
+      b.tabIndex = sel ? 0 : -1;
+      if (seen.indexOf(n) !== -1) b.classList.add("seen");
+    });
+
+    var html =
+      '<div class="panel-top">' +
+        '<span class="tag tag--date">' + s.year + "</span>" +
+        '<span class="tag tag--scale ' + sc.cls + '"><span class="sw-dot" aria-hidden="true"></span>' + sc.label + "</span>" +
+        '<span class="tag tag--mech">' + s.mech + "</span>" +
+      "</div>" +
+      "<h3>" + s.title + "</h3>" +
+      ladderHTML(s.scale) +
+      '<div class="body">' + s.body.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>";
+
+    if (s.quote) {
+      html += '<blockquote class="quote"><p>&ldquo;' + s.quote.text + '&rdquo;</p><cite>' + s.quote.cite + "</cite></blockquote>";
+    }
+    html +=
+      '<div class="shift"><p class="shift-cap">What this moment establishes</p><p>' + s.shift + "</p></div>" +
+      '<p class="src-line">' + s.src + "</p>";
+
+    panelEl.innerHTML = html;
+    panelEl.setAttribute("aria-labelledby", "st-" + i);
+
+    posLabel.textContent = "Moment " + (i + 1) + " of " + STATIONS.length;
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === STATIONS.length - 1;
+
+    var pct = Math.round((seen.length / STATIONS.length) * 100);
+    progressFill.style.width = pct + "%";
+    progressText.textContent = seen.length + " of " + STATIONS.length + " moments opened";
+
+    scormSync();
+
+    if (focusTab) {
+      var btn = document.getElementById("st-" + i);
+      btn.focus();
+      if (window.innerWidth <= 1000 && btn.scrollIntoView) {
+        btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      }
+    }
+  }
+
+  prevBtn.addEventListener("click", function () { if (current > 0) show(current - 1, true); });
+  nextBtn.addEventListener("click", function () { if (current < STATIONS.length - 1) show(current + 1, true); });
+
+  show(0, false);
+
+  /* ---------------- clause tracer ---------------- */
+
+  var docEl = document.getElementById("doc");
+
+  function renderDoc(key) {
+    var d = DOCS[key];
+    docEl.innerHTML =
+      '<p class="doc-label">' + d.label + "</p>" +
+      "<h3>" + d.title + "</h3>" +
+      '<div class="doc-quote">' + d.quote + "</div>" +
+      '<ul class="doc-notes">' +
+        d.notes.map(function (n) {
+          return '<li><span class="bullet" aria-hidden="true">&bull;</span><span>' + n + "</span></li>";
+        }).join("") +
+      "</ul>" +
+      '<p class="src-line">' + d.note + "</p>";
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-doc]"), function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-doc]"), function (o) {
+        var on = o === b;
+        o.classList.toggle("is-on", on);
+        o.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderDoc(b.dataset.doc);
+    });
+  });
+  renderDoc("draft");
+
+  /* ---------------- consequence chain ---------------- */
+
+  var chainEl = document.getElementById("chain");
+
+  function renderChain(key) {
+    chainEl.innerHTML = CHAINS[key].map(function (s, i) {
+      return '<li class="' + (s.fail ? "is-fail" : "") + '">' +
+        '<span class="step-n" aria-hidden="true">' + (i + 1) + "</span>" +
+        "<div><h3><span class=\"when\">" + s.when + "</span>" + s.title + "</h3><p>" + s.text + "</p></div>" +
+      "</li>";
+    }).join("");
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-chain]"), function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-chain]"), function (o) {
+        var on = o === b;
+        o.classList.toggle("is-on", on);
+        o.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderChain(b.dataset.chain);
+    });
+  });
+  renderChain("actual");
+
+  /* ---------------- direction check ---------------- */
+
+  var quizEl = document.getElementById("quiz");
+  var scoreEl = document.getElementById("quizScore");
+  var answered = 0, correct = 0;
+  var picks = [];
+  var cards = [];
+
+  var LABELS = {
+    down: "Downward &mdash; global to local",
+    up: "Upward &mdash; local to global"
+  };
+
+  QUIZ.forEach(function (q, i) {
+    var card = el("div", "q");
+    var stem = el("p", "q-stem", q.stem);
+    var fs = el("fieldset");
+    fs.style.border = "0"; fs.style.margin = "0"; fs.style.padding = "0";
+    var lg = el("legend", "sr-only", "Direction of influence for statement " + (i + 1));
+    lg.style.position = "absolute"; lg.style.left = "-9999px";
+    var opts = el("div", "q-opts");
+
+    ["down", "up"].forEach(function (k) {
+      var b = el("button", "opt", LABELS[k]);
+      b.type = "button";
+      b.dataset.k = k;
+      b.addEventListener("click", function () { pick(card, q, k, opts, i); });
+      opts.appendChild(b);
+    });
+
+    fs.appendChild(lg); fs.appendChild(opts);
+    card.appendChild(stem); card.appendChild(fs);
+    quizEl.appendChild(card);
+    cards[i] = { card: card, opts: opts, q: q };
+  });
+
+  function pick(card, q, k, opts, i, quiet) {
+    if (card.dataset.done) return;
+    card.dataset.done = "1";
+    var right = k === q.answer;
+    answered++; if (right) correct++;
+    picks[i] = k;
+
+    Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function (b) {
+      b.disabled = true;
+      if (b.dataset.k === k) b.classList.add(right ? "picked-right" : "picked-wrong");
+      if (!right && b.dataset.k === q.answer) b.classList.add("is-answer");
+    });
+
+    var fb = el("div", "fb " + (right ? "ok" : "no"),
+      '<span class="verdict">' + (right ? "Correct" : "Not quite") + "</span>" + q.fb);
+    fb.setAttribute("role", "status");
+    card.appendChild(fb);
+
+    if (answered === QUIZ.length) {
+      scoreEl.textContent = correct + " of " + QUIZ.length +
+        " correct. Three of the four run upward — which is the whole reason this case is taught: a state-centric model of international governance does not predict any of them.";
+    } else {
+      scoreEl.textContent = answered + " of " + QUIZ.length + " answered.";
+    }
+
+    if (!quiet) scormSync();
+  }
+
+  /* Replay a prior attempt handed back by the LMS. */
+  try {
+  if (resume) {
+    if (resume.ans && resume.ans.length) {
+      resume.ans.forEach(function (k, i) {
+        if (k && cards[i]) pick(cards[i].card, cards[i].q, k, cards[i].opts, i, true);
+      });
+    }
+    if (resume.seen && resume.seen.length) {
+      resume.seen.forEach(function (n) {
+        if (typeof n === "number" && n >= 0 && n < STATIONS.length && seen.indexOf(n) === -1) seen.push(n);
+      });
+      show(typeof resume.at === "number" ? resume.at : 0, false);
+    }
+  }
+  } catch (e) { /* a malformed resume record must not block a fresh attempt */ }
+
+  /* ---------------- limits ---------------- */
+
+  document.getElementById("limitList").innerHTML = LIMITS.map(function (l) {
+    return "<li><h3>" + l.h + "</h3><p>" + l.p + "</p></li>";
+  }).join("");
+
+  /* ---------------- takeaway ---------------- */
+
+  var q1 = document.getElementById("q1");
+  var q2 = document.getElementById("q2");
+  var copyBtn = document.getElementById("copyBtn");
+  var clearBtn = document.getElementById("clearBtn");
+  var copyMsg = document.getElementById("copyMsg");
+
+  function flash(msg) {
+    copyMsg.textContent = msg;
+    window.setTimeout(function () { copyMsg.textContent = ""; }, 3200);
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text =
+      "HOW A CITY CHANGED A TREATY — my position\n\n" +
+      "1. Are cities genuine actors in global migration governance, or effective lobbyists inside a state-run process?\n" +
+      (q1.value.trim() || "(not answered)") + "\n\n" +
+      "2. When a city guarantees services to residents its national government is trying to remove, whom is it accountable to?\n" +
+      (q2.value.trim() || "(not answered)") + "\n";
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { flash("Copied to your clipboard."); },
+        function () { fallbackCopy(text); }
+      );
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    flash(ok ? "Copied to your clipboard." : "Copy unavailable — select the text and copy manually.");
+  }
+
+  clearBtn.addEventListener("click", function () {
+    q1.value = ""; q2.value = ""; flash("Cleared.");
+    q1.focus();
+  });
+})();
+
+</script>
+</body>
+</html>

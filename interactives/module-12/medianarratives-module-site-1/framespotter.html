@@ -295,22 +295,22 @@ var START = Date.now();
 var FRAMES = {
   threat: {
     label: "Security / threat",
-    colour: "#EB6E00",
+    color: "#EB6E00",
     blurb: "Migration as an overwhelming force to be contained — water, insect and military metaphors."
   },
   burden: {
     label: "Economic burden",
-    colour: "#F5AA00",
+    color: "#F5AA00",
     blurb: "Migration as a cost to services, housing and the taxpayer; the reader positioned as a payer."
   },
   victim: {
     label: "Humanitarian victim",
-    colour: "#B478B4",
+    color: "#B478B4",
     blurb: "Migrants as passive and helpless, awaiting rescue; sympathy granted, agency withheld."
   },
   contribution: {
     label: "Cultural contribution",
-    colour: "#8CC350",
+    color: "#8CC350",
     blurb: "Migrants as named people who act, work and contribute; the everyday, humanising register."
   }
 };
@@ -400,7 +400,7 @@ function buildLegend() {
   var html = "";
   Object.keys(FRAMES).forEach(function (k) {
     var f = FRAMES[k];
-    html += '<div class="lg"><span class="dot" style="background:' + f.colour + '"></span>' +
+    html += '<div class="lg"><span class="dot" style="background:' + f.color + '"></span>' +
             '<div><h3>' + f.label + '</h3><p>' + f.blurb + '</p></div></div>';
   });
   $("legend").innerHTML = html;
@@ -427,7 +427,7 @@ function render() {
   var html = "";
   Object.keys(FRAMES).forEach(function (k) {
     html += '<button class="ch" data-frame="' + k + '">' +
-            '<span class="dot" style="background:' + FRAMES[k].colour + '"></span>' +
+            '<span class="dot" style="background:' + FRAMES[k].color + '"></span>' +
             FRAMES[k].label + '</button>';
   });
   $("choices").innerHTML = html;
@@ -500,7 +500,7 @@ function finish() {
   var bhtml = "";
   Object.keys(FRAMES).forEach(function (k) {
     var t = tally[k];
-    bhtml += '<div class="lg"><span class="dot" style="background:' + FRAMES[k].colour + '"></span>' +
+    bhtml += '<div class="lg"><span class="dot" style="background:' + FRAMES[k].color + '"></span>' +
              '<div><p>' + FRAMES[k].label +
              '<small>' + t.ok + ' of ' + t.n + ' correct</small></p></div></div>';
   });
