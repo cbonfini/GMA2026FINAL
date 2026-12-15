@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture: Migration Data and Global Trends — Global Migration 101</title>
+<meta name="description" content="Narrated, accessible lecture deck for Global Migration 101: Migration Data and Global Trends.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/RMCH_Icon_Color_web.png">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<style>
+.sync-wrap{position:relative;display:block;width:100%;max-height:calc(100vh - 190px)}
+.sync-wrap img.slide-art{width:100%;max-height:calc(100vh - 190px)}
+.sync-build .sync-base,.sync-dim .sync-base{transition:opacity .5s ease,filter .5s ease}
+.sync-dim .sync-base{filter:brightness(.5) saturate(.45)}
+.sync-build .sync-base{opacity:.14}
+.sync-r{position:absolute;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease;border-radius:8px;pointer-events:none}
+.sync-r.on{opacity:1}
+.sync-r.pulse{animation:syncPulse 1.5s ease}
+@keyframes syncPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,110,158,0)}35%{box-shadow:0 0 0 6px rgba(29,110,158,.5)}}
+@media (prefers-reduced-motion:reduce){.sync-dim .sync-base,.sync-build .sync-base{filter:none;opacity:1}.sync-r{display:none}.sync-r.pulse{animation:none}}
+
+
+
+/* ---- mobile reflow for dense slides (WCAG 1.4.10 reflow) ---- */
+@media (max-width:700px){
+  .nslide{aspect-ratio:auto !important;height:auto !important;min-height:72vw !important;overflow:visible !important;width:100% !important}
+  .nslide .stitle{position:static !important;padding:7% 4.5% 2% !important;display:block !important}
+  .nslide [style*="position:absolute;inset:0"]{position:static !important;padding:4% 4.5% 6% !important}
+  .nslide [style*="position:absolute;left:4.5%"]{position:static !important;margin:10px 4.5% 6% !important}
+  .nslide .scene{position:static !important;padding:6% 6% 8% !important}
+  .nslide .wraprow{flex-wrap:wrap !important}
+  .nslide .wraprow>*{flex:1 1 46% !important;min-width:46% !important}
+  .nslide .wraprow svg{max-width:64px !important}
+  .nslide .takegrid{grid-template-columns:1fr 1fr !important;grid-template-rows:none !important}
+  .nslide .stackrow{flex-direction:column !important;position:static !important;padding:4% 4.5% 6% !important}
+  .nslide .stackrow>div{flex:0 0 auto !important}
+  .nslide .segbot{display:none}
+}
+</style>
+<style>
+/* ===== native video-style slides ===== */
+.nslide{position:relative;background:#fff;aspect-ratio:16/9;width:min(100%,calc((100vh - 200px)*1.7778));margin-left:auto;margin-right:auto;overflow:hidden;padding:0;container-type:inline-size}
+.nslide .segbar{position:absolute;top:0;left:0;right:0;height:2.6%;display:flex;z-index:6}
+.nslide .segbar .g{background:#8EC152;width:22%}.nslide .segbar .b{background:#348DBC;width:34%}.nslide .segbar .o{background:#EC7006;width:13%}.nslide .segbar .y{background:#F7A803;width:9%}.nslide .segbar .p{background:#B47AB3;width:10%}.nslide .segbar .sp{flex:1}
+.nslide .segbot{position:absolute;bottom:0;right:0;width:46%;height:2.2%;display:flex;z-index:6}
+.nslide .segbot .b{background:#348DBC;width:55%}.nslide .segbot .g{background:#8EC152;width:20%}.nslide .segbot .o{background:#EC7006;width:15%}.nslide .segbot .p{background:#B47AB3;width:10%}
+.nslide .stitle{position:absolute;top:4.6%;left:4.5%;font-family:Montserrat,Arial;font-weight:800;color:#348DBC;font-size:clamp(15px,2.2cqw,27px);margin:0;z-index:6}
+.nslide{--blue:#348DBC;--navy:#073F64;--orange:#EC7006;--green:#8EC152;--purple:#B47AB3;--gold:#F7A803;--ltblue:#65B4E5;--gray:#545454}
+
+.nslide.dk{background:var(--navy)}
+.nslide.dk .stitle{color:#fff}
+.nslide .hot{box-shadow:0 0 0 3px var(--orange), 0 8px 24px rgba(236,112,6,.28)}
+/* timed visibility — full opacity or gone */
+.nslide .tv{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.nslide .tv.on{opacity:1;visibility:visible}
+.nslide .rise{transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,visibility .5s}
+.nslide .rise.on{transform:none}
+/* scenes */
+.nslide .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5%;padding:10.5% 7% 6%}
+.nslide .cap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);text-align:center;font-size:clamp(15px,2.3cqw,26px);line-height:1.3;max-width:82%}
+.nslide .cap em{color:var(--orange);font-style:normal}
+.nslide svg.illo{width:min(44%,400px);height:auto}
+/* chips + banners + cards */
+.nslide .chiprow{display:flex;gap:1.2%;flex-wrap:wrap;justify-content:center}
+.nslide .chip{background:rgba(52,141,188,.1);border:1.5px solid var(--blue);color:var(--navy);border-radius:99px;padding:.5% 1.6%;font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .chip.oc{border-color:var(--orange);background:rgba(236,112,6,.09)}
+.nslide .chip.gc{border-color:var(--green);background:rgba(142,193,82,.12)}
+.nslide .chip.pc{border-color:var(--purple);background:rgba(180,122,179,.12)}
+.nslide .banner{background:rgba(52,141,188,.12);border-left:6px solid var(--blue);border-radius:6px;padding:1.4% 3%;text-align:center;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(13px,1.95cqw,22px);line-height:1.35}
+.nslide .quotecard{background:#fff;border:2.5px solid var(--blue);border-radius:12px;padding:2.2% 3%;max-width:78%;box-shadow:0 6px 22px rgba(7,63,100,.12);text-align:center}
+.nslide .quotecard .qt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(15px,2.2cqw,25px);line-height:1.35}
+.nslide .quotecard .qa{color:var(--gray);font:600 clamp(11px,1.4cqw,16px) Inter,Arial;margin-top:8px}
+/* grow groups (cards share full width/height) */
+.nslide .cols{display:flex;min-height:0}
+.nslide .col{flex:1 1 0;padding:.5% 1.4%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-left:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-width:0}
+.nslide .col:first-child{border-left:0}
+.nslide .col:not(.on){flex-grow:.001;padding:0;border-left-color:transparent;overflow:hidden}
+.nslide .col svg.ic{width:clamp(30px,4.8cqw,54px);height:auto;margin:2px 0;transition:width .5s ease}
+.nslide .col h3{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.15;margin:1px 0;transition:font-size .5s ease}
+.nslide .col .d{color:var(--gray);font-size:clamp(9.5px,1.25cqw,14px);line-height:1.3;max-width:38ch;transition:font-size .5s ease}
+.nslide .grow-group[data-n="1"] .col svg.ic{width:clamp(64px,10cqw,110px)}
+.nslide .grow-group[data-n="1"] .col h3{font-size:clamp(21px,3cqw,34px)}
+.nslide .grow-group[data-n="1"] .col .d{font-size:clamp(14px,1.85cqw,20px);max-width:46ch}
+.nslide .grow-group[data-n="2"] .col svg.ic{width:clamp(48px,7.5cqw,84px)}
+.nslide .grow-group[data-n="2"] .col h3{font-size:clamp(16px,2.4cqw,27px)}
+.nslide .grow-group[data-n="2"] .col .d{font-size:clamp(12px,1.55cqw,17px)}
+.nslide .grow-group[data-n="3"] .col svg.ic{width:clamp(38px,5.8cqw,66px)}
+.nslide .grow-group[data-n="3"] .col h3{font-size:clamp(13px,1.95cqw,22px)}
+.nslide .grow-group[data-n="3"] .col .d{font-size:clamp(10.5px,1.35cqw,15px)}
+/* vertical grow rows */
+.nslide .rowsv{display:flex;flex-direction:column;min-height:0}
+.nslide .rowv{flex:1 1 0;display:flex;align-items:center;gap:2.5%;padding:.6% 2%;border-top:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-height:0}
+.nslide .rowv:first-child{border-top:0}
+.nslide .rowv:not(.on){flex-grow:.001;padding:0;border-top-color:transparent;overflow:hidden}
+.nslide .rowv .myth{flex:0 0 30%;color:var(--gray);font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .rowv .myth s{color:#9aa3ab}
+.nslide .rowv .real{flex:1;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(14px,2.1cqw,25px);line-height:1.25}
+.nslide .rowv .real em{font-style:normal;color:var(--orange)}
+.nslide .rowv .real .tealx{color:#1FA9A5}
+/* focus strip (defs slide) */
+.nslide .focus{flex:1;position:relative;margin-top:1%}
+.nslide .fpanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3.5%;padding:0 6%}
+.nslide .fpanel svg.illo{width:clamp(66px,12%,120px)}
+.nslide .fpanel .ftxt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.9cqw,22px);line-height:1.35;max-width:60ch;text-align:left}
+.nslide .fpanel .ftxt small{display:block;font:500 .72em Inter,Arial;color:var(--gray);margin-top:4px}
+.nslide .fpanel .bignum{font-family:Montserrat,Arial;font-weight:800;color:var(--purple);font-size:clamp(32px,5.6cqw,62px);line-height:1;flex:0 0 auto}
+.nslide .qband{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 3%}
+/* stats */
+.nslide .nums{display:flex;align-items:center;gap:4%;width:100%}
+.nslide .num{flex:1;text-align:center}
+.nslide .bignm{font-family:Montserrat,Arial;font-weight:800;font-size:clamp(38px,7.6cqw,88px);line-height:1;letter-spacing:-.02em}
+.nslide .n-b{color:var(--blue)}.nslide .n-o{color:var(--orange)}.nslide .n-g{color:#5a9435}.nslide .n-p{color:var(--purple)}
+.nslide .lbl{color:var(--gray);font-size:clamp(12px,1.6cqw,18px);margin-top:4px}
+.nslide .vr{width:2px;align-self:stretch;background:var(--navy);opacity:.45}
+.nslide .gridwrap{display:flex;align-items:center;gap:3%;margin-top:1%}
+.nslide .gridwrap .gcap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.85cqw,20px);line-height:1.35;max-width:44ch;text-align:left}
+.nslide .thesisline{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);text-align:center;font-size:clamp(14px,2.1cqw,23px);border-top:3px solid var(--green);padding-top:1.5%;margin-top:1%;width:78%}
+/* centered theory scenes + fluid graphics */
+.nslide .scene.theory{padding:11.5% 6.5% 6%}
+.nslide .trow{display:flex;align-items:center;justify-content:center;gap:5%;width:100%}
+.nslide .bigcirc{flex:0 0 auto;width:min(33%,310px);aspect-ratio:1;border:5px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5%;box-shadow:0 8px 26px rgba(7,63,100,.12)}
+.nslide .bigcirc h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(15px,2.5cqw,29px);margin:0 0 6px;line-height:1.12}
+.nslide .bigcirc .d{color:var(--gray);font-size:clamp(11px,1.45cqw,16px);line-height:1.35;max-width:26ch}
+.nslide .tside{flex:0 1 46%;display:flex;flex-direction:column;gap:10px;position:relative}
+.nslide .tcap{font-family:Montserrat,Arial;font-weight:600;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.4}
+.nslide .tcap small{color:var(--gray);font-weight:500}
+.nslide .fluid{position:absolute;inset:0}
+.nslide .circ{position:absolute;border:3px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.8%}
+.nslide .circ h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(11px,1.7cqw,20px);margin:0 0 3px;line-height:1.1}
+.nslide .circ .d{font-size:clamp(9px,1.15cqw,13px);color:var(--gray);line-height:1.3}
+.nslide .c-g{border-color:var(--green)}.nslide .c-o{border-color:var(--orange)}.nslide .c-p{border-color:var(--purple)}.nslide .c-y{border-color:var(--gold)}.nslide .c-lb{border-color:var(--ltblue)}
+.nslide .core{background:var(--blue);border:none}
+.nslide .core h3{color:#fff}
+.nslide .callout6{position:absolute;background:#fff;border:2px solid var(--blue);border-radius:8px;padding:.6% 1%;font-size:clamp(8px,1.05cqw,12.5px);line-height:1.3;color:var(--gray);box-shadow:2px 3px 0 rgba(7,63,100,.15);z-index:4}
+.nslide .callout6 b{display:block;color:var(--navy)}
+.nslide svg.arrowsN{position:absolute;inset:0;width:100%;height:100%}
+.nslide .inset{position:absolute;left:2.5%;bottom:5%;width:27%;background:#fff;border:2px solid var(--ltblue);border-radius:10px;padding:1.1% 1.3%;box-shadow:0 4px 14px rgba(7,63,100,.14);z-index:4}
+.nslide .inset .it{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(9px,1.15cqw,13.5px);line-height:1.25;margin-top:4px}
+.nslide .inset .it small{color:var(--gray);font-weight:500}
+/* readings + cover extras */
+.nslide .readgrid{display:flex;flex-direction:column;gap:1cqw;width:92%;margin-top:1%;flex:0 0 auto}
+.nslide .read{display:flex;align-items:center;gap:2%;background:#fff;border:1.5px solid #073F6426;border-left:6px solid var(--blue);border-radius:8px;padding:1% 2%}
+.nslide .read b{font-family:Montserrat,Arial;color:var(--navy);font-size:clamp(11.5px,1.55cqw,18px)}
+.nslide .read span{color:var(--gray);font-size:clamp(10px,1.3cqw,15px)}
+.nslide .cover-title{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(28px,5.2cqw,62px);line-height:1.08;text-align:center;margin:0;letter-spacing:-.01em}
+.nslide .cover-sub{font-family:Montserrat,Arial;font-weight:700;color:var(--blue);font-size:clamp(15px,2.4cqw,28px);text-align:center;line-height:1.3;margin:0}
+.nslide .lockup{max-width:min(34%,320px);height:auto}
+@media (prefers-reduced-motion:reduce){.nslide .tv{transition:none}.nslide .col,.nslide .rowv{transition:none}}
+</style>
+<script src="../assets/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to slides</a>
+<header class="deck-top">
+  <a class="back" href="../index.html">Home</a>
+  <a class="back" href="../modules/module-02.html">← Module page</a>
+  <p class="deck-name">Migration Data and Global Trends</p>
+  <div class="deck-tools">
+    <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
+    <button type="button" class="tool-btn" id="notesToggle" aria-expanded="false" aria-controls="notesPanel">Notes &amp; transcript</button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="Lecture slides: Foundations of Global Migration">
+<section class="slide nslide cover" id="s1" data-kind="cover" data-audio="audio/module-02/slide-01.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Migration Data and Global Trends</h2>
+<div class="scene">
+  <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
+  <h1 class="cover-title">Migration Data and<br>Global Trends</h1>
+  <p class="cover-sub tv rise" data-t="21.8">Who counts migrants, what gets missed,<br>and how do numbers shape policies and politics?</p>
+  <div class="lbl tv rise" data-t="26.0" style="text-align:center">Statistics updated December 2026 · UN DESA · UNHCR Global Trends · IOM World Migration Report · World Bank</div>
+  <div class="lbl" style="letter-spacing:.14em;font-weight:600">GLOBAL MIGRATION 101 · FOUNDATIONS</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Migration generates enormous quantities of data — and yet some of the most important facts about who moves, why, and with what consequences remain stubbornly unmeasured. This module introduces the major data producers and their methods, maps the known gaps, and asks three questions that run through everything that follows: who counts migrants, what gets missed — and how do numbers shape policies and politics?</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s2" data-kind="concept" data-audio="audio/module-02/slide-02.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Why Migration Data Is Hard to Capture</h2>
+<div class="scene tv" data-t="0" data-tend="16.1">
+  <svg class="illo" viewBox="0 0 460 130" aria-hidden="true">
+    <g fill="none" stroke="#348DBC" stroke-width="4.5"><circle cx="60" cy="52" r="26"/><path d="M60 40v24M48 52h24" stroke-linecap="round"/></g>
+    <text x="60" y="112" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="13" fill="#545454">count</text>
+    <path d="M104 52 h44" stroke="#B9CFDE" stroke-width="4" stroke-linecap="round"/>
+    <g fill="none" stroke="#8EC152" stroke-width="4.5"><path d="M172 66 q22 -34 44 0 q22 34 44 0" stroke-linecap="round"/></g>
+    <text x="216" y="112" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="13" fill="#545454">map</text>
+    <path d="M276 52 h44" stroke="#B9CFDE" stroke-width="4" stroke-linecap="round"/>
+    <g fill="none" stroke="#EC7006" stroke-width="4.5"><rect x="344" y="30" width="56" height="44" rx="6"/><path d="M354 62 v-12 M368 62 v-20 M382 62 v-8" stroke-linecap="round"/></g>
+    <text x="372" y="112" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="13" fill="#545454">report</text>
+  </svg>
+  <div class="cap">Count the people, map the flows, report the numbers — <em>simple, right?</em></div>
+  <div class="cap tv" data-t="7.3" style="font-size:clamp(13px,1.9cqw,21px);color:var(--gray)">In practice: one of the most technically challenging — and politically fraught — areas of social statistics.</div>
+</div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 2.5% 5%">
+  <div class="cols grow-group tv" data-t="16.1" data-tend="46.4" style="flex:1 1 auto">
+    <div class="col tv" data-t="16.1" data-tend="46.4">
+      <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#348DBC" stroke-width="3.4"><path d="M10 20 L28 12 L44 20 L54 14 V44 L38 52 L22 44 L10 50 Z"/><path d="M28 12v32M44 20v24" stroke-dasharray="4 4"/></svg>
+      <h3>Inconsistent<br>systems</h3><div class="d">Admin vs. border vs. census data — who is a "migrant" differs by country (Germany ≠ Qatar).</div>
+    </div>
+    <div class="col tv" data-t="30.1" data-tend="46.4">
+      <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#8EC152" stroke-width="3.4"><circle cx="20" cy="18" r="7"/><path d="M8 46c2-9 6-13 12-13s10 4 12 13"/><circle cx="44" cy="18" r="7" opacity=".55"/><path d="M32 46c2-9 6-13 12-13s10 4 12 13" opacity=".55" stroke-dasharray="4 3"/></svg>
+      <h3>Fluid<br>populations</h3><div class="d">Arrivals, departures, returns, regularizations — people move faster than systems record.</div>
+    </div>
+    <div class="col tv" data-t="38.6" data-tend="46.4">
+      <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="#EC7006" stroke-width="3.4"><rect x="14" y="8" width="36" height="48" rx="4"/><path d="M20 18h24M20 26h24" stroke-linecap="round"/><rect x="20" y="34" width="24" height="6" fill="#EC7006" stroke="none"/><rect x="20" y="44" width="16" height="6" fill="#EC7006" stroke="none"/></svg>
+      <h3>Political<br>distortion</h3><div class="d">Definitions and releases can be shaped to avoid controversy — measurement is never neutral.</div>
+    </div>
+  </div>
+</div>
+<div class="scene tv" data-t="46.4" style="justify-content:center;gap:3%">
+  <div class="cap" style="font-size:clamp(14px,2cqw,23px)">Ahmad-yar &amp; Bircan (2021): <em>five overlapping categories of gap</em></div>
+  <div class="chiprow">
+    <span class="chip tv rise" data-t="56.6">Definitions &amp; measures</span>
+    <span class="chip gc tv rise" data-t="58.4">Drivers of migration — incomplete</span>
+    <span class="chip oc tv rise" data-t="61.2">Geographic coverage</span>
+    <span class="chip pc tv rise" data-t="62.6">Demographic characteristics</span>
+    <span class="chip tv rise" data-t="64.6">Timeliness — years out of date</span>
+  </div>
+  <div class="banner tv rise" data-t="66.5" style="border-left-color:var(--orange);background:rgba(236,112,6,.1);width:88%">These challenges are reasons to <i>improve</i> the data — not to give up on it.</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>Migration is defined differently across national statistical systems: some countries use administrative residence data, others use border crossing records, others rely on census self-identification — making cross-national comparison inherently problematic.</li>
+<li>The population of interest changes continuously: migrants arrive, depart, gain citizenship, have children, become undocumented or regularize; no single snapshot captures the full population.</li>
+<li>Political sensitivity distorts collection: governments may under-report irregular arrivals to avoid political controversy; conversely, they may inflate &#x27;migrant numbers&#x27; in enforcement contexts.</li>
+<li>Ahmad-yar and Bircan (2021), in a systematic review of international migration statistics, identify five categories of gap: definitional inconsistencies, incomplete driver data, geographic blind spots, missing demographic groups, and time lags.</li>
+<li>Despite challenges, good migration data is essential: it informs resource allocation for health, education, and housing; it enables researchers to distinguish evidence from assertion in policy debates.</li>
+</ul>
+<h3>Instructor notes</h3><p>Open by asking students to try to answer a simple question: &#x27;How many people migrated from Mexico to the United States last year?&#x27; They will quickly discover the answer depends entirely on the definition used — temporary visa holders, undocumented entrants, lawful permanent residents, border crossings? This exercise demonstrates the definitional problem concretely before introducing data sources.</p>
+<h3>Narration transcript</h3><p>Migration data seems like it should be straightforward — count the people, map the flows, report the numbers. In practice, it is one of the most technically challenging areas of social statistics, and one of the most politically fraught. Definitions vary: migration is defined differently across national statistical systems. Some countries use administrative residence data, others use border-crossing records, and others rely on the census. The population keeps changing: migrants arrive, depart, gain citizenship, have children, become undocumented, or regularize. And politics distorts collection: governments may under-report irregular arrivals to avoid political controversy. These gaps are well documented. A systematic review of international migration statistics by Ahmad-Yar and Bircan identifies five categories of gap: definitions and measures; the drivers or reasons behind migration; geographic coverage; demographic characteristics; and the timeliness of data. Yet good data is still essential. It informs resource allocation for health, education, and housing — so these challenges are reasons to improve the data, not to give up on it.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s3" data-kind="framework" data-audio="audio/module-02/slide-03.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">The Official Scorekeepers: Major Global Data Sources</h2>
+<div class="scene tv" data-t="0" data-tend="3.1">
+  <svg class="illo" viewBox="0 16 420 128" aria-hidden="true">
+    <g fill="none" stroke-width="5">
+      <circle cx="80" cy="76" r="30" stroke="#348DBC"/><circle cx="170" cy="76" r="30" stroke="#8EC152"/><circle cx="260" cy="76" r="30" stroke="#EC7006"/><circle cx="350" cy="76" r="30" stroke="#B47AB3"/>
+    </g>
+    <text x="215" y="136" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="13" fill="#545454">different mandates · different methods · different coverage</text>
+  </svg>
+  <div class="cap">Five institutions keep the world's migration score — <em>each counts something different.</em></div>
+</div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5.5%">
+  <div class="rowsv tv" data-t="3.1" style="flex:1 1 auto">
+    <div class="rowv on" style="flex:0 0 auto;border-top:0;background:var(--navy);border-radius:8px 8px 0 0;padding:.8% 2%">
+      <div style="flex:0 0 22%;font:800 clamp(11px,1.5cqw,16px) Montserrat,Arial;color:#fff">ORGANIZATION</div>
+      <div style="flex:0 0 34%;font:800 clamp(11px,1.5cqw,16px) Montserrat,Arial;color:#fff">PRIMARY METRIC</div>
+      <div style="flex:1;font:800 clamp(11px,1.5cqw,16px) Montserrat,Arial;color:#fff">KEY DATASET</div>
+    </div>
+    <div class="rowv tv" data-t="3.1">
+      <div style="flex:0 0 22%;font-family:Montserrat,Arial;font-weight:800;color:var(--blue);font-size:clamp(13px,1.9cqw,22px)">UN DESA</div>
+      <div style="flex:0 0 34%;font:700 clamp(11px,1.55cqw,17px) Inter,Arial;color:var(--navy)">Migrant stock</div>
+      <div style="flex:1;font:500 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--gray)">International Migrant Stock — census-based, 5-year cycle (always somewhat dated)</div>
+    </div>
+    <div class="rowv tv " data-t="22.1" data-hot="36.3~42.3">
+      <div style="flex:0 0 22%;font-family:Montserrat,Arial;font-weight:800;color:var(--green);font-size:clamp(13px,1.9cqw,22px)">UNHCR</div>
+      <div style="flex:0 0 34%;font:700 clamp(11px,1.55cqw,17px) Inter,Arial;color:var(--navy)">Forced displacement</div>
+      <div style="flex:1;font:500 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--gray)">Global Trends — annual: refugees, asylum seekers, IDPs, stateless</div>
+    </div>
+    <div class="rowv tv" data-t="43.7">
+      <div style="flex:0 0 22%;font-family:Montserrat,Arial;font-weight:800;color:var(--orange);font-size:clamp(13px,1.9cqw,22px)">IOM</div>
+      <div style="flex:0 0 34%;font:700 clamp(11px,1.55cqw,17px) Inter,Arial;color:var(--navy)">Trends &amp; deaths</div>
+      <div style="flex:1;font:500 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--gray)">World Migration Report (2-yearly) · Missing Migrants Project</div>
+    </div>
+    <div class="rowv tv" data-t="56.0">
+      <div style="flex:0 0 22%;font-family:Montserrat,Arial;font-weight:800;color:var(--purple);font-size:clamp(13px,1.9cqw,22px)">World Bank</div>
+      <div style="flex:0 0 34%;font:700 clamp(11px,1.55cqw,17px) Inter,Arial;color:var(--navy)">Financial flows</div>
+      <div style="flex:1;font:500 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--gray)">KNOMAD remittance data — $685B to LMICs (2024)</div>
+    </div>
+    <div class="rowv tv" data-t="68.6">
+      <div style="flex:0 0 22%;font-family:Montserrat,Arial;font-weight:800;color:var(--gold);font-size:clamp(13px,1.9cqw,22px)">IDMC</div>
+      <div style="flex:0 0 34%;font:700 clamp(11px,1.55cqw,17px) Inter,Arial;color:var(--navy)">Internal displacement</div>
+      <div style="flex:1;font:500 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--gray)">Conflict &amp; disaster displacement tracking</div>
+    </div>
+  </div>
+  <div class="banner tv rise" data-t="79.1" style="margin-top:1%">No single dataset captures all migrants. <b>Triangulation is essential.</b></div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>UN DESA (United Nations Department of Economic and Social Affairs): produces the International Migrant Stock dataset, updated every five years using census and administrative data; the primary source for long-run stock estimates; 304 million international migrants in 2024.</li>
+<li>UNHCR (United Nations High Commissioner for Refugees): collects annual data on refugees, asylum seekers, IDPs, returnees, and stateless persons via government submissions and registration systems; publishes Global Trends annually and Mid-Year Trends; 117.8 million forcibly displaced at end-2025.</li>
+<li>IOM (International Organization for Migration): publishes the biennial World Migration Report synthesizing trends, and tracks migrant deaths through the Missing Migrants Project; also produces the Global Migration Data Analysis Centre (GMDAC) outputs.</li>
+<li>World Bank: tracks remittance flows through the KNOMAD platform — particularly strong on financial data; officially recorded remittances to low- and middle-income countries were estimated at $685 billion in 2024.</li>
+<li>IDMC (Internal Displacement Monitoring Centre): the leading source specifically on internal displacement from conflict, violence, and disasters — complements UNHCR&#x27;s IDP data.</li>
+<li>OECD International Migration Database: strong on regular labor migration and asylum statistics in high-income receiving countries; weaker on South-South flows.</li>
+</ul>
+<h3>Instructor notes</h3><p>Have students navigate at least one of these platforms during class or as a homework assignment. UNHCR&#x27;s Refugee Data Finder (data.unhcr.org) and the World Bank&#x27;s KNOMAD platform are both publicly accessible and relatively navigable. This transforms the slide from abstract description into practical data literacy. Emphasize that every dataset has a mandate — UNHCR only tracks people within its protection mandate; OECD only covers OECD destination countries.</p>
+<h3>Narration transcript</h3><p>Let us survey the landscape of data producers. At the top level, UN DESA produces the International Migrant Stock dataset — the most widely cited source for how many international migrants there are globally. It uses census and administrative data and is updated every five years, which means it is always somewhat dated. The UN Refugee Agency, UNHCR, produces the most comprehensive annual data on forcibly displaced populations: refugees, asylum seekers, IDPs, and stateless persons. Its latest Global Trends reporting recorded 117.8 million forcibly displaced people at the end of 2025 — the first annual decline in over a decade. The International Organization for Migration publishes the World Migration Report every two years and runs the Missing Migrants Project, tracking deaths along migration routes. The World Bank leads on remittance data through the KNOMAD platform: officially recorded remittances to low and middle income countries were estimated at 685 billion dollars in 2024. And the Internal Displacement Monitoring Centre, known as IDMC, is the authoritative source on internal displacement from both conflict and disasters. Each of these sources has a different mandate, a different methodology, and a different coverage. Good migration data literacy requires knowing what each source measures and what it does not.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s4" data-kind="data" data-audio="audio/module-02/slide-04.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Global Migration by the Numbers</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:1.6%;padding:9.5% 4.5% 4%;min-height:0">
+  <div class="wraprow" style="display:flex;gap:1.8%;flex:1 1 auto;min-height:0">
+    <div class="tv rise" data-t="3.3" style="flex:1;min-width:0;background:var(--navy);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2% 2.5%;gap:2%">
+      <div class="bignm" style="color:#fff;font-size:clamp(26px,5.2cqw,60px)" data-count="304" data-suffix="M" data-start="3.3">304M</div>
+      <div style="font:700 clamp(10px,1.45cqw,16px) Inter,Arial;color:#fff">International migrants (2024)</div>
+      <div class="tv" data-t="8.9" style="font:600 clamp(9px,1.25cqw,14px) Inter,Arial;color:#B9CFDE;line-height:1.35">≈2× the 1990 total — yet just <b style="color:#65B4E5">3.7%</b> of world population<br>UN DESA</div>
+    </div>
+    <div class="tv rise" data-t="16.3" style="flex:1;min-width:0;background:var(--navy);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2% 2.5%;gap:2%">
+      <div class="bignm" style="color:#fff;font-size:clamp(26px,5.2cqw,60px)" data-count="117.8" data-dec="1" data-suffix="M" data-start="16.3">117.8M</div>
+      <div style="font:700 clamp(10px,1.45cqw,16px) Inter,Arial;color:#fff">Forcibly displaced (end-2025)</div>
+      <div class="tv" data-t="21.6" style="font:600 clamp(9px,1.25cqw,14px) Inter,Arial;color:#B9CFDE;line-height:1.35"><b style="color:#8EC152">First annual decline in a decade</b> — still 1 in every 70 people<br>UNHCR Global Trends</div>
+    </div>
+    <div class="tv rise" data-t="28.9" style="flex:1;min-width:0;background:var(--navy);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2% 2.5%;gap:2%">
+      <div class="bignm" style="color:#fff;font-size:clamp(26px,5.2cqw,60px)">~11M</div>
+      <div style="font:700 clamp(10px,1.45cqw,16px) Inter,Arial;color:#fff">Mexico → United States, the largest corridor</div>
+      <div class="tv" data-t="40.5" style="font:600 clamp(9px,1.25cqw,14px) Inter,Arial;color:#B9CFDE;line-height:1.35"><b style="color:#65B4E5">Stock</b> of Mexico-born people living in the US — not annual crossings<br>IOM World Migration Report 2024</div>
+    </div>
+  </div>
+  <div class="tv rise" data-t="47.4" style="flex:0 0 auto;background:#1FA9A5;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:2%;padding:1.2% 3%;text-align:center">
+    <div style="font:800 clamp(12px,1.8cqw,21px) Montserrat,Arial;color:#fff;white-space:nowrap">Regional connections</div>
+    <div style="font:600 clamp(9.5px,1.35cqw,15px) Inter,Arial;color:#E7FFFB;line-height:1.35">Much international migration occurs <b>within regions</b> — nearby destinations matter alongside visible long-distance routes · IOM WMR 2024</div>
+  </div>
+  <div class="banner tv rise" data-t="59.3" style="flex:0 0 auto;font-size:clamp(11px,1.7cqw,19px);padding:1% 2.5%">Wealthy countries dominate many migration debates — but <b>low- and middle-income countries host most of the world's refugees</b> and other people in need of international protection (68% at end-2025, UNHCR).</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>Scale: 304 million international migrants in 2024 — nearly doubled from 154 million in 1990 in absolute numbers, but only from 2.9 to 3.7 percent of world population (UN DESA, 2025).</li>
+<li>Forced displacement: 117.8 million forcibly displaced at end-2025 — one in every 70 people on Earth, and the first annual decline in a decade (UNHCR Global Trends 2025, published June 2026).</li>
+<li>Nearly 11 million: Mexico–United States is the world's largest country-to-country migration corridor, measured by the number of Mexico-born people living in the United States — not annual border crossings (IOM, World Migration Report 2024).</li>
+<li>Regional connections: much international migration occurs within regions, highlighting the importance of nearby destinations alongside highly visible long-distance routes (IOM, World Migration Report 2024).</li>
+<li>Key point: wealthy countries dominate many migration debates, but low- and middle-income countries host most of the world's refugees and other people in need of international protection — 68 percent at the end of 2025 (UNHCR).</li>
+</ul>
+<h3>Instructor notes</h3><p>The hosting data consistently surprises students. Draw attention to the difference between stock (how many people are there in total) and flow (how many people moved in a period) — the corridor figure is a stock. Colombia (2.8M), Germany (2.7M) and Türkiye (2.4M) were the largest single hosts at end-2025 (UNHCR).</p>
+<h3>Narration transcript</h3><p>What does the global picture actually look like? According to UN DESA, there were 304 million international migrants in 2024 — roughly double the 1990 figure in absolute terms, but still only 3.7 percent of the world's population. UNHCR recorded 117.8 million forcibly displaced people at the end of 2025. That is one in every seventy people on Earth — and yet it marks the first annual decline in a decade. Mexico to the United States remains the world's largest country-to-country migration corridor: nearly 11 million people born in Mexico live in the United States. Note what that number measures — the stock of people living abroad, not annual border crossings. And much international migration occurs within regions, a defining pattern that keeps nearby destinations central even as long-distance routes dominate the headlines. The key point: wealthy countries dominate many migration debates, but low- and middle-income countries host most of the world's refugees and other people in need of international protection — 68 percent at the end of 2025.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide dk" id="s5" data-kind="concept" data-audio="audio/module-02/slide-05.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle" style="color:#fff">The Shadows: Five Critical Data Blind Spots</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:11% 4% 5.5%;gap:2%">
+  <div class="tv rise" data-t="0.5" data-tend="8.1" style="position:absolute;left:10%;right:10%;top:42%;text-align:center;font:600 italic clamp(13px,2cqw,24px) Inter,Arial;color:#B9CFDE">Every data system has a boundary — the people outside it are statistically invisible.</div>
+  <div class="wraprow" style="flex:1 1 auto;display:flex;gap:2%;align-items:stretch">
+    <div class="tv rise" data-t="8.1" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #65B4E5;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #65B4E566)" aria-hidden="true"><g fill="#65B4E5" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Undocumented</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">~35–40M — residual estimates, huge uncertainty</div></div>
+    </div>
+    <div class="tv rise" data-t="24.0" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #8EC152;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #8EC15266)" aria-hidden="true"><g fill="#8EC152" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Children</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">≈49M displaced by conflict &amp; violence (end-2024) — unaccompanied data patchy</div></div>
+    </div>
+    <div class="tv rise" data-t="38.7" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #EC7006;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #EC700666)" aria-hidden="true"><g fill="#EC7006" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Disabilities</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">almost entirely absent from statistics</div></div>
+    </div>
+    <div class="tv rise" data-t="48.6" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #F7A803;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #F7A80366)" aria-hidden="true"><g fill="#F7A803" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Short-term / Circular</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">below the one-year threshold</div></div>
+    </div>
+    <div class="tv rise" data-t="64.2" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.16);border-top:5px solid #B47AB3;border-radius:12px;padding:5% 3% 6%">
+      <svg viewBox="0 0 64 64" style="width:42%;max-width:110px;filter:drop-shadow(0 0 14px #B47AB366)" aria-hidden="true"><g fill="#B47AB3" opacity=".92"><circle cx="32" cy="19" r="11"/><path d="M9 58c0-14 10.5-22 23-22s23 8 23 22v2H9z"/></g></svg>
+      <div style="text-align:center"><div style="font:800 clamp(11.5px,1.65cqw,19px) Montserrat,Arial;color:#fff">Nomadic</div><div style="font:600 clamp(9px,1.25cqw,13.5px) Inter,Arial;color:#B9CFDE;margin-top:4px">outside sedentary census frames</div></div>
+    </div>
+  </div>
+  <div class="tv rise" data-t="70.7" style="background:#fff;border-radius:6px;padding:1.2% 2.5%;text-align:center;font:800 clamp(13px,1.95cqw,22px) Montserrat,Arial;color:var(--navy)">If a population is not counted, it is not funded, not protected, and not represented.</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>Undocumented migrants: by definition, cannot be directly counted; estimates use a combination of residual methods, surveys, and administrative records; global estimates of 35-40 million undocumented are commonly cited but carry enormous uncertainty.</li>
+<li>Children in migration: UNICEF estimated 48.8 million children displaced by conflict and violence at end-2024 (about 29.4 million internally), but child-specific migration statistics — particularly for unaccompanied and separated children — are poorly harmonized across national systems.</li>
+<li>Persons with disabilities: migration data almost universally lacks disability disaggregation; the 2030 Agenda&#x27;s &#x27;leave no one behind&#x27; commitment is therefore unmeasurable in migration contexts.</li>
+<li>Short-term and circular migrants: labor migration systems in the Gulf, Southeast Asia, and agriculture worldwide involve high circular mobility; short-term movers below the one-year threshold fall entirely outside standard international migrant definitions.</li>
+<li>Nomadic and pastoralist populations: communities whose traditional mobility patterns cross international borders are often entirely absent from national censuses, creating a systematic gap for specific African and Central Asian populations.</li>
+</ul>
+<h3>Instructor notes</h3><p>The gap on disability is particularly striking and often overlooked. Graduate students interested in intersectionality should be directed to the disability-migration nexus literature. For undergraduates, a simple question: &#x27;Name a group of migrants who you think is definitely undercounted in official statistics.&#x27; Allow several answers, then discuss what methodology might be used to estimate each group. This builds methodological intuition.</p>
+<h3>Narration transcript</h3><p>Every data system has a boundary, and the people outside that boundary are, in a meaningful sense, statistically invisible. Undocumented migrants cannot be directly counted. Estimates using residual methods — comparing census population to expected population — suggest global figures around 35 to 40 million, but uncertainty bands around this estimate are huge. Children are poorly tracked across national systems; UNICEF put children displaced by conflict and violence at close to 49 million at the end of 2024, but data on unaccompanied and separated children is especially patchy. People with disabilities are almost entirely absent from migration statistics, despite the 2030 Agenda&#x27;s explicit commitment to disaggregated data. Short-term and circular migrants — the Bangladeshi laborer in Qatar on a two-year contract, the Mexican farmworker crossing seasonally — fall below the one-year threshold that defines an international migrant in most official systems. These are not obscure edge cases. They are, in many contexts, the heart of the migration system. And because they are invisible to data, they are also invisible to policy.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s6" data-kind="framework" data-audio="audio/module-02/slide-06.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Measuring Migration Flows: New Data, New Possibilities</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5%;gap:1.2%">
+  <div style="display:flex;gap:2%;flex:0 0 27%">
+    <div class="tv rise" data-t="3.7" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--navy)">From stocks to flows</div>
+      <div style="font:600 clamp(10.5px,1.42cqw,16px) Inter,Arial;color:var(--gray)"><b style="color:var(--blue)">Stocks</b> = how many migrants live somewhere at a point in time. <b style="color:var(--orange)">Flows</b> = how many people move between countries over a period. Comparable global flow data remain limited.</div>
+    </div>
+    <div class="tv rise" data-t="21.0" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--navy)">Digital data, timely estimates</div>
+      <div style="font:600 clamp(10.5px,1.42cqw,16px) Inter,Arial;color:var(--gray)">Chi, Abel, Johnston, Giraudy &amp; Bailey (2025, <i>PNAS</i>): privacy-protected records of <b>3 billion Facebook users</b> → monthly flows between <b>181 countries</b>, adjusted for differences in Facebook use.</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:2%;flex:0 0 27%">
+    <div class="tv rise" data-t="43.3" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--navy)">Different sources, different dimensions</div>
+      <div style="font:600 clamp(10.5px,1.42cqw,16px) Inter,Arial;color:var(--gray)">Mobile-phone records &amp; geotagged posts track movement · satellite imagery reveals settlement change · LinkedIn hints at professional migration — each limited in coverage &amp; representativeness.</div>
+    </div>
+    <div class="tv rise" data-t="66.3" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--navy)">Models reconstruct refugee movements</div>
+      <div style="font:600 clamp(10.5px,1.42cqw,16px) Inter,Arial;color:var(--gray)">Schellerer (2023): comparable estimates of bilateral refugee <i>flows</i>, 1990–2015 — capturing movements that population snapshots obscure.</div>
+    </div>
+  </div>
+  <div class="tv rise" data-t="81.0" style="flex:0 0 17%;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+    <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--navy)">Do flows show migration "globalizing"?</div>
+    <div style="font:600 clamp(10.5px,1.42cqw,16px) Inter,Arial;color:var(--gray)">Ha, DeWaard, Abel et al. (2024) separate <b style="color:var(--orange)">intensity</b> — how much movement occurs — from <b style="color:var(--blue)">connectivity</b> — how countries are linked through migration.</div>
+  </div>
+  <div class="banner tv rise" data-t="99.7" style="flex:0 0 auto">New data can make flows <b>more visible and timely</b> — their value depends on representativeness, transparent methods, and attention to <b>privacy, consent, and corporate control</b>.</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>From stocks to flows: migrant stocks measure how many migrants live in a country at a particular time; migration flows measure how many people move between countries over a specified period. Traditional sources capture both, but comparable global flow data remain limited.</li>
+<li>Digital data offer more timely estimates: Chi, Abel, Johnston, Giraudy, and Bailey (2025), writing in PNAS, use privacy-protected records from three billion Facebook users to estimate monthly migration flows between 181 countries, adjusting for differences in Facebook use.</li>
+<li>Different sources reveal different dimensions of mobility: mobile phone records and geotagged social media posts can help track movement; satellite imagery can reveal changes in settlement patterns; LinkedIn profiles can offer insights into professional migration. Each source has limitations in coverage and representativeness.</li>
+<li>Statistical models can reconstruct refugee movements: Schellerer (2023) develops comparable estimates of bilateral refugee flows for 1990–2015, capturing movements that snapshots of refugee populations can obscure.</li>
+<li>Flow estimates help test claims about globalization: Ha, DeWaard, Abel, and colleagues (2024) examine whether migration is becoming more global by distinguishing its intensity — how much movement occurs — from its connectivity — how countries are linked through migration.</li>
+</ul>
+<h3>Instructor notes</h3><p>The Chi et al. (2025) paper is a pedagogically rich case: methodological innovation entangled with questions about surveillance, data ownership, and who controls knowledge about migrant populations. Graduate students should engage both; undergraduates can focus on the simpler insight that alternative sources can fill official gaps.</p>
+<h3>Narration transcript</h3><p>Measuring migration flows: new data, new possibilities. Migrant stocks measure how many migrants live in a country at a particular time. Migration flows measure how many people move between countries over a specified period. Traditional sources capture both, but comparable global flow data remain limited. Digital data offer more timely estimates. Chi, Abel, Johnston, Giraudy, and Bailey, writing in the Proceedings of the National Academy of Sciences in 2025, use privacy-protected records from three billion Facebook users to estimate monthly migration flows between 181 countries, adjusting for differences in Facebook use. Different sources reveal different dimensions of mobility. Mobile phone records and geotagged social media posts can help track movement; satellite imagery can reveal changes in settlement patterns; and LinkedIn profiles can offer insights into professional migration. Each source has limitations in coverage and representativeness. Statistical models can reconstruct refugee movements: Schellerer develops comparable estimates of bilateral refugee flows from 1990 to 2015, capturing movements that snapshots of refugee populations can obscure. And flow estimates help test claims about globalization: Ha, DeWaard, Abel, and colleagues examine whether migration is becoming more global by distinguishing its intensity — how much movement occurs — from its connectivity — how countries are linked through migration. The key point: new data and estimation methods can make migration flows more visible and timely. Their value depends on representativeness, transparent methods, and careful attention to privacy, consent, and corporate control over data.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s7" data-kind="concept" data-audio="audio/module-02/slide-07.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">The Political Use of Migration Statistics</h2>
+<div class="scene tv" data-t="0" data-tend="4.4" style="gap:3%">
+  <div class="quotecard"><div class="qt">"Numbers require context."</div><div class="qa">The same statistics can support very different narratives.</div></div>
+</div>
+<div class="tv" data-t="4.4" style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5%;gap:1.2%">
+  <div style="display:flex;gap:2%;flex:1 1 auto">
+    <div style="flex:1;display:flex;flex-direction:column;gap:4%">
+      <div class="tv rise" data-t="4.4" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+        <div style="font:800 clamp(12px,1.68cqw,20px) Montserrat,Arial;color:var(--navy)">Timeframes, denominators, comparisons</div>
+        <div style="font:600 clamp(10.5px,1.4cqw,16px) Inter,Arial;color:var(--gray)">Rising <b>absolute numbers</b> can read as crisis; migration as a <b>share of population</b> can read as stability — same data.</div>
+      </div>
+      <div class="tv rise" data-t="20.7" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+        <div style="font:800 clamp(12px,1.68cqw,20px) Montserrat,Arial;color:var(--navy)">Social media can amplify misinformation</div>
+        <div style="font:600 clamp(10.5px,1.4cqw,16px) Inter,Arial;color:var(--gray)">Komendantova, Erokhin &amp; Albano (2023): 45,000 English-language tweets — misinformation alongside positive <i>and</i> negative attitudes toward migrants.</div>
+      </div>
+      <div class="tv rise" data-t="41.8" style="flex:1;background:rgba(236,112,6,.08);border:1.5px solid var(--orange);border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+        <div style="font:800 clamp(12px,1.68cqw,20px) Montserrat,Arial;color:#B35500">Threat language changes the reading</div>
+        <div style="font:600 clamp(10.5px,1.4cqw,16px) Inter,Arial;color:var(--gray)">"Invasion" turns a measure into a claim about danger · border <b>encounters</b> counted as <b>individuals</b> distort when the same person is counted repeatedly.</div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:4%">
+      <div class="tv rise" data-t="61.7" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+        <div style="font:800 clamp(12px,1.68cqw,20px) Montserrat,Arial;color:var(--navy)">Selective reporting serves competing goals</div>
+        <div style="font:600 clamp(10.5px,1.4cqw,16px) Inter,Arial;color:var(--gray)">Emphasizing <b>arrivals</b> can justify restriction; emphasizing <b>declining crossings or removals</b> can project control. Data gaps alone do not establish deliberate manipulation.</div>
+      </div>
+      <div class="tv rise" data-t="80.0" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+        <div style="font:800 clamp(12px,1.68cqw,20px) Montserrat,Arial;color:var(--navy)">Research must examine its own categories</div>
+        <div style="font:600 clamp(10.5px,1.4cqw,16px) Inter,Arial;color:var(--gray)">Kraly, Menjívar &amp; Reed (2024), on <i>International Migration Review</i> at 60: scrutinize the concepts and frameworks through which migration is studied.</div>
+      </div>
+      <div class="tv rise" data-t="95.9" style="flex:0 0 auto;background:var(--navy);border-radius:10px;padding:1.6% 2.4%;text-align:center">
+        <div style="font:800 clamp(12px,1.8cqw,21px) Montserrat,Arial;color:#fff">Ask: what does it <span style="color:#F7A803">measure</span>, what does it <span style="color:#F7A803">leave out</span>, and what argument does its <span style="color:#F7A803">presentation</span> support?</div>
+      </div>
+    </div>
+  </div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>Numbers require context: the same statistics can support different narratives — rising absolute numbers may suggest a crisis, while migration as a share of the population may indicate greater stability. Timeframes, denominators, and comparisons shape interpretation.</li>
+<li>Social media can amplify misinformation: Komendantova, Erokhin, and Albano (2023), analyzing 45,000 English-language tweets, identify misinformation alongside positive and negative attitudes toward migrants. Their findings highlight the challenges of communicating migration evidence in polarized debates.</li>
+<li>Threat language changes how numbers are understood: describing arrivals as an "invasion" turns a statistical measure into a claim about danger. Presenting border encounters as counts of individual migrants can further distort perceptions when the same person is counted repeatedly.</li>
+<li>Selective reporting can serve competing political goals: emphasizing arrivals may help justify restrictive policies; emphasizing declining crossings or increasing removals may project effective control. Data gaps alone, however, do not establish deliberate manipulation.</li>
+<li>Research must also examine its own categories: Kraly, Menjívar, and Reed (2024), reflecting on International Migration Review at 60, review the preceding decade of scholarship and encourage scrutiny of the concepts and frameworks through which migration is studied.</li>
+</ul>
+<h3>Instructor notes</h3><p>If teaching in a politically polarized context, model calm analytical engagement: do not tell students what political conclusions to draw. Demonstrate the analytical tools for evaluating claims — measure, omission, presentation — so students with different starting points can agree on methodological standards.</p>
+<h3>Narration transcript</h3><p>The political use of migration statistics. Numbers require context. The same statistics can support different narratives: rising absolute numbers may suggest a crisis, while migration as a share of the population may indicate greater stability. Timeframes, denominators, and comparisons shape interpretation. Social media can amplify misinformation. Komendantova, Erokhin, and Albano, analyzing forty-five thousand English-language tweets, identify misinformation alongside positive and negative attitudes toward migrants. Their findings highlight the challenges of communicating migration evidence in polarized debates. Threat language changes how numbers are understood. Describing arrivals as an invasion turns a statistical measure into a claim about danger — and presenting border encounters as counts of individual migrants can further distort perceptions, because the same person may be counted repeatedly. Selective reporting can serve competing political goals. Emphasizing arrivals may help justify restrictive policies; emphasizing declining crossings or increasing removals may project effective control. Data gaps alone, however, do not establish deliberate manipulation. Finally, research must examine its own categories. Kraly, Menjívar, and Reed, reflecting on sixty years of the International Migration Review, encourage scrutiny of the very concepts and frameworks through which migration is studied. So ask not only whether a migration statistic is accurate — ask what it measures, what it leaves out, and how its presentation supports a political argument.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s8" data-kind="data" data-audio="audio/module-02/slide-08.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Corridors: Mapping Where People Actually Move</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5.5%">
+  <div style="flex:1 1 auto;position:relative">
+    <svg viewBox="0 0 900 380" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+      <g class="tv" data-t="21.8"><path d="M215 120 C 400 20 560 60 660 108" fill="none" stroke="#073F64" stroke-width="16" stroke-linecap="round" opacity=".9"/></g>
+      <g class="tv" data-t="44.5"><path d="M215 150 C 380 260 520 280 700 262" fill="none" stroke="#348DBC" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+        <path d="M420 300 C 540 320 640 300 706 276" fill="none" stroke="#EC7006" stroke-width="9" stroke-linecap="round"/></g>
+      <g class="tv" data-t="51.7"><path d="M672 148 C 700 190 716 218 722 248" fill="none" stroke="#348DBC" stroke-width="7" stroke-linecap="round" opacity=".75"/></g>
+      <g class="tv" data-t="2.9">
+        <circle cx="185" cy="132" r="58" fill="#073F64"/>
+        <text x="185" y="140" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="17" fill="#fff">US–Mexico</text>
+        <text x="185" y="214" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="16" fill="#073F64">11M · largest bilateral route</text>
+      </g>
+      <g class="tv" data-t="21.8">
+        <circle cx="700" cy="118" r="56" fill="#073F64"/>
+        <text x="700" y="126" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="17" fill="#fff">GCC states</text>
+        <text x="700" y="46" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="16" fill="#073F64">≈30M hosted under kafala</text>
+      </g>
+      <g class="tv" data-t="44.5">
+        <circle cx="400" cy="292" r="48" fill="#348DBC"/>
+        <text x="400" y="300" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="16" fill="#fff">Intra-EU</text>
+        <text x="400" y="366" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="15" fill="#073F64">14.1M · free-movement regime (2025)</text>
+      </g>
+      <g class="tv" data-t="51.7">
+        <circle cx="742" cy="278" r="52" fill="#EC7006"/>
+        <text x="742" y="286" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="15" fill="#fff">South–South</text>
+        <text x="742" y="356" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="15" fill="#B14E00">regional circulation</text>
+      </g>
+    </svg>
+  </div>
+  <div class="chiprow" style="margin:.6% 0">
+    <span class="chip oc tv rise" data-t="29.9">Qatar: migrants ≈ 77% of population · UAE: 74% (UN DESA 2024)</span>
+    <span class="chip tv rise" data-t="55.3">Bangladesh→India (~2.5M · 11th-largest corridor) · Côte d'Ivoire–Burkina Faso · East African Community</span>
+  </div>
+  <div class="banner tv rise" data-t="69.6">Wider networks, deeper flows — <b>rising intensity has led migration's growth</b>, while connections widen more slowly (Ha et al., 1990–2020).</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>The US-Mexico corridor remains the world&#x27;s largest bilateral migration route with an estimated 11 million Mexico-born people residing in the US (MPI, 2022); maintained by over a century of labor recruitment, family networks, and geographic proximity.</li>
+<li>Gulf Cooperation Council (GCC) states — Saudi Arabia, UAE, Kuwait, Qatar, Bahrain, Oman — host approximately 30 million international migrants (UN DESA 2024), who constitute a majority of the population in Qatar (76.7 percent) and the UAE (74 percent), under kafala (sponsorship) contract systems.</li>
+<li>South-South corridors: Bangladesh–India (about 2.5 million in 2020; the 11th-largest corridor in 2024), India–Nepal, and Côte d'Ivoire–Burkina Faso are notable South–South corridors, predominantly invisible in North-Atlantic policy discussions.</li>
+<li>Intra-European mobility: free movement within the EU/EEA creates a distinct mobility regime; about 14.1 million EU citizens lived in another EU country on January 1, 2025 (Eurostat) — a form of international migration rarely labeled as such in political discourse.</li>
+<li>Ha, Dewaard, Abel et al. (2024): 1990–2020 change in global migration was driven mainly by rising intensity; connectivity grew more slowly and dipped in 2015–20. Whether migration has 'globalized' depends on the measure.</li>
+</ul>
+<h3>Instructor notes</h3><p>A map exercise works well here: have students mark on a world map where the major corridors run, then color-code by type (labor, refugee, family reunification, internal EU). The visual pattern challenges assumptions about where migration flows and demonstrates the regional concentration Ha et al. identify. If possible, compare a 1990 map with a 2024 map using Abel &amp; Sander&#x27;s flow visualizations.</p>
+<h3>Narration transcript</h3><p>Let us add geographic texture to the numbers. The Mexico–United States corridor is the most studied bilateral migration route in the world — nearly eleven million people born in Mexico live in the United States, a flow sustained by over a century of labor demand, recruitment programs, family networks, and geographic proximity. The Gulf Cooperation Council states host roughly thirty million international migrants under kafala sponsorship systems. In Qatar, migrants are about three-quarters of the population; in the United Arab Emirates, nearly as much. These are societies that could not function without migrant labor, yet that labor is structurally temporary. Intra-European mobility is its own regime: about fourteen million EU citizens live in another member state. And South–South corridors receive far less attention: Bangladesh to India — roughly two and a half million people and the eleventh-largest corridor in the world — the movements between Côte d'Ivoire and Burkina Faso, the circulation within the East African Community. Studying flows from 1990 to 2020, Ha and colleagues find that migration's growth has been led by rising intensity — how much movement occurs — while connectivity between countries has widened more slowly. Whether migration is "globalizing" depends on which of those you measure.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s9" data-kind="data" data-audio="audio/module-02/slide-09.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Remittances: A Global Financial Lifeline</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5%;gap:1.3%">
+  <div style="display:flex;gap:2%;flex:0 0 36%">
+    <div class="tv rise" data-t="2.6" style="flex:1.3;background:var(--navy);border-radius:10px;padding:1.4% 2.4%;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div class="bignm" style="color:#fff;font-size:clamp(34px,6.4cqw,74px)">$<span data-count="685" data-start="2.6">685</span>B</div>
+      <div style="font:700 clamp(11px,1.5cqw,17px) Inter,Arial;color:#B9CFDE">to low- &amp; middle-income countries (2024, World Bank est.) — <b style="color:#fff">more than FDI and official development assistance combined</b></div>
+    </div>
+    <div class="tv rise" data-t="24.4" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--navy)">Top receivers, 2024</div>
+      <div style="font:600 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--gray);line-height:1.6">India <b>$129B</b> · Mexico <b>$68B</b> · China <b>$48B</b> · Philippines <b>$40B</b> · Pakistan <b>$33B</b><br><span style="color:#5d6a73">World Bank, December 2024 estimates</span></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:2%;flex:1 1 auto">
+    <div class="tv rise" data-t="33.8" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(12px,1.68cqw,20px) Montserrat,Arial;color:var(--navy)">A buffer during crises</div>
+      <div style="font:600 clamp(10.5px,1.4cqw,16px) Inter,Arial;color:var(--gray)">Remittances can be <b>countercyclical</b> — migrants may send more during downturns or disasters at home. Their ability to do so depends on conditions where they work.</div>
+    </div>
+    <div class="tv rise" data-t="51.1" style="flex:1;background:rgba(236,112,6,.08);border:1.5px solid var(--orange);border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(12px,1.68cqw,20px) Montserrat,Arial;color:#B35500">6.4% — the cost of sending</div>
+      <div style="font:600 clamp(10.5px,1.4cqw,16px) Inter,Arial;color:var(--gray)">Sending $200 cost an average of <b>6.4%</b> globally in Q4 2023 — more than twice the SDG 10.c target of <b>&lt;3% by 2030</b>.</div>
+    </div>
+    <div class="tv rise" data-t="67.2" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 2%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(12px,1.68cqw,20px) Montserrat,Arial;color:var(--navy)">Beyond recorded flows</div>
+      <div style="font:600 clamp(10.5px,1.4cqw,16px) Inter,Arial;color:var(--gray)">Informal channels — hand-carried cash, some hawala networks — are hard to measure. <b>Recorded figures are an incomplete picture.</b></div>
+    </div>
+  </div>
+  <div class="banner tv rise" data-t="81.4">Migrants are <b>major contributors to development finance</b> — but these private transfers should not substitute for public investment or social protection.</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>$685 billion: the World Bank's December 2024 estimate projected $685 billion in officially recorded remittances to low- and middle-income countries that year — exceeding foreign direct investment and official development assistance combined. These transfers help support families and communities in migrants' countries of origin.</li>
+<li>Mexico was projected to receive $68 billion in 2024, second only to India ($129 billion), followed by China ($48 billion), the Philippines ($40 billion), and Pakistan ($33 billion). (World Bank, December 2024 estimates.)</li>
+<li>A buffer during crises: remittances can be countercyclical — migrants may send more during economic downturns or disasters in their countries of origin to help families meet rising needs. Their ability to do so also depends on conditions where they work.</li>
+<li>The cost of sending money: sending $200 cost an average of 6.4% globally in the fourth quarter of 2023 — more than twice the SDG 10.c target of reducing transaction costs to below 3% by 2030. (World Bank, 2024.)</li>
+<li>Beyond recorded flows: transfers through informal channels, including hand-carried cash and some hawala networks, are difficult to measure and may be missing from official statistics. Recorded figures therefore provide an incomplete picture.</li>
+</ul>
+<h3>Instructor notes</h3><p>The remittances figure consistently surprises students. Connect it to the 'Migration, Labor, and the Economy' module by previewing the debate over whether remittances drive development or sustain dependency. A practical exercise: calculate what share of a migrant worker's income a $200 monthly transfer represents — and what the 6.4% fee takes from it each time.</p>
+<h3>Narration transcript</h3><p>Remittances: a global financial lifeline. The World Bank's December 2024 estimate projected 685 billion dollars in officially recorded remittances to low- and middle-income countries that year — exceeding foreign direct investment and official development assistance combined. These transfers help support families and communities in migrants' countries of origin. Mexico was projected to receive 68 billion dollars, second only to India at 129 billion, followed by China, the Philippines, and Pakistan. Remittances can also be a buffer during crises. They are often countercyclical: migrants may send more during economic downturns or disasters at home, to help families meet rising needs — though their ability to do so depends on conditions where they work. Sending money is still costly. Transferring two hundred dollars cost an average of 6.4 percent globally in the fourth quarter of 2023 — more than twice the Sustainable Development Goal target of bringing costs below three percent by 2030. And the recorded numbers are not the whole story: transfers through informal channels, including hand-carried cash and some hawala networks, are difficult to measure and may be missing from official statistics. The key point: migrants are major contributors to development finance. Remittances connect their labor abroad to household security across borders — but these private transfers should not substitute for public investment or social protection.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s10" data-kind="assignment" data-audio="audio/module-02/slide-10.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Data Brief: Trends and Blind Spots — Signature Experience</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5%;gap:1.2%">
+  <div class="tv rise" data-t="5.5" style="background:#fff;border:2.5px solid var(--blue);border-radius:12px;box-shadow:0 6px 22px rgba(7,63,100,.12);padding:1.2% 2.4%;text-align:center">
+    <div style="font:800 clamp(12px,1.8cqw,21px) Montserrat,Arial;color:var(--navy)"><span style="color:var(--orange)">The task:</span> working individually or in groups as migration <b>analysts and fact-checkers</b>, produce a 3–4-page <i>Migration Data &amp; Public Narratives Brief</i> for a professional audience of your choice.</div>
+  </div>
+  <div class="wraprow" style="display:flex;gap:1.6%;flex:1 1 auto">
+    <div class="tv rise" data-t="17.1" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.1% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:var(--blue)">The evidence</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Select a migration policy or phenomenon · use <b>at least two credible data sources</b> · identify 2–3 significant trends with <b>original charts or tables</b>.</div>
+    </div>
+    <div class="tv rise" data-t="29.5" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.1% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:#5a9435">The narrative</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Analyze relevant media coverage: what it gets right, what it leaves out, and whether the evidence supports its framing.</div>
+    </div>
+    <div class="tv rise" data-t="39.0" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.1% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:#B35500">The blind spots</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Evaluate methodological strengths and limits: how definitions, collection methods, and missing or undercounted populations shape the findings.</div>
+    </div>
+    <div class="tv rise" data-t="51.4" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.1% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:var(--purple)">The implications</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">What should policymakers, journalists, advocates, or researchers take away? Provide full citations.</div>
+    </div>
+  </div>
+  <div class="tv rise" data-t="59.7" style="background:#F2F6F9;border-radius:10px;padding:1% 2.2%;text-align:center">
+    <div style="font:700 clamp(10.5px,1.5cqw,17px) Inter,Arial;color:var(--navy)"><b>Example case:</b> Syrian forced displacement, 2011–2024 — comparing patterns of displacement and refugee hosting with media narratives.</div>
+  </div>
+  <div class="banner tv rise" data-t="70.8" style="border-left-color:var(--orange);background:rgba(236,112,6,.1)"><b>Ask the room:</b> what can migration data reveal — and whose experiences might remain invisible?</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>The task: working individually or in groups as migration analysts and fact-checkers, produce a 3–4-page Migration Data &amp; Public Narratives Brief for a professional audience of your choice (policymaker, journalist, advocacy organization, or researcher).</li>
+<li>The evidence: select a migration policy or phenomenon, use at least two credible data sources, and identify 2–3 significant trends supported by original charts or tables.</li>
+<li>The narrative: analyze relevant media coverage. Assess what it gets right, what it leaves out, and whether the evidence supports its framing.</li>
+<li>The blind spots: evaluate the sources' methodological strengths and limitations. Examine how definitions, collection methods, and missing or undercounted populations shape the findings.</li>
+<li>The implications: explain what policymakers, journalists, advocates, or researchers should take away from the analysis. Provide full citations for datasets and the news article.</li>
+<li>Example case: Syrian forced displacement, 2011–2024 — comparing patterns of displacement and refugee hosting with media narratives.</li>
+</ul>
+<h3>Instructor notes</h3><p>The in-class Migration Data Brief Lab pairs with this assignment: students exchange drafts and act as peer editors and fact-checkers — checking whether the charts accurately represent the underlying data and whether the brief's claims are actually supported by the evidence. Suggested cases range from the Bracero Program and DACA to the Darién Gap, Brexit, Gulf labor migration, ECOWAS free movement, Venezuelan displacement, and the Rohingya crisis — see the module page for the full list.</p>
+<h3>Narration transcript</h3><p>This module's signature experience is the Migration Data and Public Narratives Brief. Working individually or in groups — as migration analysts and fact-checkers — you will produce a three-to-four-page brief written for a professional audience of your choice. First, the evidence: select a migration policy or phenomenon, use at least two credible data sources, and identify two or three significant trends, supported by original charts or tables. Second, the narrative: analyze relevant media coverage. What does it get right? What does it leave out? Does the evidence support its framing? Third, the blind spots: evaluate your sources' methodological strengths and limitations — how definitions, collection methods, and missing or undercounted populations shape the findings. And fourth, the implications: what should policymakers, journalists, advocates, or researchers take away from your analysis? One example case: Syrian forced displacement from 2011 to 2024, comparing patterns of displacement and refugee hosting with the media narratives that surrounded them. And a question to hold throughout: what can migration data reveal — and whose experiences might remain invisible?</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s11" data-kind="concept" data-audio="audio/module-02/slide-11.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Is Migration Globalizing? A Critical Look at Trends</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5%;gap:1.2%">
+  <div class="wraprow" style="display:flex;gap:1.8%;flex:1 1 auto">
+    <div class="tv rise" data-t="6.8" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:var(--blue)">Define "globalizing"</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">More migrants? More destinations? Stronger connections between countries?</div>
+    </div>
+    <div class="tv rise" data-t="18.5" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:#5a9435">Numbers ≠ proportions</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Rising totals do not necessarily mean a comparable rise relative to world population.</div>
+    </div>
+    <div class="tv rise" data-t="29.2" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:#B35500">Beyond global averages</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Patterns vary across regions, countries, and historical periods.</div>
+    </div>
+  </div>
+  <div class="wraprow" style="display:flex;gap:1.8%;flex:1 1 auto">
+    <div class="tv rise" data-t="41.7" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:var(--purple)">Examine regional connections</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Movement between nearby countries remains central to international migration.</div>
+    </div>
+    <div class="tv rise" data-t="50.4" style="flex:1;background:#F2F6F9;border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center;text-align:center">
+      <div style="font:800 clamp(11.5px,1.6cqw,19px) Montserrat,Arial;color:var(--navy)">Ask whose mobility expands</div>
+      <div style="font:600 clamp(10px,1.35cqw,15px) Inter,Arial;color:var(--gray)">Passports, income, race, and migration policies shape unequal opportunities to move.</div>
+    </div>
+  </div>
+  <div class="banner tv rise" data-t="62.3">More migration does not automatically mean more <i>globalized</i> migration — <b>regional patterns remain strong, and opportunities to move are unequally distributed.</b></div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>Define "globalizing": does it mean more migrants, more destinations, or stronger connections between countries?</li>
+<li>Distinguish numbers from proportions: rising migrant totals do not necessarily mean a comparable rise in migration relative to the world's population.</li>
+<li>Look beyond global averages: migration patterns vary across regions, countries, and historical periods.</li>
+<li>Examine regional connections: movement between nearby countries remains central to understanding international migration.</li>
+<li>Ask whose mobility expands: passports, income, race, and migration policies shape unequal opportunities to move across borders.</li>
+</ul>
+<h3>Instructor notes</h3><p>A passport-strength comparison works well here: students look up their own passport's visa-free count, then a classmate's from another country, and discuss what produces the difference. Keep the slide reference-free as designed; the underlying scholarship (flow-based analyses of intensity vs. connectivity) is on the readings slide and module page.</p>
+<h3>Narration transcript</h3><p>Is migration globalizing? Before answering, take a critical look at what the question means. First, define globalizing. Does it mean more migrants, more destinations, or stronger connections between countries? Each definition points to different evidence. Second, distinguish numbers from proportions. Rising migrant totals do not necessarily mean a comparable rise in migration relative to the world's population. Third, look beyond global averages. Migration patterns vary across regions, countries, and historical periods — a single worldwide trend line hides more than it reveals. Fourth, examine regional connections. Movement between nearby countries remains central to understanding international migration. And fifth, ask whose mobility expands. Passports, income, race, and migration policies shape profoundly unequal opportunities to move across borders. The key point: more migration does not automatically mean more globalized migration. Regional patterns remain strong — and opportunities to move are unequally distributed.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s13" data-kind="case" data-audio="audio/module-02/slide-13.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Weaponizing Math: The Brexit Case Study</h2>
+<div class="stackrow" style="position:absolute;inset:0;display:flex;gap:3%;padding:11% 4.5% 6%">
+  <div style="flex:0 0 46%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%">
+    <svg viewBox="0 0 380 150" style="width:96%" aria-hidden="true">
+      <rect x="14" y="24" width="300" height="86" rx="14" fill="#C63D2F"/>
+      <circle cx="66" cy="118" r="15" fill="#2b2b2b"/><circle cx="216" cy="118" r="15" fill="#2b2b2b"/>
+      <rect x="238" y="38" width="64" height="34" rx="4" fill="#E8EDF2"/>
+      <text x="34" y="58" font-family="Montserrat,Arial" font-weight="800" font-size="19" fill="#fff">“We send the EU</text>
+      <text x="34" y="84" font-family="Montserrat,Arial" font-weight="800" font-size="19" fill="#fff">£350 million a week”</text>
+      <text x="330" y="108" font-family="Inter,Arial" font-weight="700" font-size="12" fill="#9C2B2B" transform="rotate(-90 330 108)">VOTE LEAVE</text>
+    </svg>
+    <div class="tv rise" data-t="25.8" style="width:96%;background:#F2F6F9;border-radius:10px;padding:2%">
+      <div style="font:700 clamp(10.5px,1.45cqw,16px) Inter,Arial;color:var(--navy);text-align:center;margin-bottom:1%">UK net migration by citizenship — year to Dec 2015 (ONS, May 2016)</div>
+      <svg viewBox="0 0 300 130" style="width:100%" aria-hidden="true">
+        <line x1="20" y1="88" x2="290" y2="88" stroke="#B9CFDE" stroke-width="2"/>
+        <rect x="42" y="27" width="52" height="61" fill="#65B4E5"/><text x="68" y="21" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="13" fill="#073F64">+184k</text><text x="68" y="104" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="12" fill="#545454">EU</text>
+        <rect x="128" y="26" width="52" height="62" fill="#348DBC"/><text x="154" y="20" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="13" fill="#073F64">+188k</text><text x="154" y="104" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="12" fill="#545454">Non-EU</text>
+        <rect x="214" y="88" width="52" height="14" fill="#B9CFDE"/><text x="240" y="117" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="13" fill="#073F64">−39k</text><text x="240" y="82" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="12" fill="#545454">British</text>
+      </svg>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:1.6%;justify-content:center">
+    <div class="tv rise" data-t="6.0" style="background:#fff;border:2px solid #C63D2F;border-radius:10px;padding:1.4% 2.5%">
+      <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:#9C2B2B">The claim</div>
+      <div style="font:600 clamp(11px,1.5cqw,17px) Inter,Arial;color:var(--navy)">“Net migration has reached <b><span data-count="333" data-suffix=",000" data-start="6.0">333,000</span> a year</b> — more than three times the government's target.”</div>
+    </div>
+    <div class="tv rise" data-t="25.8" style="background:#fff;border:2px solid var(--blue);border-radius:10px;padding:1.4% 2.5%">
+      <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--blue)">The reality</div>
+      <div style="font:600 clamp(11px,1.5cqw,17px) Inter,Arial;color:var(--navy)">The number was accurate — but <b>EU and non-EU migration contributed almost equally</b>, and leaving the EU could directly affect only one of them.</div>
+    </div>
+    <div class="tv rise" data-t="52.6" style="background:#fff;border:2px solid var(--orange);border-radius:10px;padding:1.4% 2.5%">
+      <div style="font:800 clamp(12px,1.7cqw,20px) Montserrat,Arial;color:var(--orange)">The tactic</div>
+      <div style="font:600 clamp(11px,1.5cqw,17px) Inter,Arial;color:var(--navy)">Accurate numbers, missing context. <b>A true figure, detached from what it measures, can mislead as effectively as a false one.</b></div>
+    </div>
+    <div class="chiprow tv rise" data-t="69.5" style="justify-content:center"><span class="chip">Who produced it?</span><span class="chip gc">What does it measure?</span><span class="chip oc">What does it omit?</span><span class="chip pc">What argument does it serve?</span></div>
+  </div>
+</div>
+<div style="position:absolute;left:4.5%;right:4.5%;bottom:4.5%">
+  <div class="banner tv rise" data-t="77.7">Reading statistics critically is a requirement of <b>modern media literacy</b>.</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>The Brexit referendum (2016): a central 'Leave' claim was that net migration to the UK had reached 333,000 a year — far above the government's stated target of "tens of thousands". The figure came from ONS estimates for the year ending December 2015, published May 2016.</li>
+<li>The breakdown behind the headline: net migration of EU citizens was about +184,000 and of non-EU citizens about +188,000, while net migration of British citizens was about −39,000. EU and non-EU migration contributed almost equally — and leaving the EU could directly affect only EU migration.</li>
+<li>The tactic: an accurate number presented without the context of what it measures. Selective accuracy — true figures detached from their meaning — can mislead as effectively as outright falsehood.</li>
+<li>Four questions for any migration statistic in public debate: who produced it, what does it measure, what does it omit, and what argument does it serve?</li>
+</ul>
+<h3>Instructor notes</h3><p>Pair this case with the £350-million-a-week bus claim, which the UK Statistics Authority publicly called misleading. Ask students to apply the four questions to a migration statistic currently circulating in their own country's media. The point is not that Leave voters were deceived or that the number was false — it is that an accurate number, stripped of its composition, carried an implication the data did not support.</p>
+<h3>Narration transcript</h3><p>Let us look at a famous case of statistics in politics: the 2016 Brexit referendum. A central claim of the Leave campaign was that net migration to the United Kingdom had reached 333,000 a year — more than three times the government's target. That figure was accurate. It came from the Office for National Statistics, for the year ending December 2015. But look at the breakdown. Net migration of EU citizens was about 184,000. Net migration of non-EU citizens was about 188,000. And net migration of British citizens was negative — about minus 39,000. In other words, EU and non-EU migration contributed almost equally to the headline number — and leaving the European Union could directly affect only one of them. That is the tactic worth studying: accurate numbers, missing context. A true figure, detached from what it actually measures, can mislead as effectively as a false one. So whenever a migration statistic appears in public debate, ask four questions. Who produced it? What does it measure? What does it omit? And what argument does it serve? Reading statistics critically is not optional — it is a requirement of modern media literacy.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s14" data-kind="takeaways" data-audio="audio/module-02/slide-14.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Takeaways: Reading Migration Data Critically</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:10.5% 4% 5%;gap:1.3%">
+  <div class="takegrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.3% 1.6%;flex:1 1 auto">
+    <div class="tv rise" data-t="3.4" style="background:#F2F6F9;border-top:5px solid var(--blue);border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11px,1.5cqw,18px) Montserrat,Arial;color:var(--navy)">Distinguish migration from displacement</div>
+      <div style="font:600 clamp(9.5px,1.3cqw,14.5px) Inter,Arial;color:var(--gray)"><b>304M</b> international migrants (2024) vs. <b>117.8M</b> forcibly displaced (end-2025) — different populations, different data systems.</div>
+    </div>
+    <div class="tv rise" data-t="22.0" style="background:#F2F6F9;border-top:5px solid var(--green);border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11px,1.5cqw,18px) Montserrat,Arial;color:var(--navy)">Know what each source measures</div>
+      <div style="font:600 clamp(9.5px,1.3cqw,14.5px) Inter,Arial;color:var(--gray)">UN DESA stocks, UNHCR displacement, IOM syntheses, World Bank remittances — each counts something different.</div>
+    </div>
+    <div class="tv rise" data-t="37.0" style="background:#F2F6F9;border-top:5px solid var(--orange);border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11px,1.5cqw,18px) Montserrat,Arial;color:var(--navy)">Name the five data gaps</div>
+      <div style="font:600 clamp(9.5px,1.3cqw,14.5px) Inter,Arial;color:var(--gray)">Definitions, drivers, geography, demographics, timeliness (Ahmad-Yar &amp; Bircan 2021) — reasons to improve data, not abandon it.</div>
+    </div>
+    <div class="tv rise" data-t="47.9" style="background:#F2F6F9;border-top:5px solid var(--gold);border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11px,1.5cqw,18px) Montserrat,Arial;color:var(--navy)">Follow the money</div>
+      <div style="font:600 clamp(9.5px,1.3cqw,14.5px) Inter,Arial;color:var(--gray)"><b>$685B</b> in remittances (2024) exceeded FDI and ODA combined — a financial lifeline largely missing from public debate.</div>
+    </div>
+    <div class="tv rise" data-t="62.3" style="background:#F2F6F9;border-top:5px solid var(--purple);border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11px,1.5cqw,18px) Montserrat,Arial;color:var(--navy)">Interrogate the framing</div>
+      <div style="font:600 clamp(9.5px,1.3cqw,14.5px) Inter,Arial;color:var(--gray)">The same number can tell opposite stories. Ask what is measured, what is left out, and what the presentation supports.</div>
+    </div>
+    <div class="tv rise" data-t="74.9" style="background:#F2F6F9;border-top:5px solid var(--teal,#1FA9A5);border-radius:10px;padding:1.2% 1.8%;display:flex;flex-direction:column;justify-content:center">
+      <div style="font:800 clamp(11px,1.5cqw,18px) Montserrat,Arial;color:var(--navy)">Evaluate innovation critically</div>
+      <div style="font:600 clamp(9.5px,1.3cqw,14.5px) Inter,Arial;color:var(--gray)">Digital-trace and flow data open real possibilities — alongside hard questions of privacy, consent, and corporate control.</div>
+    </div>
+  </div>
+  <div class="banner tv rise" data-t="86.8" style="border:3px solid var(--navy);background:#fff">Better data means better policy — but always ask: <b>whose experiences remain uncounted?</b></div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>Distinguish migration from displacement: 304 million international migrants in 2024 (UN DESA) and 117.8 million forcibly displaced at end-2025 (UNHCR) are different populations counted by different systems.</li>
+<li>Know what each source measures: UN DESA counts migrant stocks, UNHCR tracks forced displacement, IOM synthesizes global evidence, the World Bank tracks remittances. Each has a distinct mandate, methodology, and coverage gap.</li>
+<li>Name the five data gaps (Ahmad-Yar &amp; Bircan 2021): definitional inconsistencies, incomplete data on drivers, geographic blind spots, missing demographic detail, and timeliness. These are reasons to improve the data, not to abandon it.</li>
+<li>Follow the money: $685 billion in remittances to low- and middle-income countries in 2024 exceeded FDI and ODA combined (World Bank).</li>
+<li>Interrogate the framing: the same accurate number can support opposite arguments. Ask what it measures, what it leaves out, and what the presentation supports.</li>
+<li>Evaluate innovation critically: digital-trace and new flow data offer real measurement advances, alongside serious questions about privacy, consent, and corporate control of knowledge.</li>
+</ul>
+<h3>Instructor notes</h3><p>Close by previewing the Drivers of Migration module: the sources surveyed here each capture different drivers (forced versus voluntary, economic versus conflict-driven), and understanding drivers helps students interpret the data more accurately. The data brief from this module feeds directly into the case-mapping exercise there.</p>
+<h3>Narration transcript</h3><p>Let us bring the module together in six takeaways. First, distinguish migration from displacement. Three hundred and four million international migrants in 2024, and one hundred seventeen point eight million forcibly displaced people at the end of 2025, are different populations, counted by different systems. Second, know what each source measures. UN DESA counts migrant stocks. UNHCR tracks forced displacement. IOM synthesizes the global evidence. The World Bank tracks remittances. Each counts something different. Third, name the five data gaps — definitions, drivers, geography, demographics, and timeliness. They are reasons to improve the data, not to abandon it. Fourth, follow the money. Six hundred eighty-five billion dollars in remittances exceeded foreign direct investment and official aid combined — a financial lifeline largely missing from public debate. Fifth, interrogate the framing. The same accurate number can tell opposite stories, so ask what is measured, what is left out, and what the presentation is designed to support. And sixth, evaluate innovation critically. New digital data sources open real possibilities — alongside hard questions about privacy, consent, and corporate control. Better data means better policy. But the deepest question of this module is simpler: whose experiences remain uncounted?</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s15" data-kind="readings">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="stitle">Go Deeper: Selected Readings</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:10.5% 4% 5%;gap:1.4%">
+  <div class="readgrid">
+    <div class="read" style="border-left-color:var(--blue)"><b>Ahmad-Yar &amp; Bircan (2021)</b><span>Anatomy of a Misfit — the five categories of gap in international migration statistics.</span></div>
+    <div class="read" style="border-left-color:var(--green)"><b>Chi, Abel, Johnston, Giraudy &amp; Bailey (2025)</b><span>Measuring global migration flows using online data — <i>PNAS</i>.</span></div>
+    <div class="read" style="border-left-color:var(--orange)"><b>Ha et al. (2024)</b><span>The Globalization of International Migration? — intensity, connectivity, and what "globalizing" means.</span></div>
+    <div class="read" style="border-left-color:var(--purple)"><b>Schellerer (2023)</b><span>Estimating global bilateral refugee flows, 1990–2015.</span></div>
+    <div class="read" style="border-left-color:var(--gold)"><b>Komendantova, Erokhin &amp; Albano (2023)</b><span>Misinformation about migration on social media — 45,000 tweets analyzed.</span></div>
+    <div class="read" style="border-left-color:var(--teal,#1FA9A5)"><b>Kraly, Menjívar &amp; Reed (2024)</b><span><i>International Migration Review</i> at 60 — how migration research and its data have evolved.</span></div>
+  </div>
+  <div class="banner" style="text-align:center"><b>Guiding question:</b> what can migration data reveal — and whose experiences might remain invisible?</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Full slide detail</h3><ul>
+<li>Ahmad-Yar &amp; Bircan (2021) — Anatomy of a Misfit: International Migration Statistics.</li>
+<li>Chi, Abel, Johnston, Giraudy &amp; Bailey (2025) — Measuring Global Migration Flows Using Online Data, PNAS 122(18).</li>
+<li>Ha et al. (2024) — The Globalization of International Migration? A Conceptual and Data-Driven Synthesis.</li>
+<li>Schellerer (2023) — Estimating Global Bilateral Refugee Migration Flows, 1990–2015.</li>
+<li>Komendantova, Erokhin &amp; Albano (2023) — analysis of 45,000 tweets on migration misinformation.</li>
+<li>Kraly, Menjívar &amp; Reed (2024) — International Migration Review at 60.</li>
+<li>Guiding question: what can migration data reveal — and whose experiences might remain invisible?</li>
+</ul>
+<p>Full annotated list — with DOIs — on the module page; video resources are listed there as well.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s17" data-kind="takeaways">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Where We Go Next</h2>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;padding:11% 7% 6%">
+  <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
+  <h1 class="cover-title" style="font-size:clamp(26px,4.6cqw,56px)">WHERE WE GO NEXT</h1>
+  <svg viewBox="0 0 560 60" aria-hidden="true" style="width:min(52%,480px)">
+    <path d="M10 30 H510" stroke="#073F64" stroke-width="10" stroke-linecap="round"/>
+    <path d="M492 12 L546 30 L492 48" fill="none" stroke="#073F64" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <p class="cover-sub" style="color:#1FA9A5">Next: Religion, Ethics, and Migration — the values behind the numbers</p>
+  <p class="lbl" style="text-align:center;max-width:70ch">You have the numbers — and you know their limits. Carry both forward. Global Migration 101 is part of <i>Refugees &amp; Migrants in Our Common Home</i>, a Villanova University initiative of the Mother Cabrini Institute on Immigration. Verify access and licensing before classroom use.</p>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center"><div class="deck-endnav" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px"><a class="nav-btn" href="../modules/module-03.html" style="text-decoration:none;display:inline-flex;align-items:center">Next module: Religion, Ethics, and Migration →</a></div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Instructor notes</h3><p>Closing slide. Preview the next module: having examined what the numbers can and cannot tell us, Module 3 turns to the ethical and religious frameworks through which migration is understood.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+</main>
+
+<div class="notes-panel" id="notesPanel" hidden tabindex="-1" role="region" aria-label="Slide notes and transcript"></div>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <div class="deck-progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+  <button type="button" class="nav-btn" id="prevBtn">← Previous</button>
+  <span class="deck-counter" id="deckCounter">1 / 15</span>
+  <button type="button" class="nav-btn" id="nextBtn">Next →</button>
+</nav>
+<p class="deck-foot-note">Global Migration 101 · Refugees &amp; Migrants in Our Common Home — Villanova University · Keyboard: ← → to navigate, N for notes</p>
+<div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+<audio id="narrPlayer" preload="none"></audio>
+<script src="../assets/js/deck.js"></script>
+<script>
+/* Native slide engine — narration-synced video-style scenes.
+   Every element with data-t (and optional data-tend) is fully visible in [t, tend).
+   Final state = t→infinity (elements without data-tend). Narration OFF, reduced
+   motion, print, and audio-ended all show the final state. Timings estimated from
+   the word-for-word transcripts — edit data-t/data-tend attributes to fine-tune. */
+(function(){
+  'use strict';
+  var player = document.getElementById('narrPlayer');
+  var narrBtn = document.getElementById('narrToggle');
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.nslide'));
+
+  function applySec(sec, t){
+    sec.querySelectorAll('[data-t]').forEach(function(el){
+      var bt = parseFloat(el.getAttribute('data-t'));
+      var te = el.getAttribute('data-tend');
+      var on = (t === Infinity) ? (te === null) : (t >= bt && (te === null || t < parseFloat(te)));
+      el.classList.toggle('on', on);
+      var hot = el.getAttribute('data-hot');
+      if (hot){ var hr = hot.split('~'); el.classList.toggle('hot', t !== Infinity && t >= parseFloat(hr[0]) && t < parseFloat(hr[1])); }
+    });
+    sec.querySelectorAll('.grow-group').forEach(function(g){
+      g.setAttribute('data-n', g.querySelectorAll('.col.on').length);
+    });
+    sec.querySelectorAll('[data-count]').forEach(function(c){
+      var st = parseFloat(c.getAttribute('data-start'));
+      var target = parseFloat(c.getAttribute('data-count'));
+      var dec = parseInt(c.getAttribute('data-dec')||'0');
+      var frac = (t === Infinity) ? 1 : Math.min(1, Math.max(0,(t-st)/1.4));
+      c.textContent = (target*frac).toFixed(dec) + (c.getAttribute('data-suffix')||'');
+    });
+  }
+  function narrOn(){ return narrBtn && narrBtn.getAttribute('aria-pressed') === 'true'; }
+  function active(){ return document.querySelector('.nslide.active'); }
+
+  // final state everywhere at load
+  slides.forEach(function(s){ applySec(s, Infinity); });
+  if (reduced || !player) return;
+
+  player.addEventListener('timeupdate', function(){
+    var a = active(); if (!a) return;
+    if (narrOn() && a.getAttribute('data-audio') && player.src.indexOf(a.getAttribute('data-audio').replace('audio/','')) !== -1){
+      applySec(a, player.currentTime);
+    }
+  });
+  player.addEventListener('seeked', function(){ var a=active(); if(a && narrOn()) applySec(a, player.currentTime); });
+  player.addEventListener('ended', function(){ var a=active(); if(a) applySec(a, Infinity); });
+  if (narrBtn) narrBtn.addEventListener('click', function(){
+    setTimeout(function(){
+      var a = active(); if (!a) return;
+      applySec(a, narrOn() ? player.currentTime || 0 : Infinity);
+    }, 60);
+  });
+  // when a slide becomes active: start from 0 if narration on, else final state
+  slides.forEach(function(sec){
+    new MutationObserver(function(){
+      if (sec.classList.contains('active')) applySec(sec, narrOn() && sec.getAttribute('data-audio') ? 0 : Infinity);
+    }).observe(sec, {attributes:true, attributeFilter:['class']});
+  });
+  window.__nApply = function(id, t){ var el = document.getElementById(id); if (el) applySec(el, t === -1 ? Infinity : t); };
+  window.addEventListener('beforeprint', function(){ slides.forEach(function(s){ applySec(s, Infinity); }); });
+})();
+</script>
+<script>
+document.querySelectorAll('.pgrid').forEach(function(g){
+  for (var i=0;i<100;i++){
+    var el = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx', 6+(i%20)*10.6); el.setAttribute('cy', 8+Math.floor(i/20)*17);
+    el.setAttribute('r', 4.2);
+    el.setAttribute('fill', (i===7||i===33||i===61||i===88) ? '#EC7006' : '#B9CFDE');
+    g.appendChild(el);
+  }
+});
+</script>
+</body>
+</html>
