@@ -12,9 +12,9 @@
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin:30px 0 60px}
 .pcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #E3DECF;border-top:4px solid var(--c);border-radius:12px;padding:18px 20px;transition:transform .15s,box-shadow .15s}
 .pcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.1)}
-.pc-top{display:flex;justify-content:space-between;align-items:center}
-.pc-wk{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
-.audio-badge{font-size:.66rem;font-weight:700;color:#8A6200;border:1px solid #8A620066;border-radius:999px;padding:2px 9px}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pc-wk{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);flex:1 1 auto;line-height:1.5}
+.audio-badge{font-size:.66rem;font-weight:700;color:#8A6200;border:1px solid #8A620066;border-radius:999px;padding:2px 9px;white-space:nowrap;flex-shrink:0;margin-top:1px}
 .pc-arc{font-size:.74rem;color:#9C988D;margin:.5em 0 .1em}
 .pcard h2,h3{font-family:'Montserrat','Inter',Arial,sans-serif;font-size:1.16rem;color:#33332E;margin:.15em 0 .35em;line-height:1.2}
 .pcard p{font-size:.88rem;color:#55524B;margin:0 0 .8em}
