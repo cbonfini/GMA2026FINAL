@@ -1472,6 +1472,10 @@ function apply(){
   });
   count.textContent=(q||activeMod)?(np+' interviewees · '+nc+' clips match'):'31 interviewees · 235 clips';
 }
+var qm=new URLSearchParams(location.search).get('mod');
+if(qm){var cell=document.querySelector('.iv-mcell[data-mod="'+qm+'"]');
+if(cell){activeMod=qm;btns.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-mod')===qm?'true':'false')});apply();
+setTimeout(function(){cell.scrollIntoView({block:'nearest'});},50);}}
 btns.forEach(function(b){
   b.addEventListener('click',function(){
     var m=b.getAttribute('data-mod');
