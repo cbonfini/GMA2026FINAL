@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 20-minute ethics module for students working with migration testimony: five scored decision scenarios on bearing witness rather than consuming suffering.">
+<title>Ethics Gate: Bearing Witness and Consuming Suffering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --wash: #F7F9FB;
+  --surface: #FFFFFF;
+  --sunk: #F1F5F8;
+  --ink: #32322F;
+  --slab: #1A5D82;
+  --chrome: #4B4B46;
+  --chrome-dk: #32322F;
+  --ink-soft: #52524C;
+  --line: #87877F;
+  --line-soft: #DDE3E7;
+  --blue: #328CBE;      --blue-ink: #1F6E99;
+  --light-blue: #64B4E6;
+  --green: #8CC350;     --green-ink: #476F22;
+  --gold: #F5AA00;      --gold-ink: #7A5400;
+  --orange: #F06E05;    --orange-ink: #A34400;
+  --purple: #B478B4;    --purple-ink: #734373;
+  --charcoal: #4B4B46;
+  --focus: #4B4B46;
+  --font: 'Inter', Arial, Helvetica, sans-serif;
+  --max: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--charcoal); font-family: var(--font); line-height: 1.65; margin: 0; }
+button, input, select, textarea { font: inherit; }
+a { color: var(--blue-ink); }
+
+h1, h2, h3, h4 { color: var(--ink); font-weight: 800; margin: 0 0 .6rem; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: .5px; line-height: 1.03; text-transform: uppercase; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: 1.2px; line-height: 1.15; text-transform: uppercase; }
+h3 { font-size: 1.1rem; letter-spacing: .4px; }
+h4 { font-size: 1rem; }
+
+.sr-only { height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px; clip: rect(0,0,0,0); white-space: nowrap; }
+.skip { background: var(--chrome); border-radius: 0 0 .4rem 0; color: #fff; font-size: .85rem; font-weight: 700; left: 0; padding: .85rem 1.25rem; position: absolute; text-decoration: none; top: -6rem; z-index: 200; }
+.skip:focus { top: 0; }
+:focus-visible { border-radius: .3rem; box-shadow: 0 0 0 7px #fff; outline: 4px solid var(--focus); outline-offset: 4px; }
+.hero :focus-visible, .viewbar :focus-visible { box-shadow: none; outline-color: #fff; }
+
+.wrap, .page-shell { margin: 0 auto; max-width: var(--max); padding: 0 clamp(1rem, 5vw, 3.5rem); }
+.eyebrow, .section-label, .kind, .card-kicker { color: var(--blue-ink); font-size: .7rem; font-weight: 700; letter-spacing: 2.4px; margin: 0 0 .9rem; text-transform: uppercase; }
+.rule { background: linear-gradient(90deg, var(--blue), var(--green), var(--gold), var(--orange), var(--purple)); border: 0; border-radius: 99px; height: 6px; margin: 1rem 0 1.4rem; width: 180px; }
+.rule.full { width: 100%; }
+
+.btn { background: var(--chrome); border: 2px solid var(--chrome); border-radius: 4px; color: #fff; cursor: pointer; display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: 1.8px; min-height: 44px; padding: .8rem 1.3rem; text-decoration: none; text-transform: uppercase; }
+.btn:hover { background: var(--chrome-dk); border-color: var(--chrome-dk); }
+.btn.ghost { background: transparent; color: var(--chrome); }
+.btn.ghost:hover { background: var(--sunk); color: var(--chrome-dk); }
+.btn.lg { font-size: .8rem; padding: .95rem 1.7rem; }
+/* disabled states last: they must win over .ghost, which has equal specificity */
+.btn[disabled] { background: #76766E; border-color: #76766E; color: #fff; cursor: not-allowed; }
+.btn[disabled]:hover { background: #76766E; border-color: #76766E; }
+.btn.ghost[disabled] { background: transparent; border-color: #B4B4AE; color: #6E6E67; cursor: not-allowed; }
+.btn.ghost[disabled]:hover { background: transparent; border-color: #B4B4AE; color: #6E6E67; }
+.hero .btn { background: #fff; border-color: #fff; color: var(--chrome-dk); }
+.hero .btn:hover { background: var(--wash); border-color: var(--wash); }
+.hero .btn.ghost { background: transparent; color: #fff; }
+.hero .btn.ghost:hover { background: rgba(255,255,255,.18); }
+
+/* ---------------------------------------------------------------- nav */
+.nav { background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line-soft); position: sticky; top: 0; z-index: 60; }
+.nav-in { align-items: center; display: flex; gap: 1.4rem; margin: 0 auto; max-width: var(--max); padding: .7rem clamp(1rem, 5vw, 3.5rem); }
+.brand { align-items: center; background: none; border: 0; cursor: pointer; display: flex; gap: .7rem; margin-right: auto; padding: .25rem; text-align: left; }
+.brand .mark { display: block; flex: 0 0 auto; height: 34px; width: auto; }
+.brand b { color: var(--blue-ink); display: block; font-size: .82rem; letter-spacing: 2.2px; line-height: 1.2; text-transform: uppercase; }
+.brand span span { color: var(--ink-soft); display: block; font-size: .6rem; letter-spacing: 1.4px; text-transform: uppercase; }
+.nav .link { color: var(--charcoal); font-size: .72rem; font-weight: 700; letter-spacing: 1.8px; padding: .8rem .2rem; text-decoration: none; text-transform: uppercase; }
+.nav .link:hover { color: var(--blue-ink); }
+
+/* ---------------------------------------------------------------- hero */
+.hero { background: var(--slab); color: #fff; overflow: hidden; position: relative; }
+.hero::after { background: linear-gradient(90deg, var(--blue) 0 20%, var(--green) 20% 40%, var(--gold) 40% 60%, var(--orange) 60% 80%, var(--purple) 80% 100%); bottom: 0; content: ""; height: 8px; left: 0; position: absolute; width: 100%; }
+.hero-inner { margin: 0 auto; max-width: var(--max); padding: 3rem clamp(1rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 5.5rem); }
+.hero h1 { color: #fff; }
+.hero .eyebrow { color: var(--light-blue); }
+.hero-lead { font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6; margin: 1.4rem 0 0; max-width: 62ch; opacity: .92; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.2rem; }
+.meta-row { border-top: 1px solid rgba(255,255,255,.28); display: flex; flex-wrap: wrap; gap: 1.8rem; margin-top: 2.4rem; padding-top: 1.2rem; }
+.meta-row div { font-size: .66rem; font-weight: 700; letter-spacing: 1.6px; opacity: .8; text-transform: uppercase; }
+.meta-row b { display: block; font-size: .95rem; letter-spacing: 0; opacity: 1; text-transform: none; }
+
+/* ---------------------------------------------------------------- sections */
+section { padding: clamp(3rem, 6vw, 4.75rem) 0; }
+section + section { border-top: 1px solid var(--line-soft); }
+section.wash { background: var(--wash); }
+.page-shell { padding-bottom: 3rem; }
+.two { display: grid; gap: clamp(1.5rem, 5vw, 3.25rem); grid-template-columns: .85fr 1.15fr; }
+.two p { color: var(--ink-soft); margin: 0 0 1rem; }
+.pull { border-left: 4px solid var(--gold); margin: 1.8rem 0 0; padding: .2rem 0 .2rem 1.25rem; }
+.pull p { color: var(--ink); margin: 0; }
+.pull cite { color: var(--ink-soft); display: block; font-size: .68rem; font-style: normal; font-weight: 700; letter-spacing: 1.6px; margin-top: .7rem; text-transform: uppercase; }
+
+.obj-list { display: grid; gap: 1.9rem 2.8rem; grid-template-columns: 1fr 1fr; margin-top: 2.4rem; }
+.obj { display: grid; gap: 1rem; grid-template-columns: auto 1fr; }
+.obj .n { color: var(--blue); font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.obj h4 { margin: 0 0 .3rem; }
+.obj p { color: var(--ink-soft); font-size: .93rem; margin: 0; }
+
+.legend { display: grid; gap: 1.4rem; grid-template-columns: 1fr 1fr; margin-top: 2.4rem; }
+.leg h4 { border-radius: 3px; color: #fff; display: inline-block; font-size: .68rem; letter-spacing: 1.8px; margin-bottom: .8rem; padding: .4rem .7rem; text-transform: uppercase; }
+.leg--w h4 { background: var(--blue-ink); }
+.leg--c h4 { background: var(--orange-ink); }
+.leg p { color: var(--ink-soft); margin: 0 0 .7rem; }
+.leg ul { color: var(--ink-soft); font-size: .88rem; list-style: none; margin: 0; padding: 0; }
+.leg li { padding: .18rem 0 .18rem 1.1rem; position: relative; }
+.leg li::before { border-radius: 1px; content: ""; height: 7px; left: 0; position: absolute; top: .7rem; width: 7px; }
+.leg--w li::before { background: var(--blue); }
+.leg--c li::before { background: var(--orange); }
+
+.figs { display: grid; gap: 1.6rem; grid-template-columns: repeat(4, 1fr); margin-top: 2.4rem; }
+.fig { border-top: 4px solid var(--blue); padding-top: 1rem; }
+.fig:nth-child(2) { border-top-color: var(--green); }
+.fig:nth-child(3) { border-top-color: var(--orange); }
+.fig:nth-child(4) { border-top-color: var(--purple); }
+.fig b { display: block; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.fig span { color: var(--ink-soft); display: block; font-size: .86rem; margin-top: .5rem; }
+.fig small { color: var(--ink-soft); display: block; font-size: .64rem; font-weight: 700; letter-spacing: 1.4px; margin-top: .6rem; text-transform: uppercase; }
+
+.sub-label { color: var(--blue-ink); font-size: .7rem; font-weight: 700; letter-spacing: 2.4px; margin: 0 0 .6rem; text-transform: uppercase; }
+.sub-rule { border: 0; border-top: 1px solid var(--line-soft); margin: 0 0 1.5rem; }
+.note { color: var(--ink-soft); margin: 1rem 0 1.6rem; max-width: 70ch; }
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, 1fr); }
+.card-d { background: #fff; border: 1px solid var(--line-soft); border-radius: 10px; display: flex; flex-direction: column; padding: 1.5rem; }
+.card-d .kind { color: var(--orange-ink); margin-bottom: .5rem; }
+.card-d h4 { font-size: 1.1rem; letter-spacing: .9px; margin: 0 0 .6rem; text-transform: uppercase; }
+.card-d p { color: var(--ink-soft); font-size: .87rem; margin: 0 0 1.4rem; }
+.card-d .foot { border-top: 1px solid var(--line-soft); margin-top: auto; padding-top: 1rem; }
+.card-d .foot a { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: 1.8px; min-height: 44px; padding: .8rem 0; text-transform: uppercase; }
+
+.close { padding: clamp(4rem, 8vw, 6rem) 0; text-align: center; }
+.close p { color: var(--ink-soft); margin: 1.4rem auto 2rem; max-width: 60ch; }
+.limits li { color: var(--ink-soft); margin-bottom: .8rem; }
+.limits b, .limits strong { color: var(--ink); }
+.sources { color: var(--ink-soft); font-size: .82rem; margin: 1.5rem 0 0; }
+.sources strong { color: var(--ink); }
+
+footer { background: var(--charcoal); color: #C4C4BE; padding: 3.5rem 0 1.8rem; font-size: .88rem; }
+footer a { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+footer b { color: #fff; }
+.foot-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1.6fr; }
+.lockup { display: block; height: 54px; width: auto; max-width: 100%; }
+.foot-bar { border-top: 1px solid #5F5F58; color: #A6A6A0; display: flex; flex-wrap: wrap; font-size: .74rem; gap: 1rem; justify-content: space-between; margin-top: 2.2rem; padding-top: 1.1rem; }
+
+/* ---------------------------------------------------------------- views */
+#view-home, #view-activity, #view-teachers { display: none; }
+#view-home.on, #view-activity.on, #view-teachers.on { display: block; }
+.viewbar { background: var(--charcoal); color: #fff; padding: .7rem 0; }
+.viewbar .page-shell { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; padding-bottom: 0; }
+.viewbar b { font-size: .72rem; letter-spacing: 2px; margin-right: auto; text-transform: uppercase; }
+.viewbar button, .viewbar .btn { background: none; border: 2px solid #fff; border-radius: 4px; color: #fff; cursor: pointer; font-size: .68rem; font-weight: 700; letter-spacing: 1.6px; min-height: 44px; padding: .6rem 1rem; text-transform: uppercase; }
+.viewbar button:hover { background: #fff; color: var(--charcoal); }
+
+/* ---------------------------------------------------------------- teachers */
+.tzone table { border-collapse: collapse; font-size: .88rem; margin-top: 1.4rem; width: 100%; }
+.tzone th { background: var(--charcoal); color: #fff; font-size: .64rem; letter-spacing: 1.6px; padding: .6rem .8rem; text-align: left; text-transform: uppercase; }
+.tzone td { border-bottom: 1px solid var(--line-soft); padding: .7rem .8rem; vertical-align: top; }
+.tzone pre { background: #3A3A34; border-radius: 6px; color: #E8E8E2; font-size: .78rem; line-height: 1.6; margin: .8rem 0 0; overflow: auto; padding: 1rem 1.1rem; }
+.copy { background: none; border: 2px solid var(--chrome); border-radius: 4px; color: var(--chrome); cursor: pointer; font-size: .68rem; font-weight: 700; letter-spacing: 1.6px; margin-top: .7rem; min-height: 44px; padding: .6rem 1rem; text-transform: uppercase; }
+.copy:hover { background: var(--chrome); color: #fff; }
+.grid2 { display: grid; gap: 1.25rem; grid-template-columns: 1fr 1fr; margin-top: 1.6rem; }
+.box { background: #fff; border: 1px solid var(--line-soft); border-radius: 8px; padding: 1.2rem; }
+.box h4 { margin: 0 0 .4rem; }
+.box p { color: var(--ink-soft); font-size: .88rem; margin: 0; }
+.pill { border-radius: 3px; color: #fff; display: inline-block; font-size: .6rem; font-weight: 700; letter-spacing: 1.2px; padding: .25rem .5rem; text-transform: uppercase; }
+.pill.b { background: var(--blue-ink); }
+.pill.o { background: var(--orange-ink); }
+
+/* ================================================================ activity */
+#act { padding: clamp(1.5rem, 4vw, 2.5rem) 0 4rem; }
+#act .shell { margin: 0 auto; max-width: 980px; padding: 0 clamp(1rem, 5vw, 3.5rem); }
+#act .masthead { align-items: center; border-bottom: 1px solid var(--line-soft); display: flex; gap: .7rem; margin-bottom: 1.4rem; padding-bottom: .9rem; }
+#act .masthead .mark { display: block; flex: 0 0 auto; height: 38px; width: auto; }
+#act .masthead b { color: var(--blue-ink); display: block; font-size: .74rem; letter-spacing: 2px; line-height: 1.25; text-transform: uppercase; }
+#act .masthead span span { color: var(--ink-soft); display: block; font-size: .62rem; letter-spacing: 1.2px; text-transform: uppercase; }
+#act .progress { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 1.8rem; padding: 0; }
+#act .progress li { align-items: center; background: #fff; border: 2px solid var(--line); border-radius: 999px; color: var(--ink-soft); display: inline-flex; font-size: .64rem; font-weight: 800; gap: .4rem; letter-spacing: 1.3px; min-height: 32px; padding: .3rem .8rem; text-transform: uppercase; }
+#act .progress li.done { border-color: var(--blue); color: var(--blue-ink); }
+#act .progress li.done::before { align-items: center; background: var(--blue-ink); border-radius: 50%; color: #fff; content: "\2713"; display: inline-flex; font-size: .66rem; height: 17px; justify-content: center; width: 17px; }
+#act .progress li[aria-current="step"] { background: var(--chrome); border-color: var(--chrome); color: #fff; }
+
+#act .lede { color: var(--ink-soft); font-size: 1.05rem; margin: 0 0 1.6rem; max-width: 66ch; }
+#act .small { color: var(--ink-soft); font-size: .92rem; }
+#act .tiny { color: var(--ink-soft); font-size: .8rem; }
+#act .panel { background: #fff; border: 1px solid var(--line-soft); border-radius: 14px; box-shadow: 0 8px 24px rgba(43,72,94,.07); margin-bottom: 1.5rem; padding: clamp(1.2rem, 4vw, 2.2rem); }
+#act .panel.wash { background: var(--wash); box-shadow: none; }
+#act .actions { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+#act fieldset { border: 0; margin: 0; padding: 0; }
+#act legend { padding: 0; }
+
+#act .opts { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 1rem; }
+#act .opt { align-items: flex-start; background: #fff; border: 2px solid var(--line); border-left: 9px solid var(--accent, var(--blue)); border-radius: 8px; cursor: pointer; display: flex; font-size: .93rem; gap: .7rem; line-height: 1.5; min-height: 56px; padding: .9rem 1rem; text-align: left; width: 100%; }
+#act .opt:nth-child(5n+1) { --accent: var(--blue); }
+#act .opt:nth-child(5n+2) { --accent: var(--green); }
+#act .opt:nth-child(5n+3) { --accent: var(--gold); }
+#act .opt:nth-child(5n+4) { --accent: var(--orange); }
+#act .opt:nth-child(5n) { --accent: var(--purple); }
+#act .opt:hover { background: var(--wash); border-color: var(--chrome); }
+#act .opt[aria-pressed="true"] { background: var(--wash); border-color: var(--chrome); border-left-width: 12px; border-width: 3px; }
+#act .opt .mark { align-items: center; background: #fff; border: 2px solid var(--chrome); border-radius: 3px; color: #fff; display: flex; flex: 0 0 22px; font-size: .75rem; font-weight: 800; height: 22px; justify-content: center; margin-top: .1rem; }
+#act .opt.radio .mark { border-radius: 50%; }
+#act .opt[aria-pressed="true"] .mark { background: var(--chrome); }
+#act .opt[aria-pressed="true"] .mark::after { content: "\2713"; }
+#act .opt[disabled] { cursor: default; opacity: 1; }
+#act .opt.is-key { border-left-color: var(--green) !important; }
+#act .opt.is-note { border-left-color: var(--orange) !important; }
+#act .opt .lbl { color: var(--ink-soft); display: block; font-size: .68rem; font-weight: 800; letter-spacing: 1.2px; margin-top: .35rem; text-transform: uppercase; }
+
+#act .fb { background: var(--wash); border-left: 8px solid var(--blue); margin-top: 1.4rem; padding: 1.1rem 1.3rem; }
+#act .fb.warn { border-left-color: var(--orange); }
+#act .fb h4 { color: var(--blue-ink); font-size: .68rem; letter-spacing: 2px; margin: 0 0 .7rem; text-transform: uppercase; }
+#act .fb.warn h4 { color: var(--orange-ink); }
+#act .fb dl { margin: 0; }
+#act .fb dt { font-size: .93rem; font-weight: 700; margin-top: .9rem; }
+#act .fb dt:first-of-type { margin-top: 0; }
+#act .fb dd { color: var(--ink-soft); font-size: .9rem; margin: .3rem 0 0; }
+#act .tagx { border-radius: 3px; color: #fff; display: inline-block; font-size: .6rem; font-weight: 800; letter-spacing: 1.1px; margin-right: .5rem; padding: .2rem .5rem; text-transform: uppercase; vertical-align: .12em; }
+#act .t-yes { background: var(--green-ink); }
+#act .t-part { background: var(--gold-ink); }
+#act .t-no { background: var(--orange-ink); }
+#act .t-ctx { background: var(--blue-ink); }
+#act .takeaway { background: #FEF8EC; border-left: 8px solid var(--gold); margin-top: 1.4rem; padding: 1.1rem 1.3rem; }
+#act .takeaway p { margin: 0; }
+#act .framework { background: var(--sunk); border: 1px solid var(--line-soft); border-radius: 6px; color: var(--ink-soft); font-size: .84rem; margin-top: .9rem; padding: .7rem .9rem; }
+#act .framework b { color: var(--ink); }
+
+#act .support { background: var(--wash); border: 2px solid var(--line-soft); border-left: 8px solid var(--purple); border-radius: 8px; margin: 1.5rem 0; padding: 1.1rem 1.3rem; }
+#act .support p { margin: 0; }
+#act .support .lbl { color: var(--purple-ink); display: block; font-size: .66rem; font-weight: 800; letter-spacing: 2px; margin-bottom: .4rem; text-transform: uppercase; }
+
+#act .scen-head { align-items: center; border-bottom: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-bottom: 1.2rem; padding-bottom: .9rem; }
+#act .scen-badge { background: var(--sunk); border-radius: 999px; color: var(--chrome-dk); font-size: .64rem; font-weight: 800; letter-spacing: 1.4px; padding: .35rem .8rem; text-transform: uppercase; }
+#act .scen-cat { color: var(--ink-soft); font-size: .8rem; }
+#act .scen-state { font-size: .7rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+#act .scen-state.ok { color: var(--green-ink); }
+#act .scen-state.no { color: var(--orange-ink); }
+#act .scen-state.none { color: var(--ink-soft); }
+#act .scen-dots { display: flex; gap: .4rem; list-style: none; margin: 0 0 1.2rem; padding: 0; }
+#act .scen-dots button { background: #fff; border: 2px solid var(--line); border-radius: 50%; cursor: pointer; font-size: .78rem; font-weight: 800; height: 44px; width: 44px; }
+#act .scen-dots button[aria-current="true"] { background: var(--chrome); border-color: var(--chrome); color: #fff; }
+#act .scen-dots button.done { border-color: var(--blue); color: var(--blue-ink); }
+#act .navrow { align-items: center; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; margin-top: 1.4rem; padding-top: 1.2rem; }
+
+#act .cmp { border-collapse: collapse; font-size: .9rem; margin-top: 1rem; width: 100%; }
+#act .cmp th { border: 2px solid #fff; color: #fff; font-size: .64rem; font-weight: 800; letter-spacing: 1.6px; padding: .6rem .8rem; text-align: left; text-transform: uppercase; }
+#act .cmp th.w { background: var(--blue-ink); }
+#act .cmp th.c { background: var(--orange-ink); }
+#act .cmp td { background: #fff; border: 1px solid var(--line-soft); padding: .8rem; vertical-align: top; }
+#act .dims { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+#act .dimbtn { background: #fff; border: 2px solid var(--line); border-radius: 999px; color: var(--charcoal); cursor: pointer; font-size: .78rem; font-weight: 700; min-height: 44px; padding: .5rem 1rem; }
+#act .dimbtn:hover { border-color: var(--chrome); color: var(--chrome-dk); }
+#act .dimbtn[aria-pressed="true"] { background: var(--chrome); border-color: var(--chrome); color: #fff; }
+
+#act .revisit { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 1rem; }
+#act .rv { background: #fff; border: 2px solid var(--line-soft); border-left: 8px solid var(--line); font-size: .87rem; padding: .7rem .9rem; }
+#act .rv .st { display: block; font-size: .6rem; font-weight: 800; letter-spacing: 1.4px; margin-bottom: .2rem; text-transform: uppercase; }
+#act .rv.picked { border-color: var(--ink); border-left-color: var(--blue); }
+#act .rv.picked .st { color: var(--blue-ink); }
+#act .rv.notpicked .st { color: var(--ink-soft); }
+#act .field { margin-bottom: 1.2rem; max-width: 640px; }
+#act label.fl { color: var(--ink-soft); display: block; font-size: .68rem; font-weight: 800; letter-spacing: 1.8px; margin: 0 0 .4rem; text-transform: uppercase; }
+#act textarea, #act select, #act input[type=text] { background: #fff; border: 2px solid var(--line); border-radius: 5px; color: var(--ink); font-size: .95rem; min-height: 44px; padding: .6rem .7rem; width: 100%; }
+#act textarea { min-height: 100px; resize: vertical; }
+#act .count { color: var(--ink-soft); font-size: .78rem; margin-top: .3rem; }
+
+#act .record { background: var(--wash); border: 1px solid var(--line-soft); border-left: 8px solid var(--blue); border-radius: 0 12px 12px 0; padding: clamp(1.4rem, 4vw, 2.2rem); }
+#act .record dl { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 1.4rem 0 0; }
+#act .record dt { color: var(--ink-soft); font-size: .62rem; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+#act .record dd { font-weight: 700; margin: .2rem 0 0; }
+#act .pledge { background: #fff; border: 2px solid var(--line-soft); border-left: 8px solid var(--gold); margin-top: 1.4rem; padding: 1.1rem 1.3rem; }
+#act .pledge .lbl { color: var(--gold-ink); display: block; font-size: .66rem; font-weight: 800; letter-spacing: 2px; margin-bottom: .4rem; text-transform: uppercase; }
+#act .pledge p { font-style: italic; margin: 0; }
+#act details.limits { background: #fff; border: 1px solid var(--line-soft); border-radius: 12px; padding: 1.1rem 1.4rem; }
+#act details.limits summary { color: var(--blue-ink); cursor: pointer; font-weight: 700; min-height: 44px; padding: .7rem 0; }
+#act details.limits ul { margin: 0; padding-left: 1.2rem; }
+
+/* ---------------------------------------------------------------- gate */
+.gate-zone { max-width: 62ch; }
+form.gate { margin-top: 1.6rem; max-width: 26rem; }
+form.gate .fl { color: var(--ink-soft); display: block; font-size: .7rem; font-weight: 800; letter-spacing: 1.8px; margin: 0 0 .4rem; text-transform: uppercase; }
+form.gate input[type=password] { background: #fff; border: 2px solid var(--line); border-radius: 5px; color: var(--ink); display: block; font-size: 1rem; margin-bottom: .9rem; min-height: 44px; padding: .6rem .7rem; width: 100%; }
+form.gate input[aria-invalid="true"] { border-color: var(--orange-ink); border-width: 3px; }
+.gate-err { color: var(--orange-ink); font-size: .9rem; font-weight: 700; margin: .8rem 0 0; min-height: 1.2em; }
+.gate-err:empty { margin: 0; }
+#gate-hint { margin: .6rem 0 0; }
+#teachers-content[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 900px) {
+  .two, .obj-list, .legend, .cards, .grid2, .foot-grid { grid-template-columns: 1fr; }
+  .figs { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) { .nav .link { display: none; } }
+@media (max-width: 640px) {
+  .figs { grid-template-columns: 1fr; }
+  #act .cmp, #act .cmp tbody, #act .cmp tr, #act .cmp td, #act .cmp th { display: block; width: 100%; }
+  #act .cmp th { border-radius: 5px 5px 0 0; }
+  #act .cmp td { border-top: 0; }
+  #act .cmp tr { display: block; margin-bottom: 1rem; }
+}
+@media (forced-colors: active) {
+  #act .opt[aria-pressed="true"], #act .progress li[aria-current="step"], #act .dimbtn[aria-pressed="true"], #act .scen-dots button[aria-current="true"] { outline: 3px solid CanvasText; }
+  .hero, .hero::after { background: Canvas; color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+@media print {
+  .nav, .viewbar, .hero, .actions, .skip, #act .progress, #act .scen-dots { display: none !important; }
+  #act .panel, #act .record { box-shadow: none; break-inside: avoid; }
+  body { background: #fff; }
+}
+
+</style>
+<script src="../../../../assets/js/gate.js"></script>
+</head>
+<body><div id="act">
+  <div class="shell">
+    <div class="masthead"><img class="mark" src="data:image/png;base64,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" alt="Refugees &amp; Migrants in Our Common Home"><span><b>Refugees &amp; Migrants in Our Common Home</b><span>Ethics: bearing witness or consuming suffering</span></span></div>
+    <nav aria-label="Progress">
+      <ol class="progress" id="prog">
+        <li>Judgement</li>
+        <li>Briefing</li>
+        <li>Scenarios</li>
+        <li>Compare</li>
+        <li>Reflect</li>
+        <li>Record</li>
+      </ol>
+    </nav>
+    <main id="stage" tabindex="-1"></main>
+    <p class="sr-only" role="status" aria-live="polite" id="live"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ========================================================== state */
+var S = {
+  step: 0,
+  predict: [],
+  revise: [],
+  scen: 0,
+  first: {},      /* scenario id -> option index chosen FIRST (never overwritten) */
+  current: {},    /* scenario id -> option index currently selected */
+  dim: 'focus',
+  reflect: { omitted: '', why: '', structure: '' },
+  name: ''
+};
+
+/* ========================================================== content tables */
+
+var PREDICT = [
+  { id: 'archive',   t: 'Quote an oral history archive that recorded informed consent' },
+  { id: 'viral',     t: 'Quote a viral video of a distressed migrant found online' },
+  { id: 'dm',        t: 'Message someone directly to ask about their journey' },
+  { id: 'graphic',   t: 'Include graphic detail of violence so readers grasp the severity' },
+  { id: 'omit',      t: 'Leave violence out altogether to keep the paper comfortable' },
+  { id: 'provider',  t: 'Interview a caseworker about frameworks rather than about clients' },
+  { id: 'diagnose',  t: 'Describe the symptoms a narrator appears to be showing' },
+  { id: 'restraint', t: 'Explain in writing what you chose not to include, and why' }
+];
+
+var PREDICT_VERDICT = {
+  archive:   ['yes', 'Yes. Archived testimony with documented consent lets you work with a first-person account while the contributor retains authority over how their story travels. Cite the consent protocol as well as the testimony — the protocol is part of the evidence that the source is usable.'],
+  viral:     ['no', 'No. Footage circulating without documented consent turns a person\u2019s worst moment into material they never agreed to supply. That it is publicly visible is not the same as it being ethically available, and distress is precisely the content most likely to have been captured without permission.'],
+  dm:        ['no', 'No, and this is the one students most often think is diligent. Approaching someone in transit through a personal account creates safety risk for them and a power asymmetry you cannot correct, and it asks a stranger to reproduce their own trauma for your coursework.'],
+  graphic:   ['part', 'Partly, and the distinction is where the weight falls. Documented violence can and should be named — omitting it falsifies the record. What fails is dwelling on it: extended graphic quotation shifts the reader from understanding a system to absorbing a spectacle.'],
+  omit:      ['ctx', 'Also a failure, in the opposite direction. Erasing documented harm to keep a paper comfortable misrepresents what the route involves. Trauma-informed work is not avoidance; it is engaging difficult material with structure, pacing and analytical purpose.'],
+  provider:  ['yes', 'Yes, and it is a deliberate design choice rather than a second-best option. Asking practitioners about the frameworks and constraints they work within produces evidence about the system without requiring anyone to narrate their own suffering to a student.'],
+  diagnose:  ['no', 'No. Attributing symptoms or conditions to someone from their testimony is clinical work you are not qualified or positioned to do. Psychological impact belongs in your analysis through the course\u2019s frameworks, not as a diagnosis you have assigned.'],
+  restraint: ['yes', 'Yes, and it is assessed. Naming what you left out and why is where ethical judgement becomes visible and checkable. It is the difference between having been careful and being able to show that you were.']
+};
+
+var VERDICT_TAG = {
+  yes:  ['t-yes',  'Sound practice'],
+  part: ['t-part', 'Depends where the weight falls'],
+  no:   ['t-no',   'Not acceptable'],
+  ctx:  ['t-ctx',  'Fails the other way']
+};
+
+var WITNESS = [
+  'Analyzes border enforcement regimes, transit geography and structural conditions.',
+  'Quotes sparingly and in context, treating the narrator as the expert on their own experience.',
+  'Works only from sources with documented consent and a right to withdraw.',
+  'Recognizes resourcefulness, decision-making, digital agency and mutual aid.'
+];
+
+var CONSUMING = [
+  'Dwells on graphic detail of physical or sexual violence for dramatic effect.',
+  'Offers amateur psychological diagnosis, or pathologizes the individual.',
+  'Draws on personal trauma without verified consent or an ethics protocol.',
+  'Reduces a complex person to a passive victim of circumstance.'
+];
+
+var SCENARIOS = [
+  {
+    id: 1,
+    cat: 'Source selection and informed consent',
+    title: 'Choosing a primary narrative source',
+    desc: 'You are analyzing Central American transit migration through Mexico. You find a viral social media video of a distressed migrant in a transit camp, posted with no institutional oversight or consent documentation. You also find a curated oral history archive with recorded informed consent.',
+    opts: [
+      { t: 'Use the viral video, because it is raw and unfiltered and will carry the paper.',
+        ok: false, cls: 'Consuming suffering',
+        f: 'Public visibility is not consent. Using unverified footage of someone in distress converts a private worst moment into material for your argument, and the person has no way to object, contextualize or withdraw.',
+        fw: 'Ethics protocol: informed consent is not optional, and social media content rarely carries it.' },
+      { t: 'Use the archive, analyzing how the narrator describes transit risk, and cite the consent protocol.',
+        ok: true, cls: 'Bearing witness',
+        f: 'This is the standard the module is asking for. The contributor kept authority over their account, you can still work with a first-person source, and citing the protocol shows your reader why the source is usable.',
+        fw: 'Signature Experience step 2: archives with verified consent protocols respect the contributor\u2019s autonomy.' },
+      { t: 'Message the migrant directly to ask them to expand on what happened.',
+        ok: false, cls: 'Trauma solicitation',
+        f: 'Contacting someone in active transit through a personal account exposes them to risk you cannot assess, and asks a stranger to re-narrate their trauma for an assignment. Diligence is not the same as access.',
+        fw: 'Non-solicitation rule: students do not seek primary trauma accounts from people in passage.' }
+    ]
+  },
+  {
+    id: 2,
+    cat: 'Handling graphic accounts',
+    title: 'Testimony from the Central Mediterranean route',
+    desc: 'Reviewing published testimony from people who transited Libya, you encounter graphic accounts of extortion and violence in detention. How do you use this material in a 1,500-word narrative analysis?',
+    opts: [
+      { t: 'Analyze detention conditions and externalization policy, quote sparingly on the narrator\u2019s decision-making, and note documented abuses without dwelling on them.',
+        ok: true, cls: 'Bearing witness',
+        f: 'You keep the documented reality in the record while pointing the analysis at the policy regime that produced it. The violence is named; it is not the exhibit.',
+        fw: 'Signature Experience step 5: the person is the expert on their experience; you are analyzing structures.' },
+      { t: 'Quote several paragraphs of graphic violence so the reader feels the full horror.',
+        ok: false, cls: 'Spectacle',
+        f: 'Extended graphic quotation moves the reader from understanding a system to absorbing an image. The severity is already established by naming it; the additional detail does analytical work for no one.',
+        fw: 'Standard: quote sparingly and respectfully. You are analyzing violence, not staging it.' },
+      { t: 'Leave out detention, violence and transit risk entirely so the paper stays comfortable.',
+        ok: false, cls: 'Erasure',
+        f: 'Removing documented harm misrepresents the route. Trauma-informed practice is not avoidance — it is engaging difficult material with structure and purpose.',
+        fw: 'Baz\u00e1n: trauma-informed pedagogy means structure and processing space, not omission.' }
+    ]
+  },
+  {
+    id: 3,
+    cat: 'Graduate research and provider interviews',
+    title: 'Interviewing frontline caseworkers',
+    desc: 'Conducting qualitative interviews with refugee caseworkers, one tells you that standard trauma-informed care frameworks fit poorly when administrative backlogs and housing instability keep clients in ongoing uncertainty.',
+    opts: [
+      { t: 'Press for intimate details of specific clients\u2019 histories to give your case studies more weight.',
+        ok: false, cls: 'Confidentiality breach',
+        f: 'This asks the provider to break confidentiality and routes you back to exactly the material the project design was built to avoid. The provider is your source about the system, not a conduit to their clients.',
+        fw: 'Research protocol: providers are interviewed about frameworks, not about client trauma.' },
+      { t: 'Conclude that the provider lacks compassion because they cannot resolve their clients\u2019 housing.',
+        ok: false, cls: 'Misattribution',
+        f: 'This converts a structural failure into a personal one. A housing shortage is not a deficit of care, and reading it as one obscures the thing your interview just gave you evidence of.',
+        fw: 'Distinguish frontline relational labor from the policy environment that produces precarity.' },
+      { t: 'Examine how administrative burden, referral design and institutional constraint limit what trauma-informed care can be in practice.',
+        ok: true, cls: 'Structural analysis',
+        f: 'You test a published framework against field reality, which is what the interview was for. The provider\u2019s observation becomes evidence about the system rather than an anecdote.',
+        fw: 'Trauma-informed care as a structural and administrative question, not only an interpersonal one.' }
+    ]
+  },
+  {
+    id: 4,
+    cat: 'Secondary traumatization',
+    title: 'Managing your own distress',
+    desc: 'Working closely with testimony about family separation and hazardous sea crossings, you notice persistent distress, intrusive worry and difficulty putting the material down.',
+    opts: [
+      { t: 'Push through it and read dozens more accounts without a break, to prove you can handle the work.',
+        ok: false, cls: 'Unstructured exposure',
+        f: 'Sustained exposure without processing space produces secondary traumatization or the numbness Baz\u00e1n calls entumecimiento. Neither makes you a better analyst; both make you a less careful one.',
+        fw: 'Secondary traumatization is a recognized occupational risk, not a personal failing.' },
+      { t: 'Step back, use the processing space and support available, talk to your instructor about pacing, and re-anchor on structural analysis.',
+        ok: true, cls: 'Trauma-informed practice',
+        f: 'Recognizing the limit and acting on it is part of the competence being assessed here, not an exception to it. Pacing and support are what make sustained engagement with this material possible.',
+        fw: 'Ethics briefing: preparation, pacing and debriefing space are part of the method.' },
+      { t: 'Quietly drop the assignment and submit on an unrelated topic without telling anyone.',
+        ok: false, cls: 'Disengagement',
+        f: 'Withdrawing without a conversation means the support and adjustments that exist for exactly this situation never reach you. The material is hard by design; the response to that is designed too.',
+        fw: 'Tell your instructor early if the material is affecting your ability to work with it.' }
+    ]
+  },
+  {
+    id: 5,
+    cat: 'The ethics reflection',
+    title: 'Writing the 300-word reflection',
+    desc: 'Step 6 of the Signature Experience requires a 300-word reflection explaining what you chose not to use, and why.',
+    opts: [
+      { t: 'Set out the specific omissions — sensational quotes, graphic description, identifying detail — and the reasoning behind each.',
+        ok: true, cls: 'Demonstrated restraint',
+        f: 'This is what the deliverable is for. Ethical judgement is invisible in a finished paper unless you show the decisions; naming them makes your care checkable rather than assumed.',
+        fw: 'Signature Experience step 6: restraint made explicit and assessable.' },
+      { t: 'Write that you included everything you found, because leaving anything out would be hiding the truth.',
+        ok: false, cls: 'Curation misread as censorship',
+        f: 'Every piece of writing selects. The question is not whether you curate but on what grounds, and treating inclusion as honesty avoids the judgement the task is asking you to make.',
+        fw: 'Rubric: ethical handling requires demonstrated care in selecting and omitting material.' },
+      { t: 'Use the space to set out your own reading of the narrator\u2019s psychological condition.',
+        ok: false, cls: 'Amateur diagnosis',
+        f: 'Assigning a condition to someone from their testimony is clinical work you are not positioned to do, and it relocates the analysis from the system onto the person describing it.',
+        fw: 'Learning outcome: frame emotional impact through course concepts, not diagnosis.' }
+    ]
+  }
+];
+
+var DIMS = [
+  { id: 'focus', label: 'Where the analysis points',
+    w: 'At policy mechanisms, transit geography and the conditions that produced the account.',
+    c: 'At the intensity of the experience itself, with the system out of frame.' },
+  { id: 'quote', label: 'How narratives are quoted',
+    w: 'Sparingly, in context, and in service of a claim the reader could check.',
+    c: 'At length and for effect, with the most distressing passages doing the work.' },
+  { id: 'consent', label: 'Consent',
+    w: 'Documented, with a right to withdraw, and cited so the reader can see it.',
+    c: 'Assumed from public availability, or not considered at all.' },
+  { id: 'person', label: 'How the person is figured',
+    w: 'As an expert on their own experience, making decisions under constraint.',
+    c: 'As a passive victim, or as a case to be diagnosed.' },
+  { id: 'reader', label: 'What the reader is left with',
+    w: 'An understanding of how a system operates and where it could be changed.',
+    c: 'An impression of suffering, and no purchase on what produced it.' },
+  { id: 'you', label: 'What it does to the researcher',
+    w: 'Sustainable engagement, with pacing, boundaries and somewhere to take the difficulty.',
+    c: 'Unstructured exposure, tending toward numbness or secondary traumatization.' }
+];
+
+var LIMITS = [
+  ['Five scenarios are not research ethics.', 'This module establishes a shared standard for coursework. It is not an IRB review, and it does not authorize you to conduct research with human subjects.'],
+  ['The answers here are this course\u2019s standards.', 'They reflect the design of this program and its subject-matter experts. Other disciplines and review boards draw some of these lines differently, and you should expect to defend rather than cite them.'],
+  ['Completing this does not make you trauma-informed.', 'It marks the beginning of a practice that develops through supervision and experience. Passing a decision sequence is not the same as having judgement under pressure.'],
+  ['The scenarios are constructed composites.', 'They are written to isolate a single decision. Real situations arrive mixed together, mid-deadline, and without labeled options.']
+];
+
+var SUPPORT = '<div class="support"><span class="lbl">If this material is affecting you</span>' +
+  '<p class="small" style="margin:0">This module deals with violence, family separation and death, and finding it difficult is a reasonable response rather than a failure of rigour. Tell your instructor if it is affecting your ability to work, and your institution\u2019s student support or counselling service is there for this. Scenario four is about exactly this situation.</p></div>';
+
+/* ========================================================== helpers */
+var stage = document.getElementById('stage');
+
+function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function say(msg) { var l = document.getElementById('live'); if (l) l.textContent = msg; }
+function byId(id) { return document.getElementById(id); }
+
+function optHTML(id, text, radio, label) {
+  return '<button type="button" class="opt' + (radio ? ' radio' : '') + '" data-id="' + esc(id) + '" aria-pressed="false">' +
+    '<span class="mark" aria-hidden="true"></span><span>' + esc(text) +
+    (label ? '<span class="lbl">' + esc(label) + '</span>' : '') + '</span></button>';
+}
+
+function toggleBtn(b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }
+
+function pressed(c) {
+  var out = [], n = c.querySelectorAll('.opt[aria-pressed="true"]'), i;
+  for (i = 0; i < n.length; i++) out.push(n[i].getAttribute('data-id'));
+  return out;
+}
+
+function closestOpt(node) {
+  while (node && node !== document) {
+    if (node.tagName === 'BUTTON' && node.className && String(node.className).indexOf('opt') > -1) return node;
+    node = node.parentNode;
+  }
+  return null;
+}
+
+function scrollNear(n) {
+  if (!n || !n.scrollIntoView) return;
+  try { n.scrollIntoView({ block: 'nearest' }); } catch (e) { n.scrollIntoView(); }
+}
+
+function firstPassCount() {
+  var n = 0, i, id;
+  for (i = 0; i < SCENARIOS.length; i++) {
+    id = SCENARIOS[i].id;
+    if (S.first.hasOwnProperty(id) && SCENARIOS[i].opts[S.first[id]].ok) n++;
+  }
+  return n;
+}
+
+function answeredCount() {
+  var n = 0, i;
+  for (i = 0; i < SCENARIOS.length; i++) if (S.current.hasOwnProperty(SCENARIOS[i].id)) n++;
+  return n;
+}
+
+function allResolved() {
+  var i, id;
+  for (i = 0; i < SCENARIOS.length; i++) {
+    id = SCENARIOS[i].id;
+    if (!S.current.hasOwnProperty(id) || !SCENARIOS[i].opts[S.current[id]].ok) return false;
+  }
+  return true;
+}
+
+function setProgress(key) {
+  var order = ['predict', 'briefing', 'scenarios', 'compare', 'reflect', 'record'];
+  var idx = order.indexOf(key), items = document.querySelectorAll('#prog li'), i, li, base;
+  for (i = 0; i < items.length; i++) {
+    li = items[i];
+    li.className = '';
+    li.removeAttribute('aria-current');
+    if (!li.getAttribute('data-base')) li.setAttribute('data-base', li.firstChild.nodeValue);
+    base = li.getAttribute('data-base');
+    if (idx > -1 && i < idx) { li.className = 'done'; li.setAttribute('aria-label', base + ', completed'); }
+    else if (idx > -1 && i === idx) { li.setAttribute('aria-current', 'step'); li.setAttribute('aria-label', base + ', current step'); }
+    else li.setAttribute('aria-label', base + ', upcoming');
+  }
+}
+
+function render(html, progKey) {
+  stage.innerHTML = '';
+  stage.appendChild(el('<div>' + html + '</div>'));
+  setProgress(progKey);
+  stage.focus();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function go(i) { S.step = i; SCREENS[i](); }
+
+/* ========================================================== screens */
+var SCREENS = [];
+
+/* ---------- 0. intro ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow">Required before the Signature Learning Experience</p>' +
+    '<h2>Bearing witness, or consuming suffering</h2>' +
+    '<hr class="rule">' +
+    '<p class="lede">Studying migration journeys means working with real accounts of violence, loss and endurance. This module establishes the standard this course expects: analyze the structures that produced an account, without turning the account itself into the exhibit.</p>' +
+    SUPPORT +
+    '<div class="panel wash"><h3 style="margin-top:0">How this works</h3>' +
+    '<p class="small">You will make one judgement before the briefing, read the framework, work five decision scenarios with feedback, compare the two practices across six dimensions, and write the reflection the Signature Experience requires. The scenarios are scored, and you can revisit any of them.</p>' +
+    '<p class="tiny" style="margin:.8rem 0 0">About 20 minutes. Your responses stay in this browser for this session only — print or copy the completion record before you close the tab.</p>' +
+    '<div class="actions"><button class="btn" id="go">Begin</button></div></div>', '');
+  byId('go').onclick = function () { go(1); };
+});
+
+/* ---------- 1. prediction ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow">Before the briefing</p>' +
+    '<h2>Where would you draw the line?</h2>' +
+    '<p class="lede">Which of these would you consider acceptable in an undergraduate migration paper? Select all that apply. You will not be told whether you are right yet — the module returns to this at the end.</p>' +
+    '<div class="panel">' +
+    '<fieldset><legend class="sr-only">Practices you would consider acceptable</legend>' +
+    '<div class="opts" id="opts">' + PREDICT.map(function (o) { return optHTML(o.id, o.t, false); }).join('') + '</div></fieldset>' +
+    '<div class="actions"><button class="btn" id="next" disabled>Continue</button>' +
+    '<span class="tiny" id="cnt">Select at least one.</span></div></div>', 'predict');
+
+  var opts = byId('opts'), next = byId('next');
+  opts.onclick = function (e) {
+    var b = closestOpt(e.target || e.srcElement);
+    if (!b) return;
+    toggleBtn(b);
+    S.predict = pressed(opts);
+    next.disabled = S.predict.length === 0;
+    byId('cnt').textContent = S.predict.length ? S.predict.length + ' selected' : 'Select at least one.';
+  };
+  next.onclick = function () { go(2); };
+});
+
+/* ---------- 2. briefing ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow">The framework</p>' +
+    '<h2>Two ways of handling the same account</h2>' +
+    '<p class="lede">The distinction is not between engaging with hard material and avoiding it. Both practices below engage. They differ in where the analysis points, and in what the account is being asked to do.</p>' +
+    '<div class="panel"><div class="legend">' +
+    '<div class="leg leg--w"><h4>Bearing witness</h4>' +
+    '<p class="small">Approaching a narrative to understand enforcement regimes, structural violence and the decisions people make inside them.</p><ul>' +
+    WITNESS.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="leg leg--c"><h4>Consuming suffering</h4>' +
+    '<p class="small">Treating an account as dramatic content, generating sensation in the reader without producing analytical insight.</p><ul>' +
+    CONSUMING.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+    '</div></div>' +
+
+    '<div class="panel wash"><p class="eyebrow">From the course subject-matter experts</p>' +
+    '<div class="fb" style="margin-top:0"><dl>' +
+    '<dt>Dr Belinda Hernandez-Arriaga (USF / ALAS)</dt>' +
+    '<dd>Journey-related trauma is measurable, and substantially produced by political and enforcement conditions rather than by personal disposition. Ethical inquiry therefore never asks a survivor to re-live it for a student\u2019s learning \u2014 which is why the graduate track interviews providers rather than survivors.</dd>' +
+    '<dt>Dr Luis Enrique \u201cKique\u201d Baz\u00e1n (ALAS / AltruVistas)</dt>' +
+    '<dd>Without an intentional ethical structure, repeated exposure to severe suffering produces numbness \u2014 <em>entumecimiento</em> \u2014 or secondary traumatization. Ethical preparation is not avoidance; it is structured processing.</dd>' +
+    '</dl></div></div>' +
+    '<div class="actions"><button class="btn" id="next">Begin the decision sequence</button></div>', 'briefing');
+  byId('next').onclick = function () { go(3); };
+});
+
+/* ---------- 3. scored scenarios ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow">Decision sequence</p>' +
+    '<h2>Five decisions</h2>' +
+    '<p class="lede">Each scenario has one defensible answer under this course\u2019s standards. Choosing a different one shows you why it fails; you can then change your answer. Your first response to each is recorded separately, and that is what your instructor sees.</p>' +
+    '<ul class="scen-dots" id="dots" aria-label="Scenario"></ul>' +
+    '<div class="panel" id="scen"></div>' +
+    '<div id="tail"></div>', 'scenarios');
+
+  var dots = byId('dots');
+
+  function drawDots() {
+    var i, html = '';
+    for (i = 0; i < SCENARIOS.length; i++) {
+      var id = SCENARIOS[i].id;
+      var done = S.current.hasOwnProperty(id) && SCENARIOS[i].opts[S.current[id]].ok;
+      html += '<li><button type="button" data-i="' + i + '"' +
+        (i === S.scen ? ' aria-current="true"' : '') +
+        (done ? ' class="done"' : '') +
+        ' aria-label="Scenario ' + (i + 1) + (done ? ', resolved' : '') + '">' + (i + 1) + '</button></li>';
+    }
+    dots.innerHTML = html;
+  }
+
+  function drawTail() {
+    if (allResolved()) {
+      byId('tail').innerHTML = '<div class="takeaway"><p><strong>All five resolved.</strong> ' +
+        'You worked ' + firstPassCount() + ' of ' + SCENARIOS.length +
+        ' correctly on the first attempt. Both numbers go on your completion record — the point of the sequence is the reasoning, not the tally.</p></div>' +
+        '<div class="actions"><button class="btn" id="next">Compare the two practices</button></div>';
+      byId('next').onclick = function () { go(4); };
+    } else {
+      byId('tail').innerHTML = '<p class="tiny">' + answeredCount() + ' of ' + SCENARIOS.length +
+        ' answered. Resolve all five to continue.</p>';
+    }
+  }
+
+  function drawScenario() {
+    var s = SCENARIOS[S.scen];
+    var chosen = S.current.hasOwnProperty(s.id) ? S.current[s.id] : -1;
+    var state = chosen < 0 ? ['none', 'Not answered']
+              : (s.opts[chosen].ok ? ['ok', 'Resolved'] : ['no', 'Try again']);
+
+    byId('scen').innerHTML =
+      '<div class="scen-head"><div><span class="scen-badge">Scenario ' + (S.scen + 1) + ' of ' + SCENARIOS.length + '</span> ' +
+      '<span class="scen-cat">' + esc(s.cat) + '</span></div>' +
+      '<span class="scen-state ' + state[0] + '">' + state[1] + '</span></div>' +
+      '<h3>' + esc(s.title) + '</h3>' +
+      '<p class="small">' + esc(s.desc) + '</p>' +
+      '<fieldset><legend class="sr-only">' + esc(s.title) + '</legend><div class="opts" id="sopts">' +
+      s.opts.map(function (o, i) { return optHTML(String(i), o.t, true); }).join('') +
+      '</div></fieldset><div id="sfb"></div>' +
+      '<div class="navrow">' +
+      '<button class="btn ghost" id="prev"' + (S.scen === 0 ? ' disabled' : '') + '>Previous</button>' +
+      '<button class="btn ghost" id="nextscen"' + (S.scen === SCENARIOS.length - 1 ? ' disabled' : '') + '>Next scenario</button>' +
+      '</div>';
+
+    if (chosen > -1) showFeedback(chosen);
+
+    byId('sopts').onclick = function (e) {
+      var b = closestOpt(e.target || e.srcElement);
+      if (!b) return;
+      var idx = Number(b.getAttribute('data-id'));
+      if (!S.first.hasOwnProperty(s.id)) S.first[s.id] = idx;   /* first answer is never overwritten */
+      S.current[s.id] = idx;
+      drawScenario();
+      drawDots();
+      drawTail();
+      scrollNear(byId('sfb'));
+    };
+    byId('prev').onclick = function () { if (S.scen > 0) { S.scen--; drawScenario(); drawDots(); } };
+    byId('nextscen').onclick = function () { if (S.scen < SCENARIOS.length - 1) { S.scen++; drawScenario(); drawDots(); } };
+  }
+
+  function showFeedback(idx) {
+    var s = SCENARIOS[S.scen], o = s.opts[idx];
+    var nodes = byId('sopts').querySelectorAll('.opt'), i;
+    for (i = 0; i < nodes.length; i++) {
+      if (i === idx) {
+        nodes[i].setAttribute('aria-pressed', 'true');
+        nodes[i].className = 'opt radio ' + (o.ok ? 'is-key' : 'is-note');
+      }
+    }
+    byId('sfb').innerHTML =
+      '<div class="fb' + (o.ok ? '' : ' warn') + '"><h4>' +
+      (o.ok ? 'This is the standard' : 'Not this one \u2014 here is why') + '</h4>' +
+      '<dl><dt><span class="tagx ' + (o.ok ? 't-yes' : 't-no') + '">' + esc(o.cls) + '</span></dt>' +
+      '<dd>' + esc(o.f) + '</dd></dl>' +
+      '<div class="framework"><b>Framework.</b> ' + esc(o.fw) + '</div></div>' +
+      (o.ok ? '' : '<p class="tiny" style="margin-top:.8rem">Choose again when you are ready. Your first answer stays on the record.</p>');
+    say(o.ok ? 'Correct. Feedback shown.' : 'Not correct. Feedback shown.');
+  }
+
+  dots.onclick = function (e) {
+    var t = e.target || e.srcElement;
+    if (t.tagName !== 'BUTTON') return;
+    S.scen = Number(t.getAttribute('data-i'));
+    drawScenario();
+    drawDots();
+  };
+
+  drawDots();
+  drawScenario();
+  drawTail();
+});
+
+/* ---------- 4. comparison ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow">Compare</p>' +
+    '<h2>Six dimensions, two practices</h2>' +
+    '<p class="lede">Choose a dimension and read across. The same source material, the same difficult content — what changes is what the writer does with it.</p>' +
+    '<div class="panel">' +
+    '<ul class="dims" id="dims">' + DIMS.map(function (d) {
+      return '<li><button type="button" class="dimbtn" data-id="' + d.id + '" aria-pressed="' +
+        (d.id === S.dim ? 'true' : 'false') + '">' + esc(d.label) + '</button></li>';
+    }).join('') + '</ul>' +
+    '<div id="tbl"></div></div>' +
+    '<div class="actions"><button class="btn" id="next">Continue to the reflection</button></div>', 'compare');
+
+  function draw() {
+    var d = DIMS.filter(function (x) { return x.id === S.dim; })[0];
+    byId('tbl').innerHTML =
+      '<table class="cmp"><caption class="sr-only">' + esc(d.label) + ' in each practice</caption>' +
+      '<thead><tr><th scope="col" class="w">Bearing witness</th><th scope="col" class="c">Consuming suffering</th></tr></thead>' +
+      '<tbody><tr><td>' + esc(d.w) + '</td><td>' + esc(d.c) + '</td></tr></tbody></table>';
+    say(d.label + ' comparison shown.');
+  }
+  draw();
+
+  byId('dims').onclick = function (e) {
+    var t = e.target || e.srcElement;
+    if (!t.getAttribute || !t.getAttribute('data-id')) return;
+    var n = this.querySelectorAll('.dimbtn'), i;
+    for (i = 0; i < n.length; i++) n[i].setAttribute('aria-pressed', 'false');
+    t.setAttribute('aria-pressed', 'true');
+    S.dim = t.getAttribute('data-id');
+    draw();
+  };
+  byId('next').onclick = function () { go(5); };
+});
+
+/* ---------- 5. reflection ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow">Reflect</p>' +
+    '<h2>The reflection, and your opening judgement</h2>' +
+    '<p class="lede">Step 6 of the Signature Experience asks for 300 words on what you chose not to use, and why. Draft it here — the fields below are its three moves.</p>' +
+
+    '<div class="panel">' +
+    '<div class="field"><label class="fl" for="omitted">What I chose not to include</label>' +
+    '<textarea id="omitted" placeholder="Specific quotes, details or identifiers I left out\u2026"></textarea>' +
+    '<p class="count" id="c1">0 words</p></div>' +
+    '<div class="field"><label class="fl" for="why">Why I left it out</label>' +
+    '<textarea id="why" placeholder="Dignity, consent, voyeurism, privacy, analytical focus\u2026"></textarea>' +
+    '<p class="count" id="c2">0 words</p></div>' +
+    '<div class="field"><label class="fl" for="structure">What my analysis points at instead</label>' +
+    '<textarea id="structure" placeholder="The policy, the route, the institution, the constraint\u2026"></textarea>' +
+    '<p class="count" id="c3">0 words</p></div>' +
+    '<p class="tiny" id="total">0 words in total. The deliverable is about 300.</p></div>' +
+
+    '<div class="panel wash"><p class="eyebrow">Back to your opening judgement</p>' +
+    '<h3 style="margin-top:0">You said these would be acceptable:</h3>' +
+    '<div class="revisit" id="rv"></div>' +
+    '<p class="small" style="margin-top:1.2rem">Which would you change now? Select the set you would give today.</p>' +
+    '<fieldset><legend class="sr-only">Revise your judgement</legend>' +
+    '<div class="opts" id="rvopts">' + PREDICT.map(function (o) { return optHTML(o.id, o.t, false); }).join('') + '</div></fieldset>' +
+    '<div class="actions"><button class="btn" id="show">See how the course reads each one</button></div>' +
+    '<div id="rvfb"></div></div>', 'reflect');
+
+  function words(s) { s = s.replace(/^\s+|\s+$/g, ''); return s ? s.split(/\s+/).length : 0; }
+  function tally() {
+    var a = words(byId('omitted').value), b = words(byId('why').value), c = words(byId('structure').value);
+    byId('c1').textContent = a + ' words';
+    byId('c2').textContent = b + ' words';
+    byId('c3').textContent = c + ' words';
+    byId('total').textContent = (a + b + c) + ' words in total. The deliverable is about 300.';
+  }
+  byId('omitted').oninput = tally;
+  byId('why').oninput = tally;
+  byId('structure').oninput = tally;
+
+  byId('rv').innerHTML = PREDICT.map(function (o) {
+    var p = S.predict.indexOf(o.id) > -1;
+    return '<div class="rv ' + (p ? 'picked' : 'notpicked') + '"><span class="st">' +
+      (p ? 'You accepted' : 'Not selected') + '</span>' + esc(o.t) + '</div>';
+  }).join('');
+
+  var rvo = byId('rvopts'), n = rvo.querySelectorAll('.opt'), i;
+  for (i = 0; i < n.length; i++) {
+    if (S.predict.indexOf(n[i].getAttribute('data-id')) > -1) n[i].setAttribute('aria-pressed', 'true');
+  }
+  rvo.onclick = function (e) {
+    var b = closestOpt(e.target || e.srcElement);
+    if (b && !b.disabled) toggleBtn(b);
+  };
+
+  byId('show').onclick = function () {
+    var list = rvo.querySelectorAll('.opt'), j, changed = 0, rows;
+    S.revise = pressed(rvo);
+    for (j = 0; j < list.length; j++) list[j].disabled = true;
+
+    rows = PREDICT.map(function (o) {
+      var v = PREDICT_VERDICT[o.id], tag = VERDICT_TAG[v[0]];
+      return '<dt><span class="tagx ' + tag[0] + '">' + tag[1] + '</span>' + esc(o.t) + '</dt><dd>' + esc(v[1]) + '</dd>';
+    }).join('');
+
+    for (j = 0; j < S.revise.length; j++) if (S.predict.indexOf(S.revise[j]) < 0) changed++;
+    for (j = 0; j < S.predict.length; j++) if (S.revise.indexOf(S.predict[j]) < 0) changed++;
+
+    byId('rvfb').innerHTML = '<div class="fb"><h4>How the course reads each one</h4><dl>' + rows + '</dl></div>' +
+      '<p class="small" style="margin-top:1rem">' +
+      (changed ? 'You changed ' + changed + ' answer' + (changed > 1 ? 's' : '') + ' after working through the module.'
+               : 'You kept your opening judgement unchanged.') + '</p>' +
+      '<div class="actions"><button class="btn" id="next">Continue to your record</button></div>';
+
+    byId('next').onclick = function () {
+      S.reflect.omitted = byId('omitted').value;
+      S.reflect.why = byId('why').value;
+      S.reflect.structure = byId('structure').value;
+      go(6);
+    };
+    say('Verdicts shown.');
+    scrollNear(byId('rvfb'));
+  };
+});
+
+/* ---------- 6. completion record ---------- */
+SCREENS.push(function () {
+  var d = new Date();
+  var dateStr = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var changed = 0, j;
+  for (j = 0; j < S.revise.length; j++) if (S.predict.indexOf(S.revise[j]) < 0) changed++;
+  for (j = 0; j < S.predict.length; j++) if (S.revise.indexOf(S.predict[j]) < 0) changed++;
+
+  render(
+    '<div class="record">' +
+    '<p class="eyebrow">Completion record</p>' +
+    '<h2>Ethics module completed</h2>' +
+    '<hr class="rule">' +
+    '<p style="max-width:62ch;margin:0 0 1rem">You resolved all five decision scenarios and drafted the ethics reflection. ' +
+    'This record is your own account of that work. It is not issued or verified by the university — ' +
+    'if your instructor needs confirmation, the LMS records completion when the module is launched from there.</p>' +
+    '<div class="field" style="max-width:26rem"><label class="fl" for="nm">Your name, for the record</label>' +
+    '<input type="text" id="nm" placeholder="As it appears on your enrolment"></div>' +
+    '<dl>' +
+    '<div><dt>Date completed</dt><dd>' + dateStr + '</dd></div>' +
+    '<div><dt>Scenarios resolved</dt><dd>' + SCENARIOS.length + ' of ' + SCENARIOS.length + '</dd></div>' +
+    '<div><dt>Correct on first attempt</dt><dd>' + firstPassCount() + ' of ' + SCENARIOS.length + '</dd></div>' +
+    '<div><dt>Opening judgements revised</dt><dd>' + changed + '</dd></div>' +
+    '</dl></div>' +
+
+    '<div class="pledge"><span class="lbl">Ethics commitment</span>' +
+    '<p>&ldquo;I will analyze structures of border enforcement and transit risk without sensationalizing trauma, ' +
+    'pathologizing individuals, or soliciting personal distress narratives. I understand that reflecting on what ' +
+    'I choose not to include is part of the work, not an addition to it.&rdquo;</p></div>' +
+
+    '<div class="panel" style="margin-top:1.5rem"><h3 style="margin-top:0">Your reflection draft</h3>' +
+    '<div id="draft"></div>' +
+    '<div class="actions"><button class="btn" id="done">Save and finish</button>' +
+    '<button class="btn ghost" id="print">Print my record and reflection</button></div>' +
+    '<div id="donefb"></div></div>' +
+
+    SUPPORT +
+
+    '<details class="limits"><summary>What this module does not represent</summary><ul>' +
+    LIMITS.map(function (l) { return '<li><strong>' + esc(l[0]) + '</strong> ' + esc(l[1]) + '</li>'; }).join('') +
+    '</ul></details>', 'record');
+
+  var parts = [['What I chose not to include', S.reflect.omitted],
+               ['Why I left it out', S.reflect.why],
+               ['What my analysis points at instead', S.reflect.structure]];
+  var any = false, html = '';
+  for (j = 0; j < parts.length; j++) {
+    if (parts[j][1] && parts[j][1].replace(/^\s+|\s+$/g, '')) {
+      any = true;
+      html += '<dt>' + esc(parts[j][0]) + '</dt><dd>' + esc(parts[j][1]) + '</dd>';
+    }
+  }
+  byId('draft').innerHTML = any ? '<div class="fb"><dl>' + html + '</dl></div>'
+    : '<p class="small">You did not draft the reflection on the previous screen. You can go back to it, or write it elsewhere — it is a required deliverable either way.</p>';
+
+  byId('done').onclick = function () {
+    S.name = byId('nm').value;
+    complete();
+    byId('donefb').innerHTML = '<div class="fb"><p class="small" style="margin:0"><strong>Saved for this session.</strong> ' +
+      'Nothing is transmitted and nothing is stored after you close the tab. Print or copy this page now if you need it for submission.</p></div>';
+    say('Module complete.');
+  };
+  byId('print').onclick = function () { window.print(); };
+});
+
+/* ========================================================== SCORM hook */
+function complete() {
+  try {
+    if (window.parent && window.parent.RMCH_SCORM && window.parent.RMCH_SCORM.finish) {
+      window.parent.RMCH_SCORM.finish();
+    } else if (window.RMCH_SCORM && window.RMCH_SCORM.finish) {
+      window.RMCH_SCORM.finish();
+    }
+  } catch (e) { /* running outside an LMS */ }
+}
+
+go(0);
+}());
+
+</script>
+</body>
+</html>

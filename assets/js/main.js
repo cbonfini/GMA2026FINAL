@@ -58,58 +58,6 @@
     blocks.forEach(function (b) { obs.observe(b); });
   }
 
-  /* ---------- Home page: course progress panel + card badges ---------- */
-  var panel = document.getElementById('progress-panel');
-  if (panel) {
-    var render = function () {
-      var p = readProgress();
-      var done = countDone(p);
-      var pct = Math.round((done / TOTAL_MODULES) * 100);
-      panel.querySelector('.pnum').textContent = done + ' of ' + TOTAL_MODULES + ' modules complete';
-      panel.querySelector('.ppct').textContent = pct + '%';
-      var fill = panel.querySelector('.progress-fill');
-      fill.style.width = pct + '%';
-      var track = panel.querySelector('.progress-track');
-      track.setAttribute('aria-valuenow', String(done));
-      document.querySelectorAll('.mod-card[data-module]').forEach(function (card) {
-        card.classList.toggle('is-done', !!p[card.getAttribute('data-module')]);
-      });
-      var reset = panel.querySelector('.preset');
-      if (reset) reset.hidden = done === 0;
-    };
-    render();
-    var resetBtn = panel.querySelector('.preset');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        if (confirm('Reset your course progress? This clears all completed-module marks on this device.')) {
-          writeProgress({});
-          render();
-        }
-      });
-    }
-  }
-
-  /* ---------- Module page: mark complete ---------- */
-  var completeBtn = document.querySelector('.complete-btn[data-module]');
-  function setCompleteState(btn, done) {
-    btn.setAttribute('aria-pressed', done ? 'true' : 'false');
-    btn.querySelector('.ic').textContent = done ? '✓' : '○';
-    btn.querySelector('.txt').textContent = done ? 'Module completed' : 'Mark module complete';
-  }
-  if (completeBtn) {
-    var mid = completeBtn.getAttribute('data-module');
-    var p0 = readProgress();
-    setCompleteState(completeBtn, !!p0[mid]);
-    completeBtn.addEventListener('click', function () {
-      var p = readProgress();
-      p[mid] = !p[mid];
-      writeProgress(p);
-      setCompleteState(completeBtn, !!p[mid]);
-      var live = document.getElementById('complete-live');
-      if (live) live.textContent = p[mid] ? 'Module marked complete.' : 'Module marked incomplete.';
-    });
-  }
-
   /* ---------- Knowledge check (quiz) ---------- */
   var quizEl = document.querySelector('.quiz[data-quiz]');
   var quizData = document.getElementById('quiz-data');
@@ -208,7 +156,7 @@
       var pass = score / questions.length >= 0.75;
       result.className = 'quiz-result ' + (pass ? 'pass' : 'fail');
       result.textContent = 'You scored ' + score + ' out of ' + questions.length + '. ' +
-        (pass ? 'Nice work — consider marking this module complete.' : 'Review the feedback above and try again.');
+        (pass ? 'Nice work.' : 'Review the feedback above and try again.');
       submit.hidden = true;
       retry.hidden = false;
       retry.focus();

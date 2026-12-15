@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 10-minute comparison of urban sanctuary in Sheffield and Barcelona: five governance lenses, two cities, and the powers a city government does and does not hold.">
+<title>Sheffield and Barcelona: Two Routes to Sanctuary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f0e5;
+  --surface: #fffdf8;
+  --sunk: #ede9de;
+  --ink: #172321;
+  --ink-soft: #465552;
+  --line: #858177;
+  --line-soft: #d5d0c3;
+  --blue: #1F6E99;
+  --blue-soft: #e2ecf2;
+  --terracotta: #a94325;
+  --terracotta-soft: #f3dfd7;
+  --focus: #1c1c1a;
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --max: 1120px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  margin: 0;
+}
+button, input, select, textarea { font: inherit; }
+a { color: var(--blue); }
+
+.sr-only { height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px; clip: rect(0,0,0,0); white-space: nowrap; }
+.skip {
+  background: var(--ink); border-radius: 0 0 .5rem 0; color: var(--surface);
+  left: 0; padding: .85rem 1.25rem; position: absolute; top: -6rem; z-index: 200;
+  text-decoration: none; font-size: .85rem; font-weight: 700;
+}
+.skip:focus { top: 0; }
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: .35rem;
+}
+.hero :focus-visible, .viewbar :focus-visible { outline-color: var(--surface); }
+
+.eyebrow, .section-label, .card-kicker, .kind {
+  font-size: .76rem; font-weight: 700; letter-spacing: .11em; margin: 0; text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- nav */
+.nav { background: var(--paper); border-bottom: 1px solid var(--line-soft); position: sticky; top: 0; z-index: 60; }
+.nav-in { align-items: center; display: flex; gap: 1.4rem; margin: 0 auto; max-width: var(--max); padding: .7rem clamp(1rem, 5vw, 3.5rem); }
+.brand { align-items: center; background: none; border: 0; cursor: pointer; display: flex; gap: .7rem; margin-right: auto; padding: .25rem; text-align: left; }
+.brand .mark { display: block; flex: 0 0 auto; height: 34px; width: auto; }
+.brand b { display: block; font-family: var(--serif); font-size: 1.02rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+.brand span span { color: var(--ink-soft); display: block; font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.nav .link { color: var(--ink); font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-decoration: none; text-transform: uppercase; padding: .8rem .2rem; }
+.nav .link:hover { color: var(--blue); }
+.btn {
+  background: var(--ink); border: 2px solid var(--ink); border-radius: .4rem; color: var(--surface);
+  cursor: pointer; display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .11em;
+  min-height: 44px; padding: .8rem 1.3rem; text-decoration: none; text-transform: uppercase;
+}
+.btn:hover { background: #000; border-color: #000; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--sunk); color: var(--ink); }
+/* disabled states last: they must win over .ghost, which has equal specificity */
+.btn[disabled] { background: #7d7a72; border-color: #7d7a72; color: var(--surface); cursor: not-allowed; }
+.btn[disabled]:hover { background: #7d7a72; border-color: #7d7a72; }
+.btn.ghost[disabled] { background: transparent; border-color: #B4B0A6; color: #6E6B63; cursor: not-allowed; }
+.btn.ghost[disabled]:hover { background: transparent; border-color: #B4B0A6; color: #6E6B63; }
+.btn.lg { font-size: .8rem; padding: .95rem 1.7rem; }
+.hero .btn { background: var(--surface); border-color: var(--surface); color: var(--ink); }
+.hero .btn:hover { background: var(--paper); border-color: var(--paper); }
+.hero .btn.ghost { background: transparent; color: var(--surface); }
+.hero .btn.ghost:hover { background: rgba(255,255,255,.16); color: var(--surface); }
+
+/* ---------------------------------------------------------------- hero */
+.hero {
+  background: linear-gradient(100deg, var(--blue) 0 49.8%, var(--terracotta) 50.2% 100%);
+  color: #fff; overflow: hidden; position: relative;
+}
+.hero::after {
+  background: rgba(255,255,255,.16); content: ""; height: 130%; left: 50%;
+  position: absolute; top: -15%; transform: rotate(9deg); width: 1px;
+}
+.hero-inner, .page-shell { margin: 0 auto; max-width: var(--max); padding-left: clamp(1rem, 5vw, 3.5rem); padding-right: clamp(1rem, 5vw, 3.5rem); }
+.hero-inner { padding-bottom: clamp(3.5rem, 8vw, 6rem); padding-top: 2rem; position: relative; z-index: 1; }
+.hero-cities { align-items: center; display: grid; font-size: clamp(1rem, 2.5vw, 1.55rem); font-weight: 700; gap: 1rem; grid-template-columns: 1fr auto 1fr; margin-top: clamp(3rem, 8vw, 6rem); }
+.hero-cities span:last-child { text-align: right; }
+.hero-route { font-size: 1.8em; }
+h1 {
+  font-family: var(--serif); font-size: clamp(2.7rem, 7.4vw, 6.2rem); font-weight: 500;
+  letter-spacing: -.045em; line-height: .95; margin: clamp(2.2rem, 6vw, 4.2rem) 0 1.5rem; max-width: 920px;
+}
+.hero-lead { font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.55; margin: 0; max-width: 670px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.2rem; }
+.meta-row { border-top: 1px solid rgba(255,255,255,.35); display: flex; flex-wrap: wrap; gap: 1.8rem; margin-top: 2.4rem; padding-top: 1.2rem; }
+.meta-row div { font-size: .66rem; font-weight: 700; letter-spacing: .11em; opacity: .85; text-transform: uppercase; }
+.meta-row b { display: block; font-size: .95rem; letter-spacing: 0; opacity: 1; text-transform: none; }
+
+/* ---------------------------------------------------------------- sections */
+.page-shell { padding-bottom: 4rem; }
+section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+section + section { border-top: 1px solid var(--line-soft); }
+h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.05; margin: 0; }
+h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; margin: .25rem 0 0; }
+.section-label { color: var(--terracotta); margin-bottom: .8rem; }
+.intro { display: grid; gap: clamp(1.5rem, 5vw, 5rem); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.intro-copy { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.7; }
+.intro-copy p:first-child { color: var(--ink); font-size: 1.2rem; margin-top: 0; }
+.pull { border-left: 4px solid var(--terracotta); margin: 1.8rem 0 0; padding: .2rem 0 .2rem 1.25rem; }
+.pull p { color: var(--ink); font-size: 1.05rem; line-height: 1.55; margin: 0; }
+.pull cite { color: var(--ink-soft); display: block; font-size: .68rem; font-style: normal; font-weight: 700; letter-spacing: .11em; margin-top: .7rem; text-transform: uppercase; }
+
+.obj-list { display: grid; gap: 2rem 2.8rem; grid-template-columns: 1fr 1fr; margin-top: 2.4rem; }
+.obj { display: grid; gap: 1rem; grid-template-columns: auto 1fr; }
+.obj .n { color: var(--blue); font-family: var(--serif); font-size: 1.6rem; line-height: 1; }
+.obj h4 { font-size: 1rem; font-weight: 700; margin: 0 0 .3rem; }
+.obj p { color: var(--ink-soft); font-size: .93rem; line-height: 1.6; margin: 0; }
+
+.models { display: grid; gap: 1.5rem; grid-template-columns: 1fr 1fr; margin-top: 2.4rem; }
+.model { border-top: .5rem solid var(--blue); padding-top: 1rem; }
+.model.b { border-top-color: var(--terracotta); }
+.model h4 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; margin: 0 0 .5rem; }
+.model p { color: var(--ink-soft); line-height: 1.6; margin: 0 0 .8rem; }
+.model ul { color: var(--ink-soft); font-size: .92rem; list-style: none; margin: 0; padding: 0; }
+.model li { padding: .18rem 0 .18rem 1.1rem; position: relative; }
+.model li::before { background: var(--blue); border-radius: 2px; content: ""; height: 7px; left: 0; position: absolute; top: .68rem; width: 7px; }
+.model.b li::before { background: var(--terracotta); }
+
+.figs { display: grid; gap: 1.6rem; grid-template-columns: repeat(4, 1fr); margin-top: 2.4rem; }
+.fig { border-top: 4px solid var(--blue); padding-top: 1rem; }
+.fig:nth-child(2) { border-top-color: var(--terracotta); }
+.fig:nth-child(3) { border-top-color: var(--blue); }
+.fig:nth-child(4) { border-top-color: var(--terracotta); }
+.fig b { display: block; font-family: var(--serif); font-size: 2.2rem; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+.fig span { color: var(--ink-soft); display: block; font-size: .88rem; line-height: 1.5; margin-top: .6rem; }
+.fig small { color: var(--ink-soft); display: block; font-size: .64rem; font-weight: 700; letter-spacing: .11em; margin-top: .7rem; text-transform: uppercase; }
+
+.sub-label { color: var(--blue); font-size: .7rem; font-weight: 700; letter-spacing: .13em; margin: 0 0 .6rem; text-transform: uppercase; }
+.sub-rule { border: 0; border-top: 1px solid var(--line-soft); margin: 0 0 1.5rem; }
+.note { color: var(--ink-soft); line-height: 1.65; margin: 1rem 0 1.6rem; max-width: 70ch; }
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, 1fr); }
+.card-d { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 1rem; display: flex; flex-direction: column; padding: 1.5rem; }
+.card-d .kind { color: var(--terracotta); margin-bottom: .5rem; }
+.card-d h4 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; margin: 0 0 .6rem; }
+.card-d p { color: var(--ink-soft); font-size: .9rem; line-height: 1.6; margin: 0 0 1.4rem; }
+.card-d .foot { border-top: 1px solid var(--line-soft); margin-top: auto; padding-top: 1rem; }
+.card-d .foot a { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .11em; min-height: 44px; padding: .8rem 0; text-transform: uppercase; }
+
+.close { padding: clamp(4rem, 9vw, 7rem) 0; text-align: center; }
+.close h2 { margin: 0 auto; max-width: 18ch; }
+.close p { color: var(--ink-soft); line-height: 1.7; margin: 1.4rem auto 2rem; max-width: 60ch; }
+.limits li { color: var(--ink-soft); line-height: 1.6; margin-bottom: .8rem; }
+.limits b, .limits strong { color: var(--ink); }
+.sources { color: var(--ink-soft); font-size: .82rem; line-height: 1.55; margin: 1.5rem .25rem 0; }
+.sources strong { color: var(--ink); }
+
+footer { background: var(--ink); color: #cfd6d4; padding: 3.5rem 0 1.8rem; }
+footer .page-shell { padding-bottom: 0; }
+footer a { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+footer b { color: #fff; }
+.foot-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1.6fr; }
+.lockup { display: block; height: 54px; width: auto; max-width: 100%; }
+.foot-bar { border-top: 1px solid #3d4b48; color: #a8b2b0; display: flex; flex-wrap: wrap; font-size: .74rem; gap: 1rem; justify-content: space-between; margin-top: 2.2rem; padding-top: 1.1rem; }
+
+/* ---------------------------------------------------------------- views */
+#view-home, #view-activity, #view-teachers { display: none; }
+#view-home.on, #view-activity.on, #view-teachers.on { display: block; }
+.viewbar { background: var(--ink); color: #fff; padding: .7rem 0; }
+.viewbar .page-shell { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; padding-bottom: 0; }
+.viewbar b { font-size: .72rem; letter-spacing: .11em; margin-right: auto; text-transform: uppercase; }
+.viewbar button { background: none; border: 2px solid #fff; border-radius: .4rem; color: #fff; cursor: pointer; font-size: .68rem; font-weight: 700; letter-spacing: .11em; min-height: 44px; padding: .6rem 1rem; text-transform: uppercase; }
+.viewbar button:hover { background: #fff; color: var(--ink); }
+
+/* ---------------------------------------------------------------- teachers */
+.tzone table { border-collapse: collapse; font-size: .88rem; margin-top: 1.4rem; width: 100%; }
+.tzone th { background: var(--ink); color: #fff; font-size: .64rem; letter-spacing: .11em; padding: .6rem .8rem; text-align: left; text-transform: uppercase; }
+.tzone td { border-bottom: 1px solid var(--line-soft); padding: .7rem .8rem; vertical-align: top; }
+.tzone pre { background: #1f2b29; border-radius: .6rem; color: #e9efed; font-size: .78rem; line-height: 1.6; margin: .8rem 0 0; overflow: auto; padding: 1rem 1.1rem; }
+.copy { background: none; border: 2px solid var(--ink); border-radius: .4rem; color: var(--ink); cursor: pointer; font-size: .68rem; font-weight: 700; letter-spacing: .11em; margin-top: .7rem; min-height: 44px; padding: .6rem 1rem; text-transform: uppercase; }
+.copy:hover { background: var(--ink); color: #fff; }
+.grid2 { display: grid; gap: 1.25rem; grid-template-columns: 1fr 1fr; margin-top: 1.6rem; }
+.box { background: var(--surface); border: 1px solid var(--line-soft); border-radius: .8rem; padding: 1.2rem; }
+.box h4 { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; margin: 0 0 .4rem; }
+.box p { color: var(--ink-soft); font-size: .88rem; line-height: 1.6; margin: 0; }
+.pill { border-radius: 999px; color: #fff; display: inline-block; font-size: .6rem; font-weight: 700; letter-spacing: .09em; padding: .25rem .6rem; text-transform: uppercase; }
+.pill.t { background: var(--blue); }
+.pill.o { background: var(--terracotta); }
+
+/* ================================================================ activity */
+#act { padding: clamp(1.5rem, 4vw, 3rem) 0 4rem; }
+#act .shell { margin: 0 auto; max-width: 980px; padding: 0 clamp(1rem, 5vw, 3.5rem); }
+#act .masthead { align-items: center; border-bottom: 1px solid var(--line-soft); display: flex; gap: .7rem; margin-bottom: 1.4rem; padding-bottom: .9rem; }
+#act .masthead .mark { display: block; flex: 0 0 auto; height: 38px; width: auto; }
+#act .masthead b { color: var(--blue); display: block; font-family: var(--serif); font-size: 1rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
+#act .masthead span span { color: var(--ink-soft); display: block; font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+#act .progress { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 1.8rem; padding: 0; }
+#act .progress li {
+  align-items: center; background: var(--surface); border: 2px solid var(--line); border-radius: 999px;
+  color: var(--ink-soft); display: inline-flex; font-size: .68rem; font-weight: 700; gap: .4rem;
+  letter-spacing: .09em; min-height: 32px; padding: .3rem .85rem; text-transform: uppercase;
+}
+#act .progress li.done { border-color: var(--blue); color: var(--blue); }
+#act .progress li.done::before {
+  align-items: center; background: var(--blue); border-radius: 50%; color: #fff; content: "\2713";
+  display: inline-flex; font-size: .68rem; height: 17px; justify-content: center; width: 17px;
+}
+#act .progress li[aria-current="step"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+
+#act h2 { margin-bottom: .6rem; }
+#act .lede { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.7; margin: 0 0 1.6rem; max-width: 66ch; }
+#act .small { color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+#act .tiny { color: var(--ink-soft); font-size: .8rem; }
+#act .panel {
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 4rem rgba(23,35,33,.08); margin-bottom: 1.5rem; padding: clamp(1.2rem, 4vw, 2.4rem);
+}
+#act .panel.sunk { background: var(--sunk); box-shadow: none; }
+#act .actions { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+
+#act fieldset { border: 0; margin: 0 0 .5rem; padding: 0; }
+#act legend { padding: 0; }
+#act .opts { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1rem; }
+#act .opt {
+  align-items: flex-start; background: var(--surface); border: 2px solid var(--line); border-left: 8px solid var(--blue);
+  border-radius: 0; cursor: pointer; display: flex; font-size: .95rem; gap: .7rem; line-height: 1.5;
+  min-height: 56px; padding: .9rem 1rem; text-align: left; width: 100%;
+}
+#act .opt:nth-child(even) { border-left-color: var(--terracotta); }
+#act .opt:hover { background: var(--sunk); border-color: var(--ink); }
+#act .opt[aria-pressed="true"] { background: var(--sunk); border-color: var(--ink); border-width: 3px; border-left-width: 11px; }
+#act .opt .mark {
+  align-items: center; background: var(--surface); border: 2px solid var(--ink); border-radius: 3px; color: #fff;
+  display: flex; flex: 0 0 22px; height: 22px; justify-content: center; margin-top: .1rem; font-size: .75rem; font-weight: 700;
+}
+#act .opt.radio .mark { border-radius: 50%; }
+#act .opt[aria-pressed="true"] .mark { background: var(--ink); }
+#act .opt[aria-pressed="true"] .mark::after { content: "\2713"; }
+#act .opt[disabled] { cursor: default; opacity: 1; }
+#act .opt.is-key { border-left-color: var(--blue); }
+#act .opt.is-note { border-left-color: var(--terracotta); }
+
+#act .fb { background: var(--sunk); border-left: 8px solid var(--blue); margin-top: 1.4rem; padding: 1.1rem 1.3rem; }
+#act .fb h4 { font-family: var(--font); font-size: .7rem; font-weight: 700; letter-spacing: .11em; margin: 0 0 .7rem; text-transform: uppercase; }
+#act .fb dl { margin: 0; }
+#act .fb dt { font-size: .95rem; font-weight: 700; margin-top: .9rem; }
+#act .fb dt:first-of-type { margin-top: 0; }
+#act .fb dd { color: var(--ink-soft); font-size: .92rem; line-height: 1.6; margin: .3rem 0 0; }
+#act .tagx {
+  border-radius: 3px; color: #fff; display: inline-block; font-size: .6rem; font-weight: 700;
+  letter-spacing: .09em; margin-right: .5rem; padding: .2rem .5rem; text-transform: uppercase; vertical-align: .12em;
+}
+#act .t-yes { background: var(--blue); }
+#act .t-part { background: #7a5400; }
+#act .t-no { background: var(--terracotta); }
+#act .t-ctx { background: #1f5f77; }
+#act .takeaway { background: var(--terracotta-soft); border-left: 8px solid var(--terracotta); margin-top: 1.4rem; padding: 1.1rem 1.3rem; }
+#act .takeaway p { margin: 0; }
+
+#act .lens-head { align-items: end; display: flex; gap: 2rem; justify-content: space-between; }
+#act .lens-output { display: flex; flex-direction: column; font-size: 1.2rem; font-weight: 700; min-width: max-content; }
+#act .lens-output span { color: var(--ink-soft); font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+#act .slider-instructions { color: var(--ink-soft); line-height: 1.6; margin: 1.4rem 0 0; }
+#act .slider-wrap { margin: 1rem 0 2.2rem; }
+#act .lens-slider { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; display: block; height: 44px; margin: 0; width: 100%; }
+#act .lens-slider::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--blue) 0 50%, var(--terracotta) 50% 100%); border: 1px solid var(--ink); border-radius: 999px; height: .6rem; }
+#act .lens-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; background: var(--surface); border: 4px solid var(--ink); border-radius: 50%; box-shadow: 0 0 0 3px var(--surface); height: 2rem; margin-top: -.75rem; width: 2rem; }
+#act .lens-slider::-moz-range-track { background: linear-gradient(90deg, var(--blue) 0 50%, var(--terracotta) 50% 100%); border: 1px solid var(--ink); border-radius: 999px; height: .6rem; }
+#act .lens-slider::-moz-range-thumb { background: var(--surface); border: 4px solid var(--ink); border-radius: 50%; box-shadow: 0 0 0 3px var(--surface); height: 2rem; width: 2rem; }
+#act .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#act .steps button { align-items: center; appearance: none; background: transparent; border: 0; color: var(--ink-soft); cursor: pointer; display: flex; flex-direction: column; font-size: .82rem; gap: .35rem; justify-content: flex-start; min-height: 44px; padding: .2rem; text-align: center; }
+#act .steps i { background: var(--line); border: 1px solid var(--surface); border-radius: 50%; height: .55rem; width: .55rem; }
+#act .steps button[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+#act .steps button[aria-pressed="true"] i { background: var(--ink); }
+#act .city-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#act .city-card { border: 1px solid var(--line-soft); border-radius: 1rem; overflow: hidden; padding: 1.6rem; }
+#act .city-card.sheffield { border-top: .5rem solid var(--blue); }
+#act .city-card.barcelona { border-top: .5rem solid var(--terracotta); }
+#act .card-header { align-items: center; display: flex; gap: 1rem; justify-content: space-between; }
+#act .card-header h3 { font-size: 2rem; }
+#act .era { background: var(--sunk); border-radius: 999px; font-size: .8rem; font-weight: 700; padding: .4rem .7rem; text-align: center; }
+#act dl.facts { display: grid; gap: 1rem; margin: 1.5rem 0 0; }
+#act dl.facts > div { border-top: 1px solid var(--line-soft); padding-top: 1rem; }
+#act dl.facts dt { font-size: .76rem; font-weight: 700; letter-spacing: .09em; margin-bottom: .35rem; text-transform: uppercase; }
+#act dl.facts dd { color: var(--ink-soft); line-height: 1.55; margin: 0; }
+#act .hinge { background: var(--sunk); border-radius: .8rem; display: grid; gap: 1rem; grid-template-columns: minmax(9rem,.35fr) 1fr; margin-top: 1.25rem; padding: 1.25rem; }
+#act .hinge p { color: var(--terracotta); font-size: .76rem; font-weight: 700; letter-spacing: .09em; margin: 0; text-transform: uppercase; }
+#act .hinge strong { line-height: 1.5; }
+
+#act .revisit { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1rem; }
+#act .rv { background: var(--surface); border: 2px solid var(--line-soft); border-left: 8px solid var(--line); font-size: .88rem; padding: .7rem .9rem; }
+#act .rv .st { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .1em; margin-bottom: .2rem; text-transform: uppercase; }
+#act .rv.picked { border-color: var(--ink); border-left-color: var(--blue); }
+#act .rv.picked .st { color: var(--blue); }
+#act .rv.notpicked .st { color: var(--ink-soft); }
+#act .field { margin-bottom: 1.2rem; max-width: 640px; }
+#act label.fl { color: var(--ink-soft); display: block; font-size: .7rem; font-weight: 700; letter-spacing: .1em; margin: 0 0 .4rem; text-transform: uppercase; }
+#act textarea, #act select, #act input[type=text] {
+  background: var(--surface); border: 2px solid var(--line); border-radius: .4rem; color: var(--ink);
+  font-size: .95rem; min-height: 44px; padding: .6rem .7rem; width: 100%;
+}
+#act textarea { min-height: 92px; resize: vertical; }
+#act .final { background: var(--sunk); border-left: 8px solid var(--blue); padding: clamp(1.4rem, 4vw, 2.4rem); }
+#act .final h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+#act .profile { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+#act .profile li { border-radius: 999px; color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .08em; padding: .45rem .9rem; text-transform: uppercase; }
+#act details.limits { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 1rem; padding: 1.1rem 1.4rem; }
+#act details.limits summary { color: var(--blue); cursor: pointer; font-weight: 700; min-height: 44px; padding: .7rem 0; }
+#act details.limits ul { margin: 0; padding-left: 1.2rem; }
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width: 900px) {
+  .intro, .obj-list, .models, .cards, .grid2, .foot-grid { grid-template-columns: 1fr; }
+  .figs { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  #act .lens-head { align-items: flex-start; flex-direction: column; gap: 1rem; }
+  #act .city-grid, #act .hinge { grid-template-columns: 1fr; }
+  .nav .link { display: none; }
+}
+@media (max-width: 560px) {
+  .figs { grid-template-columns: 1fr; }
+  #act .steps button { font-size: .72rem; overflow-wrap: anywhere; }
+  #act .card-header { align-items: flex-start; flex-direction: column; }
+  #act .panel { border-left: 0; border-radius: 0; border-right: 0; margin-left: -1rem; margin-right: -1rem; }
+}
+@media (forced-colors: active) {
+  #act .lens-slider::-webkit-slider-runnable-track, #act .lens-slider::-moz-range-track { background: Canvas; border-color: CanvasText; }
+  #act .lens-slider::-webkit-slider-thumb, #act .lens-slider::-moz-range-thumb { background: Highlight; border-color: CanvasText; }
+  #act .opt[aria-pressed="true"], #act .progress li[aria-current="step"], #act .steps button[aria-pressed="true"] { outline: 3px solid CanvasText; }
+  .hero { background: Canvas; color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+@media print {
+  .nav, .viewbar, .hero, .actions, .skip { display: none !important; }
+  #act .panel { box-shadow: none; break-inside: avoid; }
+  body { background: #fff; }
+}
+
+/* ---------------------------------------------------------------- teachers gate */
+.gate-zone { max-width: 62ch; }
+form.gate { margin-top: 1.6rem; max-width: 26rem; }
+form.gate .fl {
+  color: var(--ink-soft); display: block; font-size: .7rem; font-weight: 700;
+  letter-spacing: .1em; margin: 0 0 .4rem; text-transform: uppercase;
+}
+form.gate input[type=password] {
+  background: var(--surface); border: 2px solid var(--line); border-radius: .4rem;
+  color: var(--ink); display: block; font-size: 1rem; margin-bottom: .9rem;
+  min-height: 44px; padding: .6rem .7rem; width: 100%;
+}
+form.gate input[aria-invalid="true"] { border-color: var(--terracotta); border-width: 3px; }
+.gate-err { color: var(--terracotta); font-size: .9rem; font-weight: 700; margin: .8rem 0 0; min-height: 1.2em; }
+.gate-err:empty { margin: 0; }
+#gate-hint { margin: .6rem 0 0; }
+#teachers-content[hidden] { display: none; }
+
+</style>
+<script src="../../../../assets/js/gate.js"></script>
+</head>
+<body><div id="act">
+  <div class="shell">
+    <div class="masthead"><img class="mark" src="data:image/png;base64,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" alt="Refugees &amp; Migrants in Our Common Home"><span><b>Refugees &amp; Migrants in Our Common Home</b><span>Two routes to sanctuary</span></span></div>
+    <nav aria-label="Progress">
+      <ol class="progress" id="prog">
+        <li>Prediction</li>
+        <li>Comparison</li>
+        <li>Reflection</li>
+      </ol>
+    </nav>
+    <main id="stage" tabindex="-1"></main>
+    <p class="sr-only" role="status" aria-live="polite" id="live"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ========================================================== state */
+var S = {
+  step: 0,
+  predict: [],
+  revise: [],
+  lens: 0,
+  seen: [true, false, false, false, false],
+  interp: { diff: '', diffText: '', shared: '', sharedText: '' },
+  carry: { caseName: '', note: '' }
+};
+
+/* ========================================================== content tables */
+
+var PREDICT = [
+  { id: 'register',   t: 'Register them as a resident of the city' },
+  { id: 'id',         t: 'Issue a municipal identity card' },
+  { id: 'work',       t: 'Grant the legal right to work' },
+  { id: 'firewall',   t: 'Refuse to share data with immigration enforcement' },
+  { id: 'services',   t: 'Provide housing, health and social support' },
+  { id: 'regularize', t: 'Regularize their immigration status' },
+  { id: 'detention',  t: 'Close an immigration detention center' },
+  { id: 'none',       t: 'None of these — sanctuary is a symbolic label' }
+];
+
+/* verdict, then what the two cases actually show */
+var PREDICT_VERDICT = {
+  register: ['yes', 'Barcelona\u2019s most consequential tool. Municipal registration on the padr\u00f3n was kept open regardless of immigration status, which opened access to city services and — just as importantly — built the documentary record of residence that a later regularization claim depends on. A register is an administrative act, and administration was the thing the city genuinely controlled.'],
+  id: ['ctx', 'Contested rather than simply possible. Barcelona promoted a municipal ID, but a card is only worth what the institutions asked to read it will accept. Recognition beyond the city\u2019s own services depends on tiers of government the city does not command, which is why the ID sits closer to the symbolic end of the toolkit than the padr\u00f3n does.'],
+  work: ['no', 'Work and residence permits are national competence in both the UK and Spain. Barcelona could write favourable social-rootedness reports that fed a national process, and that mattered — but writing evidence for someone else\u2019s decision is not the same as granting the right.'],
+  firewall: ['part', 'Possible in principle, and the sharpest test of what a council will spend. Sheffield activists demanded non-cooperation; the council declined, and some municipal services continued to cooperate with immigration reporting. The tool existed. The willingness did not.'],
+  services: ['yes', 'The clearest area of municipal competence, and where both cities did real work — Barcelona through the Nausica program, housing support and targeted labour schemes. The caution is coverage: programs reached some residents and not others, and a saturated housing market limited what any of it could deliver.'],
+  regularize: ['no', 'A national decision throughout. What the city could do was assemble the evidence and then wait. By 2019 more than 120 street vendors had regularized their status and around 50 had steady work — a real outcome, produced by a national process the city had fed rather than by a power the city held.'],
+  detention: ['no', 'Barcelona tried, with the Zona Franca detention center, and could not. The detention estate belongs to the state, and the attempt is a useful marker of exactly where municipal authority stops.'],
+  none: ['no', 'This is the assumption the comparison is built to test. Treating sanctuary as purely symbolic misses what Barcelona actually did with registration and legal pathways — and it lets Sheffield off lightly, because the argument there is not that welcome was symbolic but that a symbolic welcome absorbed pressure for anything more.']
+};
+
+var VERDICT_TAG = {
+  yes:  ['t-yes',  'Within municipal reach'],
+  part: ['t-part', 'Possible, not exercised'],
+  no:   ['t-no',   'Held by the state'],
+  ctx:  ['t-ctx',  'Contested']
+};
+
+var LENSES = [
+  {
+    name: 'Origin', shortName: 'Origin',
+    sheffield: {
+      era: '2005\u20132007',
+      core: 'A faith-rooted grassroots movement built a \u2018culture of welcome\u2019; the council adopted the City of Sanctuary identity.',
+      practice: 'City of Sanctuary Sheffield began in 2005. Sheffield City Council formally declared the city a City of Sanctuary in 2007.',
+      pressure: 'Radical demands for work rights and non-cooperation were redirected into low-power municipal forums.'
+    },
+    barcelona: {
+      era: '2015 onward',
+      core: 'A social-movement government made \u2018City of Refuge\u2019 part of a broader claim to urban citizenship.',
+      practice: 'Barcelona en Com\u00fa took office in 2015 amid strong civil-society mobilisation and launched the City of Refuge initiative.',
+      pressure: 'Migrant street vendors contested the gap between the city\u2019s welcome narrative and policing on the street.'
+    },
+    hinge: 'Both began with civil-society mobilisation; they differed in how far that mobilisation entered municipal power.'
+  },
+  {
+    name: 'Membership', shortName: 'Who belongs',
+    sheffield: {
+      era: 'Status-centered',
+      core: 'Municipal sanctuary was framed mainly around welcome and support for legally recognized refugees.',
+      practice: 'The council linked its commitment to national refugee-resettlement priorities.',
+      pressure: 'Precarious-status and undocumented residents remained exposed to everyday bordering and immigration enforcement.'
+    },
+    barcelona: {
+      era: 'Residence-centered',
+      core: '\u2018Resident citizenship\u2019 and \u2018full citizenship\u2019 framed belonging through residence and participation, not only legal status.',
+      practice: 'Inclusive municipal registration opened access to services and created evidence for future regularization.',
+      pressure: 'National control of residence and work permits still set the outer boundary of membership.'
+    },
+    hinge: 'The key divide is who counts: recognized legal category in Sheffield versus residence and need in Barcelona.'
+  },
+  {
+    name: 'Municipal tools', shortName: 'Tools',
+    sheffield: {
+      era: 'Welcome + support',
+      core: 'The model centered on public identity, friendship, myth-busting and NGO-led support.',
+      practice: 'Signs, badges and a citywide welcome narrative were paired with council-funded projects from 2016.',
+      pressure: 'A proposed shift toward a concrete firewall or non-cooperation policy produced no evidenced change in practice.'
+    },
+    barcelona: {
+      era: 'Administrative + material',
+      core: 'The city paired sanctuary language with registration, legal pathways, housing support and targeted labour programs.',
+      practice: 'Tools included the padr\u00f3n, favourable social-rootedness reports, Nausica support and a vendor-run cooperative.',
+      pressure: 'Coverage remained partial; legal work and long-term housing depended on systems the city did not control.'
+    },
+    hinge: 'Sheffield mobilized a welcoming identity; Barcelona added administrative and material instruments to that symbolic layer.'
+  },
+  {
+    name: 'Relation to the state', shortName: 'State power',
+    sheffield: {
+      era: 'Accommodation',
+      core: 'The council avoided open divergence from the Home Office and prioritised duties delegated by central government.',
+      practice: 'Some municipal services cooperated with immigration reporting; the council rejected activists\u2019 non-cooperation demand.',
+      pressure: 'Sanctuary could soften conflict while helping implement the national migration regime.'
+    },
+    barcelona: {
+      era: 'Strategic contestation',
+      core: 'The city publicly challenged Spanish and EU authorities and asserted municipal authority over reception and rights.',
+      practice: 'It demanded funds and coordination, promoted a municipal ID and attempted to close the Zona Franca detention center.',
+      pressure: 'Higher tiers retained legal competence and could block or reverse local initiatives.'
+    },
+    hinge: 'Sheffield largely accommodated national authority; Barcelona contested it — yet neither escaped multilevel constraint.'
+  },
+  {
+    name: 'Core limits', shortName: 'Limits',
+    sheffield: {
+      era: 'Symbolic gap',
+      core: 'A \u2018culture of welcome\u2019 coexisted with austerity, risk-averse services and the UK hostile environment.',
+      practice: 'The sanctuary label remained broad enough to absorb dissent without structural change.',
+      pressure: 'The council\u2019s promise of welcome did not create a protected space from immigration enforcement.'
+    },
+    barcelona: {
+      era: 'Partial gains',
+      core: 'Material inclusion coexisted with policing of informal work, a saturated housing market and national permit controls.',
+      practice: 'By 2019, more than 120 vendors had regularized status and about 50 had steady work, but programs reached only some.',
+      pressure: 'Urban sanctuary remained a partial, precarious achievement rather than an alternative migration regime.'
+    },
+    hinge: 'Both reveal the same fault line: expansive municipal narratives meet limited control over status, policing, housing and resources.'
+  }
+];
+
+var DIFF_STARTERS = [
+  'what belonging is based on',
+  'which tools each city reached for',
+  'how each city related to national authority',
+  'how far each was willing to go',
+  'something else I noticed'
+];
+
+var SHARED_STARTERS = [
+  'both depend on powers they do not hold',
+  'both started with civil-society mobilisation',
+  'both leave a gap between narrative and delivery',
+  'both are constrained by housing and money',
+  'both still call it sanctuary'
+];
+
+var LIMITS = [
+  ['Two cities are not urban sanctuary.', 'Sheffield and Barcelona are drawn from two specific studies in two different national systems. Other cities have taken routes that neither case represents.'],
+  ['The five lenses are analytical, not chronological.', 'They are ways of cutting the same period, not stages a city passes through. Municipal practice also changes year to year, and both cases are snapshots.'],
+  ['Municipal competence varies by country.', 'What Barcelona could do with the padr\u00f3n rests on Spanish administrative law. A UK council has no equivalent instrument, so the comparison is not a menu of options any city could pick from.'],
+  ['Neither city is a verdict.', 'Sheffield is not a failure and Barcelona is not a model. Both are municipalities working at the edge of their powers, and the readings here come from scholars who disagree with each other.']
+];
+
+/* ========================================================== helpers */
+var stage = document.getElementById('stage');
+
+function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+function say(msg) {
+  var live = document.getElementById('live');
+  if (live) live.textContent = msg;
+}
+
+function byId(id) { return document.getElementById(id); }
+
+function optHTML(id, text, radio) {
+  return '<button type="button" class="opt' + (radio ? ' radio' : '') + '" data-id="' + esc(id) + '" aria-pressed="false">' +
+    '<span class="mark" aria-hidden="true"></span><span>' + esc(text) + '</span></button>';
+}
+
+function toggleBtn(btn) {
+  btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+}
+
+function pressed(container) {
+  var out = [], nodes = container.querySelectorAll('.opt[aria-pressed="true"]'), i;
+  for (i = 0; i < nodes.length; i++) out.push(nodes[i].getAttribute('data-id'));
+  return out;
+}
+
+function closestOpt(node) {
+  while (node && node !== document) {
+    if (node.className && String(node.className).indexOf('opt') > -1 && node.tagName === 'BUTTON') return node;
+    node = node.parentNode;
+  }
+  return null;
+}
+
+function scrollNear(node) {
+  if (!node || !node.scrollIntoView) return;
+  try { node.scrollIntoView({ block: 'nearest' }); } catch (e) { node.scrollIntoView(); }
+}
+
+function setProgress(key) {
+  var order = ['predict', 'compare', 'reflect'];
+  var idx = order.indexOf(key);
+  var items = document.querySelectorAll('#prog li');
+  var i, li;
+  for (i = 0; i < items.length; i++) {
+    li = items[i];
+    li.className = '';
+    li.removeAttribute('aria-current');
+    if (!li.getAttribute('data-base')) li.setAttribute('data-base', li.firstChild.nodeValue);
+    var base = li.getAttribute('data-base');
+    if (idx > -1 && i < idx) {
+      li.className = 'done';
+      li.setAttribute('aria-label', base + ', completed');
+    } else if (idx > -1 && i === idx) {
+      li.setAttribute('aria-current', 'step');
+      li.setAttribute('aria-label', base + ', current step');
+    } else {
+      li.setAttribute('aria-label', base + ', upcoming');
+    }
+  }
+}
+
+function render(html, progKey) {
+  stage.innerHTML = '';
+  stage.appendChild(el('<div>' + html + '</div>'));
+  setProgress(progKey);
+  stage.focus();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function go(i) { S.step = i; SCREENS[i](); }
+
+/* ========================================================== screens */
+var SCREENS = [];
+
+/* ---------- 0. intro ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow section-label">Urban sanctuary</p>' +
+    '<h2>Two cities. Two routes to sanctuary.</h2>' +
+    '<p class="lede">Sheffield and Barcelona both claimed the language of welcome. This activity asks what changed when that language entered local government — and what neither city could change, however it was governed.</p>' +
+    '<div class="panel"><h3 style="margin-top:0">How this works</h3>' +
+    '<p class="small">You will make one prediction, work through five governance lenses across the two cities, and then be shown your own prediction again alongside what the two cases suggest. Nothing is scored, and there is no answer key for the written parts.</p>' +
+    '<p class="tiny" style="margin:.8rem 0 0">About 10 minutes. Your responses stay in this browser for this session only.</p>' +
+    '<div class="actions"><button class="btn" id="go">Begin</button></div></div>', '');
+  byId('go').onclick = function () { go(1); };
+});
+
+/* ---------- 1. prediction ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow section-label">Before you begin</p>' +
+    '<h2>What can a city actually do?</h2>' +
+    '<p class="lede">A resident of your city has no secure immigration status. Which of these do you think a city government is able to do for them? Select all you think apply. You will not be told whether you are right yet — the activity returns to this at the end.</p>' +
+    '<div class="panel">' +
+    '<fieldset><legend class="sr-only">What a city government can do for a resident without secure immigration status</legend>' +
+    '<div class="opts" id="opts">' + PREDICT.map(function (o) { return optHTML(o.id, o.t, false); }).join('') + '</div></fieldset>' +
+    '<div class="actions"><button class="btn" id="next" disabled>Continue</button>' +
+    '<span class="tiny" id="cnt">Select at least one.</span></div></div>', 'predict');
+
+  var opts = byId('opts'), next = byId('next');
+  opts.onclick = function (e) {
+    var b = closestOpt(e.target || e.srcElement);
+    if (!b) return;
+    var nodes = opts.querySelectorAll('.opt'), i;
+    if (b.getAttribute('data-id') === 'none') {
+      for (i = 0; i < nodes.length; i++) if (nodes[i] !== b) nodes[i].setAttribute('aria-pressed', 'false');
+    } else {
+      for (i = 0; i < nodes.length; i++) if (nodes[i].getAttribute('data-id') === 'none') nodes[i].setAttribute('aria-pressed', 'false');
+    }
+    toggleBtn(b);
+    S.predict = pressed(opts);
+    next.disabled = S.predict.length === 0;
+    byId('cnt').textContent = S.predict.length ? S.predict.length + ' selected' : 'Select at least one.';
+  };
+  next.onclick = function () { go(2); };
+});
+
+/* ---------- 2. comparison ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow section-label">The comparison</p>' +
+    '<h2>Move through five governance lenses</h2>' +
+    '<p class="lede">Sanctuary is a promise. Governance determines what it can do. Read each lens across both cities, and watch what stays the same as the lens changes.</p>' +
+    '<div class="panel">' +
+    '<div class="lens-head"><div><p class="section-label">Interactive comparison</p>' +
+    '<h3 style="margin-top:0">Sheffield and Barcelona</h3></div>' +
+    '<output id="lens-output" class="lens-output" aria-live="polite"></output></div>' +
+
+    '<p id="slider-instructions" class="slider-instructions">Drag the round handle or tap a labeled step to change lenses. With a keyboard, focus the slider and use the Left and Right arrow keys.</p>' +
+    '<div class="slider-wrap">' +
+    '<label for="lens" class="sr-only">Comparison lens</label>' +
+    '<input id="lens" class="lens-slider" type="range" min="0" max="4" step="1" value="0" aria-describedby="slider-instructions">' +
+    '<div id="steps" class="steps"></div></div>' +
+
+    '<div class="city-grid">' +
+    '<article class="city-card sheffield" aria-labelledby="sheffield-title">' +
+    '<div class="card-header"><div><p class="card-kicker" style="color:var(--ink-soft)">City model</p>' +
+    '<h3 id="sheffield-title">Sheffield</h3></div><span id="sheffield-era" class="era"></span></div>' +
+    '<dl class="facts"><div><dt>Core move</dt><dd id="sheffield-core"></dd></div>' +
+    '<div><dt>In practice</dt><dd id="sheffield-practice"></dd></div>' +
+    '<div><dt>Pressure point</dt><dd id="sheffield-pressure"></dd></div></dl></article>' +
+    '<article class="city-card barcelona" aria-labelledby="barcelona-title">' +
+    '<div class="card-header"><div><p class="card-kicker" style="color:var(--ink-soft)">City model</p>' +
+    '<h3 id="barcelona-title">Barcelona</h3></div><span id="barcelona-era" class="era"></span></div>' +
+    '<dl class="facts"><div><dt>Core move</dt><dd id="barcelona-core"></dd></div>' +
+    '<div><dt>In practice</dt><dd id="barcelona-practice"></dd></div>' +
+    '<div><dt>Pressure point</dt><dd id="barcelona-pressure"></dd></div></dl></article></div>' +
+
+    '<aside class="hinge" aria-labelledby="hinge-title"><p id="hinge-title">What this lens reveals</p>' +
+    '<strong id="hinge-copy"></strong></aside>' +
+    '<div class="actions"><button class="btn" id="next">Continue to reflection</button>' +
+    '<span class="tiny" id="seen"></span></div></div>' +
+    '<p class="sources"><strong>Course readings:</strong> Rachel Humphris, \u201cSanctuary city as a mobilizing metaphor,\u201d pp. 3591\u20133596; Carlos Delcl\u00f3s, Olatz Ribera-Almandoz and Blanca Garc\u00e9s-Mascare\u00f1as, \u201cContesting sanctuary,\u201d pp. 1090\u20131105.</p>',
+    'compare');
+
+  var slider = byId('lens'), steps = byId('steps'), i;
+
+  for (i = 0; i < LENSES.length; i++) {
+    (function (idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<i aria-hidden="true"></i>' + esc(LENSES[idx].shortName);
+      b.onclick = function () { draw(idx); };
+      steps.appendChild(b);
+    }(i));
+  }
+
+  function draw(idx) {
+    var lens = LENSES[idx], cities = ['sheffield', 'barcelona'], fields = ['era', 'core', 'practice', 'pressure'];
+    var c, f, kids, j;
+    S.lens = idx;
+    S.seen[idx] = true;
+    slider.value = idx;
+    slider.setAttribute('aria-valuetext', lens.name);
+    byId('lens-output').innerHTML = '<span>' + (idx + 1) + ' of ' + LENSES.length + '</span>' + esc(lens.name);
+    for (c = 0; c < cities.length; c++) {
+      for (f = 0; f < fields.length; f++) {
+        byId(cities[c] + '-' + fields[f]).innerHTML = esc(lens[cities[c]][fields[f]]);
+      }
+    }
+    byId('hinge-copy').innerHTML = esc(lens.hinge);
+    kids = steps.childNodes;
+    for (j = 0; j < kids.length; j++) kids[j].setAttribute('aria-pressed', j === idx ? 'true' : 'false');
+    var left = 0;
+    for (j = 0; j < S.seen.length; j++) if (!S.seen[j]) left++;
+    byId('seen').textContent = left ? left + ' lens' + (left > 1 ? 'es' : '') + ' not yet opened' : 'All five lenses opened';
+    say(lens.name + ' lens shown.');
+  }
+
+  slider.oninput = function () { draw(Number(slider.value)); };
+  draw(S.lens);
+  byId('next').onclick = function () { go(3); };
+});
+
+/* ---------- 3. reflection ---------- */
+SCREENS.push(function () {
+  render(
+    '<p class="eyebrow section-label">Reflect</p>' +
+    '<h2>Your reading of it</h2>' +
+    '<p class="lede">Two judgements in your own words, then your opening prediction handed back to you. There is no answer key for the written fields.</p>' +
+
+    '<div class="panel">' +
+    '<div class="field"><label class="fl" for="diff">The most important difference between the two cities is\u2026</label>' +
+    '<select id="diff"><option value="">Choose a starter</option>' +
+    DIFF_STARTERS.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '\u2026</option>'; }).join('') +
+    '</select></div>' +
+    '<div class="field"><label class="fl" for="diffText">In one to three sentences</label>' +
+    '<textarea id="diffText" placeholder="Because\u2026"></textarea></div>' +
+    '<div class="field"><label class="fl" for="shared">What the two cities have in common is\u2026</label>' +
+    '<select id="shared"><option value="">Choose a starter</option>' +
+    SHARED_STARTERS.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') +
+    '</select></div>' +
+    '<div class="field"><label class="fl" for="sharedText">In one to three sentences</label>' +
+    '<textarea id="sharedText" placeholder="For example\u2026"></textarea></div></div>' +
+
+    '<div class="panel sunk"><p class="eyebrow section-label">Back to your prediction</p>' +
+    '<h3 style="margin-top:0">You said a city government could:</h3>' +
+    '<div class="revisit" id="rv"></div>' +
+    '<p class="small" style="margin-top:1.2rem">Which would you change now? Select the set you would give as your answer today.</p>' +
+    '<fieldset><legend class="sr-only">Revise your prediction</legend>' +
+    '<div class="opts" id="rvopts">' + PREDICT.map(function (o) { return optHTML(o.id, o.t, false); }).join('') + '</div></fieldset>' +
+    '<div class="actions"><button class="btn" id="show">See what the two cases suggest</button></div>' +
+    '<div id="rvfb"></div></div>', 'reflect');
+
+  var rv = byId('rv'), rvo = byId('rvopts'), nodes, i;
+
+  rv.innerHTML = PREDICT.map(function (o) {
+    var picked = S.predict.indexOf(o.id) > -1;
+    return '<div class="rv ' + (picked ? 'picked' : 'notpicked') + '"><span class="st">' +
+      (picked ? 'You selected' : 'Not selected') + '</span>' + esc(o.t) + '</div>';
+  }).join('');
+
+  nodes = rvo.querySelectorAll('.opt');
+  for (i = 0; i < nodes.length; i++) {
+    if (S.predict.indexOf(nodes[i].getAttribute('data-id')) > -1) nodes[i].setAttribute('aria-pressed', 'true');
+  }
+
+  rvo.onclick = function (e) {
+    var b = closestOpt(e.target || e.srcElement);
+    if (!b || b.disabled) return;
+    toggleBtn(b);
+  };
+
+  byId('show').onclick = function () {
+    var list = rvo.querySelectorAll('.opt'), j, changed, rows;
+    S.revise = pressed(rvo);
+    for (j = 0; j < list.length; j++) list[j].disabled = true;
+
+    rows = PREDICT.map(function (o) {
+      var v = PREDICT_VERDICT[o.id], tag = VERDICT_TAG[v[0]];
+      return '<dt><span class="tagx ' + tag[0] + '">' + tag[1] + '</span>' + esc(o.t) + '</dt>' +
+             '<dd>' + esc(v[1]) + '</dd>';
+    }).join('');
+
+    changed = 0;
+    for (j = 0; j < S.revise.length; j++) if (S.predict.indexOf(S.revise[j]) < 0) changed++;
+    for (j = 0; j < S.predict.length; j++) if (S.revise.indexOf(S.predict[j]) < 0) changed++;
+
+    byId('rvfb').innerHTML =
+      '<div class="fb"><h4>What Sheffield and Barcelona suggest</h4><dl>' + rows + '</dl></div>' +
+      '<p class="small" style="margin-top:1rem">' +
+      (changed ? 'You changed ' + changed + ' answer' + (changed > 1 ? 's' : '') + ' after working through the lenses.'
+               : 'You kept your original prediction unchanged.') + '</p>' +
+      '<div class="actions"><button class="btn" id="next">Finish</button></div>';
+
+    byId('next').onclick = function () {
+      S.interp.diff = byId('diff').value;
+      S.interp.diffText = byId('diffText').value;
+      S.interp.shared = byId('shared').value;
+      S.interp.sharedText = byId('sharedText').value;
+      go(4);
+    };
+    say('Verdicts shown.');
+    scrollNear(byId('rvfb'));
+  };
+});
+
+/* ---------- 4. takeaway + carry forward ---------- */
+SCREENS.push(function () {
+  var noticed = [], stateHeld = 0, j;
+  var held = ['work', 'regularize', 'detention'];
+
+  for (j = 0; j < held.length; j++) if (S.revise.indexOf(held[j]) < 0) stateHeld++;
+
+  if (S.revise.indexOf('register') > -1 || S.revise.indexOf('id') > -1 || S.interp.diff === 'which tools each city reached for') {
+    noticed.push(['Administrative tools', 'var(--blue)']);
+  }
+  if (stateHeld === 3 || S.interp.shared === 'both depend on powers they do not hold' || S.interp.diff === 'how each city related to national authority') {
+    noticed.push(['Limits of municipal power', 'var(--terracotta)']);
+  }
+  if (S.revise.indexOf('firewall') > -1 || S.interp.diff === 'how far each was willing to go') {
+    noticed.push(['Political will', '#7a5400']);
+  }
+  if (S.revise.indexOf('services') > -1 || S.interp.shared === 'both are constrained by housing and money') {
+    noticed.push(['Material provision', '#1f5f77']);
+  }
+  if (!noticed.length) noticed.push(['Urban sanctuary', 'var(--ink)']);
+
+  render(
+    '<div class="final">' +
+    '<p class="eyebrow section-label">Takeaway</p>' +
+    '<h2>Sanctuary is a promise. Governance decides what it can do.</h2>' +
+    '<p style="max-width:62ch;margin:1.2rem 0 1rem"><strong>Both cities</strong> adopted the language of welcome, and in both it began with civil-society mobilisation rather than with the council.</p>' +
+    '<p style="max-width:62ch;margin:0 0 1rem"><strong>What differed</strong> is how far that language reached into administration: Sheffield built a public culture of welcome, Barcelona attached registration, legal pathways and material support to the same word.</p>' +
+    '<p class="small" style="max-width:62ch;margin:0"><strong>One caution.</strong> The instruments that decide immigration status \u2014 permits, regularization, detention \u2014 stayed with the state in both cases. Barcelona contested that boundary and Sheffield accommodated it, but neither city crossed it.</p></div>' +
+
+    '<div class="panel"><p class="eyebrow section-label">You worked through all five lenses</p>' +
+    '<h3 style="margin-top:0">Across your responses you attended most to:</h3>' +
+    '<ul class="profile">' + noticed.map(function (n) {
+      return '<li style="background:' + n[1] + '">' + esc(n[0]) + '</li>';
+    }).join('') + '</ul>' +
+    '<p class="tiny" style="margin-top:1rem">This describes where your attention went. It is not a score, and nothing here is graded.</p></div>' +
+
+    '<div class="panel sunk"><p class="eyebrow section-label">Carry this forward</p>' +
+    '<h3 style="margin-top:0">One city to investigate later</h3>' +
+    '<p class="small">Think of another city that has claimed the language of sanctuary, welcome or refuge. Then ask it the questions these five lenses have been asking.</p>' +
+    '<div class="field"><label class="fl" for="cn">The city</label>' +
+    '<input type="text" id="cn" placeholder="e.g. Glasgow, Toronto, Palermo, your own city"></div>' +
+    '<div class="field"><label class="fl" for="cnote">Who counts as a member? Which tools does it hold? What does it do when national policy conflicts?</label>' +
+    '<textarea id="cnote" placeholder="A few notes to take into the comparative essay\u2026"></textarea></div>' +
+    '<div class="actions"><button class="btn" id="done">Save and finish</button>' +
+    '<button class="btn ghost" id="print">Print my responses</button></div>' +
+    '<div id="donefb"></div></div>' +
+
+    '<details class="limits"><summary>What this activity does not represent</summary><ul>' +
+    LIMITS.map(function (l) { return '<li><strong>' + esc(l[0]) + '</strong> ' + esc(l[1]) + '</li>'; }).join('') +
+    '</ul></details>', 'reflect');
+
+  byId('done').onclick = function () {
+    S.carry.caseName = byId('cn').value;
+    S.carry.note = byId('cnote').value;
+    complete();
+    byId('donefb').innerHTML = '<div class="fb"><p class="small" style="margin:0"><strong>Saved for this session.</strong> ' +
+      'Your responses are held in this browser only and are not sent anywhere. Print or copy them if you need them for the worksheet or the comparative essay.</p></div>';
+    say('Responses saved. Activity complete.');
+  };
+  byId('print').onclick = function () { window.print(); };
+});
+
+/* ========================================================== SCORM hook */
+function complete() {
+  try {
+    if (window.parent && window.parent.RMCH_SCORM && window.parent.RMCH_SCORM.finish) {
+      window.parent.RMCH_SCORM.finish();
+    } else if (window.RMCH_SCORM && window.RMCH_SCORM.finish) {
+      window.RMCH_SCORM.finish();
+    }
+  } catch (e) { /* running outside an LMS */ }
+}
+
+go(0);
+}());
+
+</script>
+</body>
+</html>
