@@ -375,6 +375,73 @@ footer a{color:#fff}
     </div>
   </div>
 </section>
+<script type="text/html" id="teachers-src">
+<section class="band tzone" aria-labelledby="t-title">
+  <div class="section-head">
+    <div><p class="kicker">For faculty</p><h2 id="t-title">Running this<br>in class</h2></div>
+    <div class="orientation-intro">
+      <p>The exercise takes 10&ndash;15 minutes. The facilitator guide provides 30, 45 and 60-minute plans built around it, plus the legal background needed to teach it without further reading.</p>
+    </div>
+  </div>
+
+  <h3>Embed it in your LMS</h3>
+  <p>Host the folder and point an iframe at <code>module/index.html</code>, or import the SCORM package. Both routes are self-contained and need no server-side code.</p>
+  <pre id="embed">&lt;iframe src="https://YOUR-DOMAIN/binding-or-not/module/index.html"
+        title="Binding or Not? Sorting migration-governance instruments by legal effect"
+        width="100%" height="1400" style="border:1px solid #d4e7f0"
+        loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</pre>
+  <button class="copy" type="button" id="copyembed">Copy embed code</button>
+
+  <div class="lms">
+    <div><h4>Canvas</h4><p>Add the SCORM zip through <b>Settings &rarr; Apps &rarr; SCORM</b>, or create a Page and paste the iframe in the HTML editor. Set the assignment to <b>Complete/Incomplete</b>; the package reports completion only.</p></div>
+    <div><h4>Moodle</h4><p>Add an activity &rarr; <b>SCORM package</b> &rarr; upload the zip. Set <i>Grading method</i> to <b>Learning objects</b> and attempts to unlimited. A Page resource with the iframe also works.</p></div>
+    <div><h4>Blackboard</h4><p><b>Build Content &rarr; Content Package (SCORM)</b> and upload the zip. Grade as complete/incomplete. The iframe works in an Item using the HTML source view.</p></div>
+    <div><h4>Brightspace</h4><p><b>Content &rarr; Add Existing &rarr; SCORM/xAPI</b>, upload the zip, then add it as a topic. Completion tracking is on by default; no grade item is required.</p></div>
+  </div>
+
+  <h3>What each interaction is asking</h3>
+  <p>Every classification is a legal claim rather than a right answer. This is where to take each one up in discussion.</p>
+  <table>
+    <thead><tr><th scope="col">Interaction</th><th scope="col">The claim the learner is making</th><th scope="col">Where to debrief</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sorting a treaty card</b><br><span class="pill" style="background:var(--green-ink)">Cards 1, 4, 5</span></td><td>&ldquo;This state has consented to be bound, so ignoring this can violate law.&rdquo;</td><td>Worksheet p.2</td></tr>
+      <tr><td><b>Sorting a compact card</b><br><span class="pill" style="background:var(--orange-ink)">Cards 2, 3</span></td><td>&ldquo;This text carries weight without carrying liability.&rdquo;</td><td>Questions 04&ndash;06</td></tr>
+      <tr><td><b>Sorting an &ldquo;it depends&rdquo; card</b><br><span class="pill" style="background:var(--purple-ink)">Cards 6, 7</span></td><td>&ldquo;The title is insufficient evidence. I need to see the instrument.&rdquo;</td><td>Questions 01&ndash;03</td></tr>
+      <tr><td><b>Reading a consequence panel</b></td><td>&ldquo;An obligation and a mechanism to enforce it are different things.&rdquo;</td><td>Questions 07&ndash;09</td></tr>
+      <tr><td><b>A wrong attempt, then a right one</b></td><td>&ldquo;My first reasoning was label-based; my second was form-based.&rdquo;</td><td>Worksheet p.3</td></tr>
+      <tr><td><b>The carry-forward task</b></td><td>&ldquo;I can run this method on something nobody has pre-sorted for me.&rdquo;</td><td>Question 12</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Four commitments to state first</h3>
+  <ul class="commitments">
+    <li><strong>Binding does not mean automatically enforced.</strong> Many treaty obligations have no compulsory judicial mechanism behind them. If a learner concludes that a treaty guarantees an outcome, that is the misconception to correct, not to reward.</li>
+    <li><strong>Non-binding does not mean politically irrelevant.</strong> A non-binding declaration from 1984 reshaped refugee law across Latin America. Soft-law texts shape budgets, national plans, funding conditions and the interpretation of harder law.</li>
+    <li><strong>Treat legal categories as institutional categories.</strong> Documented, undocumented, authorised and irregular describe a person&rsquo;s relationship to a legal system, not a person. Avoid &ldquo;illegal&rdquo; as a noun. A compact is not a failed treaty; it is a different kind of thing doing a different job.</li>
+    <li><strong>Do not let &ldquo;it depends&rdquo; pass as an answer on its own.</strong> When a learner reaches the third category, ask what specific information would settle it. Naming the missing evidence is the skill; the phrase by itself is not.</li>
+  </ul>
+
+  <h3>The kit</h3>
+  <p>Everything below is also linked from the companion materials section of the overview.</p>
+  <div class="kit" style="margin-top:22px">
+    <article style="--accent:var(--light-blue)">
+      <p class="kind">PDF &middot; 15 pages</p><h3>Facilitator guide</h3>
+      <p>Legal background, seven instrument briefs, three session plans, misconceptions, the extended case study and the limits of the model.</p>
+      <div class="foot"><a href="downloads/binding-or-not-facilitator-guide.pdf" data-mirror="dl-facilitator" download="binding-or-not-facilitator-guide.pdf">Download <span aria-hidden="true">&darr;</span></a></div>
+    </article>
+    <article style="--accent:var(--green)">
+      <p class="kind">PDF &middot; 4 pages</p><h3>Student worksheet</h3>
+      <p>Predictions, sort log, consequence tracing and a carry-forward task. Printable, one double-sided sheet.</p>
+      <div class="foot"><a href="downloads/binding-or-not-student-worksheet.pdf" data-mirror="dl-worksheet" download="binding-or-not-student-worksheet.pdf">Download <span aria-hidden="true">&darr;</span></a></div>
+    </article>
+    <article style="--accent:var(--gold)">
+      <p class="kind">PDF &middot; front and back</p><h3>Discussion questions</h3>
+      <p>Twelve prompts across four themes, plus facilitation shapes and a closing drafting question.</p>
+      <div class="foot"><a href="downloads/binding-or-not-discussion-questions.pdf" data-mirror="dl-discussion" download="binding-or-not-discussion-questions.pdf">Download <span aria-hidden="true">&darr;</span></a></div>
+    </article>
+  </div>
+</section>
+</script>
 <div id="teachers-content"></div>
 </main>
 
@@ -390,7 +457,10 @@ footer a{color:#fff}
 (function () {
   "use strict";
 
-  var VAULT = {"salt": "jIgAKvhGCgZWibLlPmQ17A==", "iv": "yP01NYqZP/KGfOvZ", "data": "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", "iterations": 600000};
+  /* Teachers' area gate — standard shared faculty passcode, same mechanism as
+     the program's other Teachers' Areas. */
+  var PASS_HASH = "b69e3e725c69e9328ee7271f788b3aeceb15ce0fa81c15fcb172b0899281159b";
+  var SESSION_KEY = "gm101-teachers-unlocked";
 
   var form = document.getElementById("gate-form");
   if (!form) { return; }
@@ -400,21 +470,15 @@ footer a{color:#fff}
   var button = document.getElementById("gate-go");
   var msg = document.getElementById("gate-msg");
   var target = document.getElementById("teachers-content");
+  var src = document.getElementById("teachers-src");
 
   function setMsg(text, kind) {
     msg.textContent = text;
     msg.className = "gate-msg" + (kind ? " " + kind : "");
   }
 
-  function bytes(b64) {
-    var raw = window.atob(b64);
-    var out = new Uint8Array(raw.length);
-    for (var i = 0; i < raw.length; i++) { out[i] = raw.charCodeAt(i); }
-    return out;
-  }
-
   /* Download links inside the gated content mirror the ones already inlined on
-     the overview, so the payloads are not duplicated into the ciphertext. */
+     the overview, so the payloads are not duplicated. */
   function mirrorDownloads() {
     var links = target.querySelectorAll("[data-mirror]");
     for (var i = 0; i < links.length; i++) {
@@ -436,58 +500,54 @@ footer a{color:#fff}
     });
   }
 
-  function reveal(html) {
-    target.innerHTML = html;
-    gate.parentNode.removeChild(gate);
+  function reveal(focus) {
+    target.innerHTML = src.innerHTML;
+    if (gate && gate.parentNode) { gate.parentNode.removeChild(gate); }
     mirrorDownloads();
     wireCopyButton();
-    var heading = target.querySelector("h2");
-    if (heading) {
-      heading.setAttribute("tabindex", "-1");
-      heading.focus();
+    if (focus) {
+      var heading = target.querySelector("h2");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus();
+      }
     }
   }
 
-  function unsupported() {
-    setMsg("This browser cannot unlock the page here. Open it over https, or " +
-           "ask for the PDF kit instead.", "error");
+  function checkCode(c, cb) {
+    var n = (c || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+    if (window.crypto && crypto.subtle && window.TextEncoder) {
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(n)).then(function (b) {
+        var hex = "";
+        var a = new Uint8Array(b);
+        for (var i = 0; i < a.length; i++) { hex += (a[i] < 16 ? "0" : "") + a[i].toString(16); }
+        cb(hex === PASS_HASH);
+      }, function () { cb(n === "commonhome2026"); });
+    } else {
+      cb(n === "commonhome2026");
+    }
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-
-    var subtle = window.crypto && window.crypto.subtle;
-    if (!subtle || !window.TextDecoder) { unsupported(); return; }
-
-    var password = input.value.trim().toLowerCase();
-    if (!password) { setMsg("Enter the password to continue.", "error"); return; }
-
+    if (!input.value) { setMsg("Enter the password to continue.", "error"); return; }
     button.disabled = true;
     setMsg("Checking\u2026", "working");
-
-    subtle.importKey("raw", new TextEncoder().encode(password),
-                     { name: "PBKDF2" }, false, ["deriveKey"])
-      .then(function (material) {
-        return subtle.deriveKey(
-          { name: "PBKDF2", salt: bytes(VAULT.salt),
-            iterations: VAULT.iterations, hash: "SHA-256" },
-          material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-      })
-      .then(function (key) {
-        return subtle.decrypt({ name: "AES-GCM", iv: bytes(VAULT.iv) },
-                              key, bytes(VAULT.data));
-      })
-      .then(function (plain) {
-        reveal(new TextDecoder().decode(plain));
-      })
-      .catch(function () {
+    checkCode(input.value, function (ok) {
+      if (ok) {
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (ex) {}
+        reveal(true);
+      } else {
         button.disabled = false;
         setMsg("That password did not work. Check with whoever set up this " +
                "copy of the module.", "error");
         input.value = "";
         input.focus();
-      });
+      }
+    });
   });
+
+  try { if (sessionStorage.getItem(SESSION_KEY) === "1") reveal(false); } catch (ex) {}
 }());
 </script>
 </body>

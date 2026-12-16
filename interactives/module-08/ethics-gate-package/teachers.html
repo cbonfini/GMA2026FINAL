@@ -21,13 +21,67 @@
            aria-describedby="gate-error gate-hint" spellcheck="false">
     <button class="btn" type="submit" id="gate-submit">Unlock</button>
     <p class="gate-err" id="gate-error" role="alert"></p>
-    <p class="tiny" id="gate-hint">Checking takes a second &mdash; the passphrase is deliberately slow to test.</p>
+    <p class="tiny" id="gate-hint">Use the shared faculty passcode.</p>
   </form>
   <p class="note" style="margin-top:2rem">Everything a student needs &mdash; the activity itself and
   all four companion PDFs &mdash; is on the <a href="#companion" data-view="home">overview page</a>
   and needs no passphrase.</p>
 </section>
 </div>
+<script type="text/html" id="teachers-src">
+<div class="page-shell">
+<section class="tzone" aria-labelledby="teachers-title">
+  <p class="eyebrow">For faculty</p>
+  <h2 id="teachers-title">Running this in class</h2>
+  <p class="note">The module takes about 20 minutes and is designed to be completed before the Signature Learning Experience or Service Learning Project. It works as independent preparation, but the scenarios repay a debrief &mdash; several of them divide a room, and that disagreement is the teachable part.</p>
+
+  <h3 style="margin-top:2.6rem">A note before you assign it</h3>
+  <p class="note">Scenario four asks the learner to recognize secondary traumatization in themselves. Some will. Say plainly at the outset that finding this material difficult is a reasonable response rather than a failure of rigour, tell students how to reach you, and know your institution&rsquo;s student support route before you need it. If a student discloses distress, the module is not the intervention &mdash; you are, and then the counselling service is.</p>
+
+  <h3 style="margin-top:2.6rem">Embed it in your LMS</h3>
+  <p class="note">Host the folder and point an iframe at <code>module/index.html</code>, or import the SCORM package. Both routes are self-contained.</p>
+  <pre id="embed">&lt;iframe src="https://YOUR-DOMAIN/ethics-gate/module/index.html"
+        title="Ethics Gate: Bearing Witness and Consuming Suffering"
+        width="100%" height="900" style="border:1px solid #DDE3E7;border-radius:12px"
+        loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</pre>
+  <button class="copy" type="button" id="copyembed">Copy embed code</button>
+
+  <div class="grid2">
+    <div class="box"><h4>Canvas</h4><p>Add the SCORM zip through <b>Settings &rarr; Apps &rarr; SCORM</b>, or create a Page and paste the iframe in the HTML editor. Set the assignment to <b>Complete/Incomplete</b>; the package reports completion only.</p></div>
+    <div class="box"><h4>Moodle</h4><p>Add an activity &rarr; <b>SCORM package</b> &rarr; upload the zip. Set <em>Grading method</em> to <b>Learning objects</b> and attempts to unlimited. A Page resource with the iframe also works.</p></div>
+    <div class="box"><h4>Blackboard</h4><p><b>Build Content &rarr; Content Package (SCORM)</b> and upload the zip. Grade as complete/incomplete. The iframe works in an Item using the HTML source view.</p></div>
+    <div class="box"><h4>Brightspace</h4><p><b>Content &rarr; Add Existing &rarr; SCORM/xAPI</b>, upload the zip, then add it as a topic. Completion tracking is on by default; no grade item is required.</p></div>
+  </div>
+
+  <h3 style="margin-top:3rem">Verification, and what the record is worth</h3>
+  <p class="note">The completion record the learner prints is a self-report. The module runs entirely in the browser with no storage and no server, so nothing in it can be authenticated, and it is worded accordingly. If you need verified completion, launch the module from the SCORM package: the LMS records completion against the enrolled student, which is the only channel here that can actually confirm anything. Treat the printed record as a submission artefact &mdash; a prompt for the reflection conversation &mdash; not as a credential.</p>
+
+  <h3 style="margin-top:3rem">Where each scenario tends to go</h3>
+  <table>
+    <thead><tr><th>Scenario</th><th>What learners get wrong</th><th>Where to take it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Source selection</b><br><span class="pill b">One</span></td><td>Direct-messaging the migrant reads as diligence rather than as risk. Students are surprised it is the worst option.</td><td>Questions 01&ndash;03</td></tr>
+      <tr><td><b>Graphic accounts</b><br><span class="pill o">Two</span></td><td>Having learned to avoid sensationalism, learners over-correct and pick erasure. Both distractors fail, in opposite directions.</td><td>Questions 04&ndash;06</td></tr>
+      <tr><td><b>Provider interviews</b><br><span class="pill b">Three</span></td><td>The compassion misreading is the interesting one: a structural failure gets attributed to an individual&rsquo;s character.</td><td>Questions 04&ndash;06</td></tr>
+      <tr><td><b>Secondary traumatization</b><br><span class="pill o">Four</span></td><td>Some learners genuinely hold the &ldquo;push through it&rdquo; position. Handle the debrief carefully; this one is not abstract for everyone in the room.</td><td>Questions 07&ndash;09</td></tr>
+      <tr><td><b>The reflection</b><br><span class="pill b">Five</span></td><td>&ldquo;Omitting anything is hiding the truth&rdquo; is a real epistemic position, not just a wrong answer. Argue it out rather than marking it.</td><td>Questions 10&ndash;12</td></tr>
+      <tr><td><b>Revised opening judgement</b></td><td>The prediction screen catches the misconceptions before instruction. Compare the two sets in discussion.</td><td>Worksheet p.1 and p.3</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:3rem">Four commitments to state first</h3>
+  <ul class="limits" style="max-width:74ch">
+    <li><b>These are the course&rsquo;s standards, not universal ones.</b> Say so. A student who can articulate why a review board might draw a line differently has understood more than one who recites the answer.</li>
+    <li><b>Avoidance is not the safe option.</b> The commonest over-correction is to strip all difficult material. Erasure misrepresents the route and is marked as a failure here.</li>
+    <li><b>Do not let restraint become silence about violence.</b> Documented harm is named in this course. What is declined is dwelling on it.</li>
+    <li><b>Scoring is a gate, not a judgement of character.</b> A learner who gets three wrong first time and reasons their way through the feedback has done the work. The record shows both numbers for exactly this reason.</li>
+  </ul>
+
+  <h3 style="margin-top:3rem">Assessment</h3>
+  <p class="note">The 300-word ethics reflection is the graded artefact, drafted in three moves inside the module and carried into the assignment. The rubric criterion it serves is demonstrated restraint: specific omissions, specific reasons, and an analysis that points at a structure. A reflection that describes general principles without naming a single decision has not met it.</p>
+</section>
+</div>
+</script>
 <div id="teachers-content" hidden></div>
 <p class="sr-only" role="status" aria-live="polite" id="gate-live"></p>
 </div>

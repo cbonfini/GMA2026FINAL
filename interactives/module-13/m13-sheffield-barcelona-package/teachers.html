@@ -21,13 +21,64 @@
            aria-describedby="gate-error gate-hint" spellcheck="false">
     <button class="btn" type="submit" id="gate-submit">Unlock</button>
     <p class="gate-err" id="gate-error" role="alert"></p>
-    <p class="tiny" id="gate-hint">Checking takes a second &mdash; the passphrase is deliberately slow to test.</p>
+    <p class="tiny" id="gate-hint">Use the shared faculty passcode.</p>
   </form>
   <p class="note" style="margin-top:2rem">Everything a student needs &mdash; the activity itself and
   all four companion PDFs &mdash; is on the <a href="#companion" data-view="home">overview page</a>
   and needs no passphrase.</p>
 </section>
 </div>
+<script type="text/html" id="teachers-src">
+<div class="page-shell">
+<section class="tzone" aria-labelledby="teachers-title">
+  <p class="section-label">For faculty</p>
+  <h2 id="teachers-title">Running this in class</h2>
+  <p class="note">The activity takes about 10 minutes. The facilitator guide provides 30, 45 and 60-minute plans built around it, plus enough background on both cases to teach it without returning to the readings.</p>
+
+  <h3 style="margin-top:2.6rem">Embed it in your LMS</h3>
+  <p class="note">Host the folder and point an iframe at <code>module/index.html</code>, or import the SCORM package. Both routes are self-contained.</p>
+  <pre id="embed">&lt;iframe src="https://YOUR-DOMAIN/sanctuary-cities/module/index.html"
+        title="Sheffield and Barcelona: Two Routes to Sanctuary"
+        width="100%" height="900" style="border:1px solid #d5d0c3;border-radius:12px"
+        loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</pre>
+  <button class="copy" type="button" id="copyembed">Copy embed code</button>
+
+  <div class="grid2">
+    <div class="box"><h4>Canvas</h4><p>Add the SCORM zip through <b>Settings &rarr; Apps &rarr; SCORM</b>, or create a Page and paste the iframe in the HTML editor. Set the assignment to <b>Complete/Incomplete</b>; the package reports completion only.</p></div>
+    <div class="box"><h4>Moodle</h4><p>Add an activity &rarr; <b>SCORM package</b> &rarr; upload the zip. Set <em>Grading method</em> to <b>Learning objects</b> and attempts to unlimited. A Page resource with the iframe also works.</p></div>
+    <div class="box"><h4>Blackboard</h4><p><b>Build Content &rarr; Content Package (SCORM)</b> and upload the zip. Grade as complete/incomplete. The iframe works in an Item using the HTML source view.</p></div>
+    <div class="box"><h4>Brightspace</h4><p><b>Content &rarr; Add Existing &rarr; SCORM/xAPI</b>, upload the zip, then add it as a topic. Completion tracking is on by default; no grade item is required.</p></div>
+  </div>
+
+  <h3 style="margin-top:3rem">What each interaction is asking</h3>
+  <p class="note">Every interaction is a claim about municipal power rather than a right answer. This is where to take each one up in discussion.</p>
+  <table>
+    <thead><tr><th>Interaction</th><th>Claim the learner is making</th><th>Where to debrief</th></tr></thead>
+    <tbody>
+      <tr><td><b>Predict what a city can do</b><br><span class="pill t">Opening</span></td><td>&ldquo;This power belongs to the municipal level.&rdquo;</td><td>Worksheet p.1</td></tr>
+      <tr><td><b>Read the Origin and Membership lenses</b><br><span class="pill t">Lenses 1&ndash;2</span></td><td>&ldquo;Belonging can be defined by status or by residence, and the choice is political.&rdquo;</td><td>Questions 01&ndash;03</td></tr>
+      <tr><td><b>Read the Tools lens</b><br><span class="pill o">Lens 3</span></td><td>&ldquo;A narrative and an instrument are both real, and they do different work.&rdquo;</td><td>Questions 04&ndash;06</td></tr>
+      <tr><td><b>Read the State power lens</b><br><span class="pill o">Lens 4</span></td><td>&ldquo;Accommodation and contestation are strategies, not moral positions.&rdquo;</td><td>Questions 07&ndash;09</td></tr>
+      <tr><td><b>Read the Limits lens</b><br><span class="pill o">Lens 5</span></td><td>&ldquo;The ceiling is the same in both cities.&rdquo;</td><td>Questions 10&ndash;12</td></tr>
+      <tr><td><b>Revise the opening prediction</b></td><td>&ldquo;What I assumed a city could do turns out to be split across tiers of government.&rdquo;</td><td>Worksheet p.3</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:3rem">Four commitments to state first</h3>
+  <ul class="limits" style="max-width:74ch">
+    <li><b>Do not let the class score the cities.</b> The most common outcome is &ldquo;Barcelona good, Sheffield bad.&rdquo; Both cities hit the same ceiling; they differ in how much they did beneath it and how openly they named it.</li>
+    <li><b>Keep symbolic and ineffective apart.</b> Humphris&rsquo; critique is not that Sheffield&rsquo;s welcome was meaningless but that a broad label absorbed dissent. That is a claim about political effect, not about sincerity.</li>
+    <li><b>Name the competence boundary explicitly.</b> Learners routinely assume councils can grant work rights. Establishing early that permits, regularisation and detention are national makes the rest of the discussion sharper.</li>
+    <li><b>Treat both readings as contested scholarship.</b> Humphris and Delcl&oacute;s et al. are working in different national contexts with different methods. Students should be able to say where each author&rsquo;s argument would be weakest.</li>
+  </ul>
+
+  <h3 style="margin-top:3rem">Alignment</h3>
+  <p class="note">The activity supports comparative-politics, urban-studies, migration-studies and social-policy modules at undergraduate level. It assumes no prior knowledge of either city. Assessment options in the facilitator guide include the comparative essay the carry-forward page feeds, a seminar position paper, and a short policy memo written from the perspective of a council with the Sheffield toolkit and the Barcelona ambition.</p>
+
+  <p class="sources"><strong>Course readings:</strong> Rachel Humphris, &ldquo;Sanctuary city as a mobilising metaphor,&rdquo; pp. 3591&ndash;3596; Carlos Delcl&oacute;s, Olatz Ribera-Almandoz and Blanca Garc&eacute;s-Mascare&ntilde;as, &ldquo;Contesting sanctuary,&rdquo; pp. 1090&ndash;1105.</p>
+</section>
+</div>
+</script>
 <div id="teachers-content" hidden></div>
 <p class="sr-only" role="status" aria-live="polite" id="gate-live"></p>
 </div>

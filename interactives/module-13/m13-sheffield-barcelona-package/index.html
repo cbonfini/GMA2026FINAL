@@ -567,13 +567,64 @@ form.gate input[aria-invalid="true"] { border-color: var(--terracotta); border-w
            aria-describedby="gate-error gate-hint" spellcheck="false">
     <button class="btn" type="submit" id="gate-submit">Unlock</button>
     <p class="gate-err" id="gate-error" role="alert"></p>
-    <p class="tiny" id="gate-hint">Checking takes a second &mdash; the passphrase is deliberately slow to test.</p>
+    <p class="tiny" id="gate-hint">Use the shared faculty passcode.</p>
   </form>
   <p class="note" style="margin-top:2rem">Everything a student needs &mdash; the activity itself and
   all four companion PDFs &mdash; is on the <a href="#companion" data-view="home">overview page</a>
   and needs no passphrase.</p>
 </section>
 </div>
+<script type="text/html" id="teachers-src">
+<div class="page-shell">
+<section class="tzone" aria-labelledby="teachers-title">
+  <p class="section-label">For faculty</p>
+  <h2 id="teachers-title">Running this in class</h2>
+  <p class="note">The activity takes about 10 minutes. The facilitator guide provides 30, 45 and 60-minute plans built around it, plus enough background on both cases to teach it without returning to the readings.</p>
+
+  <h3 style="margin-top:2.6rem">Embed it in your LMS</h3>
+  <p class="note">Host the folder and point an iframe at <code>module/index.html</code>, or import the SCORM package. Both routes are self-contained.</p>
+  <pre id="embed">&lt;iframe src="https://YOUR-DOMAIN/sanctuary-cities/module/index.html"
+        title="Sheffield and Barcelona: Two Routes to Sanctuary"
+        width="100%" height="900" style="border:1px solid #d5d0c3;border-radius:12px"
+        loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</pre>
+  <button class="copy" type="button" id="copyembed">Copy embed code</button>
+
+  <div class="grid2">
+    <div class="box"><h4>Canvas</h4><p>Add the SCORM zip through <b>Settings &rarr; Apps &rarr; SCORM</b>, or create a Page and paste the iframe in the HTML editor. Set the assignment to <b>Complete/Incomplete</b>; the package reports completion only.</p></div>
+    <div class="box"><h4>Moodle</h4><p>Add an activity &rarr; <b>SCORM package</b> &rarr; upload the zip. Set <em>Grading method</em> to <b>Learning objects</b> and attempts to unlimited. A Page resource with the iframe also works.</p></div>
+    <div class="box"><h4>Blackboard</h4><p><b>Build Content &rarr; Content Package (SCORM)</b> and upload the zip. Grade as complete/incomplete. The iframe works in an Item using the HTML source view.</p></div>
+    <div class="box"><h4>Brightspace</h4><p><b>Content &rarr; Add Existing &rarr; SCORM/xAPI</b>, upload the zip, then add it as a topic. Completion tracking is on by default; no grade item is required.</p></div>
+  </div>
+
+  <h3 style="margin-top:3rem">What each interaction is asking</h3>
+  <p class="note">Every interaction is a claim about municipal power rather than a right answer. This is where to take each one up in discussion.</p>
+  <table>
+    <thead><tr><th>Interaction</th><th>Claim the learner is making</th><th>Where to debrief</th></tr></thead>
+    <tbody>
+      <tr><td><b>Predict what a city can do</b><br><span class="pill t">Opening</span></td><td>&ldquo;This power belongs to the municipal level.&rdquo;</td><td>Worksheet p.1</td></tr>
+      <tr><td><b>Read the Origin and Membership lenses</b><br><span class="pill t">Lenses 1&ndash;2</span></td><td>&ldquo;Belonging can be defined by status or by residence, and the choice is political.&rdquo;</td><td>Questions 01&ndash;03</td></tr>
+      <tr><td><b>Read the Tools lens</b><br><span class="pill o">Lens 3</span></td><td>&ldquo;A narrative and an instrument are both real, and they do different work.&rdquo;</td><td>Questions 04&ndash;06</td></tr>
+      <tr><td><b>Read the State power lens</b><br><span class="pill o">Lens 4</span></td><td>&ldquo;Accommodation and contestation are strategies, not moral positions.&rdquo;</td><td>Questions 07&ndash;09</td></tr>
+      <tr><td><b>Read the Limits lens</b><br><span class="pill o">Lens 5</span></td><td>&ldquo;The ceiling is the same in both cities.&rdquo;</td><td>Questions 10&ndash;12</td></tr>
+      <tr><td><b>Revise the opening prediction</b></td><td>&ldquo;What I assumed a city could do turns out to be split across tiers of government.&rdquo;</td><td>Worksheet p.3</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:3rem">Four commitments to state first</h3>
+  <ul class="limits" style="max-width:74ch">
+    <li><b>Do not let the class score the cities.</b> The most common outcome is &ldquo;Barcelona good, Sheffield bad.&rdquo; Both cities hit the same ceiling; they differ in how much they did beneath it and how openly they named it.</li>
+    <li><b>Keep symbolic and ineffective apart.</b> Humphris&rsquo; critique is not that Sheffield&rsquo;s welcome was meaningless but that a broad label absorbed dissent. That is a claim about political effect, not about sincerity.</li>
+    <li><b>Name the competence boundary explicitly.</b> Learners routinely assume councils can grant work rights. Establishing early that permits, regularisation and detention are national makes the rest of the discussion sharper.</li>
+    <li><b>Treat both readings as contested scholarship.</b> Humphris and Delcl&oacute;s et al. are working in different national contexts with different methods. Students should be able to say where each author&rsquo;s argument would be weakest.</li>
+  </ul>
+
+  <h3 style="margin-top:3rem">Alignment</h3>
+  <p class="note">The activity supports comparative-politics, urban-studies, migration-studies and social-policy modules at undergraduate level. It assumes no prior knowledge of either city. Assessment options in the facilitator guide include the comparative essay the carry-forward page feeds, a seminar position paper, and a short policy memo written from the perspective of a council with the Sheffield toolkit and the Barcelona ambition.</p>
+
+  <p class="sources"><strong>Course readings:</strong> Rachel Humphris, &ldquo;Sanctuary city as a mobilising metaphor,&rdquo; pp. 3591&ndash;3596; Carlos Delcl&oacute;s, Olatz Ribera-Almandoz and Blanca Garc&eacute;s-Mascare&ntilde;as, &ldquo;Contesting sanctuary,&rdquo; pp. 1090&ndash;1105.</p>
+</section>
+</div>
+</script>
 <div id="teachers-content" hidden></div>
 <p class="sr-only" role="status" aria-live="polite" id="gate-live"></p>
 </div>
@@ -1156,199 +1207,6 @@ go(0);
   view(h === 'activity' || h === 'teachers' ? h : 'home');
 }());
 
-</script><script>
-/* Teachers' area gate.
-   The teachers content is not present in this file as readable text. It is XOR-encrypted
-   under a key derived from the passphrase by iterated SHA-256, and is only reconstructed
-   in memory once the correct passphrase is entered. No network call, no storage. */
-(function () {
-"use strict";
-
-var SALT = 'df598d460dc11bc3';
-var ROUNDS = 50000;
-var VERIFY = 'dbf304e6f225355d7422ab9590cb0b12';
-var PAYLOAD = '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';
-
-/* ---------------------------------------------------------------- sha-256 */
-var K = [
-  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-];
-
-function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
-
-function sha256(bytes) {
-  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-           0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-  var len = bytes.length, msg = bytes.slice(0), i, j;
-  msg.push(0x80);
-  while (msg.length % 64 !== 56) msg.push(0);
-  var bits = len * 8;
-  var hi = Math.floor(bits / 4294967296), lo = bits >>> 0;
-  msg.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
-  msg.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
-
-  var w = new Array(64);
-  for (i = 0; i < msg.length; i += 64) {
-    for (j = 0; j < 16; j++) {
-      w[j] = (msg[i + j * 4] << 24) | (msg[i + j * 4 + 1] << 16) |
-             (msg[i + j * 4 + 2] << 8) | msg[i + j * 4 + 3];
-    }
-    for (j = 16; j < 64; j++) {
-      var s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
-      var s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
-      w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
-    }
-    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
-    for (j = 0; j < 64; j++) {
-      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-      var ch = (e & f) ^ (~e & g);
-      var t1 = (h + S1 + ch + K[j] + w[j]) | 0;
-      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-      var maj = (a & b) ^ (a & c) ^ (b & c);
-      var t2 = (S0 + maj) | 0;
-      h = g; g = f; f = e; e = (d + t1) | 0;
-      d = c; c = b; b = a; a = (t1 + t2) | 0;
-    }
-    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
-    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
-  }
-  var out = [];
-  for (i = 0; i < 8; i++) {
-    out.push((H[i] >>> 24) & 255, (H[i] >>> 16) & 255, (H[i] >>> 8) & 255, H[i] & 255);
-  }
-  return out;
-}
-
-/* ---------------------------------------------------------------- encoding */
-function utf8Bytes(str) {
-  var out = [], i, c;
-  for (i = 0; i < str.length; i++) {
-    c = str.charCodeAt(i);
-    if (c < 0x80) out.push(c);
-    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
-    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
-      var c2 = str.charCodeAt(++i);
-      c = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
-      out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-    } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-  }
-  return out;
-}
-
-function utf8String(bytes) {
-  var out = '', i = 0, c, c2, c3, c4, cp;
-  while (i < bytes.length) {
-    c = bytes[i++];
-    if (c < 0x80) out += String.fromCharCode(c);
-    else if (c < 0xe0) { c2 = bytes[i++]; out += String.fromCharCode(((c & 31) << 6) | (c2 & 63)); }
-    else if (c < 0xf0) {
-      c2 = bytes[i++]; c3 = bytes[i++];
-      out += String.fromCharCode(((c & 15) << 12) | ((c2 & 63) << 6) | (c3 & 63));
-    } else {
-      c2 = bytes[i++]; c3 = bytes[i++]; c4 = bytes[i++];
-      cp = (((c & 7) << 18) | ((c2 & 63) << 12) | ((c3 & 63) << 6) | (c4 & 63)) - 0x10000;
-      out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 1023));
-    }
-  }
-  return out;
-}
-
-var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-function b64Bytes(str) {
-  var out = [], buf = 0, bits = 0, i, v;
-  for (i = 0; i < str.length; i++) {
-    v = B64.indexOf(str.charAt(i));
-    if (v < 0) continue;
-    buf = (buf << 6) | v; bits += 6;
-    if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); }
-  }
-  return out;
-}
-
-function hex(bytes) {
-  var s = '', i;
-  for (i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
-  return s;
-}
-
-/* ---------------------------------------------------------------- gate */
-function derive(pass) {
-  var k = sha256(utf8Bytes(SALT + pass)), i;
-  for (i = 0; i < ROUNDS; i++) k = sha256(k);
-  return k;
-}
-
-function unlock(pass) {
-  var k = derive(pass);
-  if (hex(sha256(k.concat(utf8Bytes(':check')))).slice(0, 32) !== VERIFY) return null;
-  var data = b64Bytes(PAYLOAD), out = new Array(data.length), block = null, i;
-  for (i = 0; i < data.length; i++) {
-    if (i % 32 === 0) block = sha256(k.concat(utf8Bytes(':' + (i / 32))));
-    out[i] = data[i] ^ block[i % 32];
-  }
-  return utf8String(out);
-}
-
-function init() {
-  var form = document.getElementById('gate-form');
-  if (!form) return;
-  var input = document.getElementById('gate-pass');
-  var err = document.getElementById('gate-error');
-  var btn = document.getElementById('gate-submit');
-  var host = document.getElementById('teachers-content');
-
-  function fail(msg) {
-    err.textContent = msg;
-    input.setAttribute('aria-invalid', 'true');
-    btn.disabled = false;
-    btn.textContent = 'Unlock';
-    input.focus();
-  }
-
-  input.oninput = function () {
-    err.textContent = '';
-    input.removeAttribute('aria-invalid');
-  };
-
-  form.onsubmit = function (e) {
-    if (e && e.preventDefault) e.preventDefault();
-    var pass = input.value.trim().toLowerCase();
-    if (!pass) { fail('Enter the passphrase to continue.'); return false; }
-    btn.disabled = true;
-    btn.textContent = 'Checking\u2026';
-    err.textContent = '';
-    /* let the button repaint before the key derivation blocks the thread */
-    setTimeout(function () {
-      var html;
-      try { html = unlock(pass); } catch (ex) { html = null; }
-      if (html === null) { fail('That passphrase is not correct.'); return; }
-      var gate = document.getElementById('gate');
-      if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
-      host.innerHTML = html;
-      host.removeAttribute('hidden');
-      var h = host.querySelector('h2');
-      if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
-      var live = document.getElementById('gate-live');
-      if (live) live.textContent = 'Teachers\u2019 area unlocked.';
-    }, 30);
-    return false;
-  };
-}
-
-if (document.readyState === 'loading' && window.addEventListener) {
-  window.addEventListener('DOMContentLoaded', init, false);
-} else {
-  init();
-}
-}());
-
-</script>
+</script><script src="assets/gate.js"></script>
 </body>
 </html>

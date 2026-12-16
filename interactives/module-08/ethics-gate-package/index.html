@@ -515,13 +515,67 @@ form.gate input[aria-invalid="true"] { border-color: var(--orange-ink); border-w
            aria-describedby="gate-error gate-hint" spellcheck="false">
     <button class="btn" type="submit" id="gate-submit">Unlock</button>
     <p class="gate-err" id="gate-error" role="alert"></p>
-    <p class="tiny" id="gate-hint">Checking takes a second &mdash; the passphrase is deliberately slow to test.</p>
+    <p class="tiny" id="gate-hint">Use the shared faculty passcode.</p>
   </form>
   <p class="note" style="margin-top:2rem">Everything a student needs &mdash; the activity itself and
   all four companion PDFs &mdash; is on the <a href="#companion" data-view="home">overview page</a>
   and needs no passphrase.</p>
 </section>
 </div>
+<script type="text/html" id="teachers-src">
+<div class="page-shell">
+<section class="tzone" aria-labelledby="teachers-title">
+  <p class="eyebrow">For faculty</p>
+  <h2 id="teachers-title">Running this in class</h2>
+  <p class="note">The module takes about 20 minutes and is designed to be completed before the Signature Learning Experience or Service Learning Project. It works as independent preparation, but the scenarios repay a debrief &mdash; several of them divide a room, and that disagreement is the teachable part.</p>
+
+  <h3 style="margin-top:2.6rem">A note before you assign it</h3>
+  <p class="note">Scenario four asks the learner to recognize secondary traumatization in themselves. Some will. Say plainly at the outset that finding this material difficult is a reasonable response rather than a failure of rigour, tell students how to reach you, and know your institution&rsquo;s student support route before you need it. If a student discloses distress, the module is not the intervention &mdash; you are, and then the counselling service is.</p>
+
+  <h3 style="margin-top:2.6rem">Embed it in your LMS</h3>
+  <p class="note">Host the folder and point an iframe at <code>module/index.html</code>, or import the SCORM package. Both routes are self-contained.</p>
+  <pre id="embed">&lt;iframe src="https://YOUR-DOMAIN/ethics-gate/module/index.html"
+        title="Ethics Gate: Bearing Witness and Consuming Suffering"
+        width="100%" height="900" style="border:1px solid #DDE3E7;border-radius:12px"
+        loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</pre>
+  <button class="copy" type="button" id="copyembed">Copy embed code</button>
+
+  <div class="grid2">
+    <div class="box"><h4>Canvas</h4><p>Add the SCORM zip through <b>Settings &rarr; Apps &rarr; SCORM</b>, or create a Page and paste the iframe in the HTML editor. Set the assignment to <b>Complete/Incomplete</b>; the package reports completion only.</p></div>
+    <div class="box"><h4>Moodle</h4><p>Add an activity &rarr; <b>SCORM package</b> &rarr; upload the zip. Set <em>Grading method</em> to <b>Learning objects</b> and attempts to unlimited. A Page resource with the iframe also works.</p></div>
+    <div class="box"><h4>Blackboard</h4><p><b>Build Content &rarr; Content Package (SCORM)</b> and upload the zip. Grade as complete/incomplete. The iframe works in an Item using the HTML source view.</p></div>
+    <div class="box"><h4>Brightspace</h4><p><b>Content &rarr; Add Existing &rarr; SCORM/xAPI</b>, upload the zip, then add it as a topic. Completion tracking is on by default; no grade item is required.</p></div>
+  </div>
+
+  <h3 style="margin-top:3rem">Verification, and what the record is worth</h3>
+  <p class="note">The completion record the learner prints is a self-report. The module runs entirely in the browser with no storage and no server, so nothing in it can be authenticated, and it is worded accordingly. If you need verified completion, launch the module from the SCORM package: the LMS records completion against the enrolled student, which is the only channel here that can actually confirm anything. Treat the printed record as a submission artefact &mdash; a prompt for the reflection conversation &mdash; not as a credential.</p>
+
+  <h3 style="margin-top:3rem">Where each scenario tends to go</h3>
+  <table>
+    <thead><tr><th>Scenario</th><th>What learners get wrong</th><th>Where to take it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Source selection</b><br><span class="pill b">One</span></td><td>Direct-messaging the migrant reads as diligence rather than as risk. Students are surprised it is the worst option.</td><td>Questions 01&ndash;03</td></tr>
+      <tr><td><b>Graphic accounts</b><br><span class="pill o">Two</span></td><td>Having learned to avoid sensationalism, learners over-correct and pick erasure. Both distractors fail, in opposite directions.</td><td>Questions 04&ndash;06</td></tr>
+      <tr><td><b>Provider interviews</b><br><span class="pill b">Three</span></td><td>The compassion misreading is the interesting one: a structural failure gets attributed to an individual&rsquo;s character.</td><td>Questions 04&ndash;06</td></tr>
+      <tr><td><b>Secondary traumatization</b><br><span class="pill o">Four</span></td><td>Some learners genuinely hold the &ldquo;push through it&rdquo; position. Handle the debrief carefully; this one is not abstract for everyone in the room.</td><td>Questions 07&ndash;09</td></tr>
+      <tr><td><b>The reflection</b><br><span class="pill b">Five</span></td><td>&ldquo;Omitting anything is hiding the truth&rdquo; is a real epistemic position, not just a wrong answer. Argue it out rather than marking it.</td><td>Questions 10&ndash;12</td></tr>
+      <tr><td><b>Revised opening judgement</b></td><td>The prediction screen catches the misconceptions before instruction. Compare the two sets in discussion.</td><td>Worksheet p.1 and p.3</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:3rem">Four commitments to state first</h3>
+  <ul class="limits" style="max-width:74ch">
+    <li><b>These are the course&rsquo;s standards, not universal ones.</b> Say so. A student who can articulate why a review board might draw a line differently has understood more than one who recites the answer.</li>
+    <li><b>Avoidance is not the safe option.</b> The commonest over-correction is to strip all difficult material. Erasure misrepresents the route and is marked as a failure here.</li>
+    <li><b>Do not let restraint become silence about violence.</b> Documented harm is named in this course. What is declined is dwelling on it.</li>
+    <li><b>Scoring is a gate, not a judgement of character.</b> A learner who gets three wrong first time and reasons their way through the feedback has done the work. The record shows both numbers for exactly this reason.</li>
+  </ul>
+
+  <h3 style="margin-top:3rem">Assessment</h3>
+  <p class="note">The 300-word ethics reflection is the graded artefact, drafted in three moves inside the module and carried into the assignment. The rubric criterion it serves is demonstrated restraint: specific omissions, specific reasons, and an analysis that points at a structure. A reflection that describes general principles without naming a single decision has not met it.</p>
+</section>
+</div>
+</script>
 <div id="teachers-content" hidden></div>
 <p class="sr-only" role="status" aria-live="polite" id="gate-live"></p>
 </div>
@@ -1251,199 +1305,6 @@ go(0);
   view(h === 'activity' || h === 'teachers' ? h : 'home');
 }());
 
-</script><script>
-/* Teachers' area gate.
-   The teachers content is not present in this file as readable text. It is XOR-encrypted
-   under a key derived from the passphrase by iterated SHA-256, and is only reconstructed
-   in memory once the correct passphrase is entered. No network call, no storage. */
-(function () {
-"use strict";
-
-var SALT = 'eda0752dd6c1e9b0';
-var ROUNDS = 50000;
-var VERIFY = '2f894ea9d85709f589507ee3730c7cd3';
-var PAYLOAD = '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';
-
-/* ---------------------------------------------------------------- sha-256 */
-var K = [
-  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-];
-
-function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
-
-function sha256(bytes) {
-  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-           0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-  var len = bytes.length, msg = bytes.slice(0), i, j;
-  msg.push(0x80);
-  while (msg.length % 64 !== 56) msg.push(0);
-  var bits = len * 8;
-  var hi = Math.floor(bits / 4294967296), lo = bits >>> 0;
-  msg.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
-  msg.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
-
-  var w = new Array(64);
-  for (i = 0; i < msg.length; i += 64) {
-    for (j = 0; j < 16; j++) {
-      w[j] = (msg[i + j * 4] << 24) | (msg[i + j * 4 + 1] << 16) |
-             (msg[i + j * 4 + 2] << 8) | msg[i + j * 4 + 3];
-    }
-    for (j = 16; j < 64; j++) {
-      var s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
-      var s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
-      w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
-    }
-    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
-    for (j = 0; j < 64; j++) {
-      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-      var ch = (e & f) ^ (~e & g);
-      var t1 = (h + S1 + ch + K[j] + w[j]) | 0;
-      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-      var maj = (a & b) ^ (a & c) ^ (b & c);
-      var t2 = (S0 + maj) | 0;
-      h = g; g = f; f = e; e = (d + t1) | 0;
-      d = c; c = b; b = a; a = (t1 + t2) | 0;
-    }
-    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
-    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
-  }
-  var out = [];
-  for (i = 0; i < 8; i++) {
-    out.push((H[i] >>> 24) & 255, (H[i] >>> 16) & 255, (H[i] >>> 8) & 255, H[i] & 255);
-  }
-  return out;
-}
-
-/* ---------------------------------------------------------------- encoding */
-function utf8Bytes(str) {
-  var out = [], i, c;
-  for (i = 0; i < str.length; i++) {
-    c = str.charCodeAt(i);
-    if (c < 0x80) out.push(c);
-    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
-    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
-      var c2 = str.charCodeAt(++i);
-      c = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
-      out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-    } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-  }
-  return out;
-}
-
-function utf8String(bytes) {
-  var out = '', i = 0, c, c2, c3, c4, cp;
-  while (i < bytes.length) {
-    c = bytes[i++];
-    if (c < 0x80) out += String.fromCharCode(c);
-    else if (c < 0xe0) { c2 = bytes[i++]; out += String.fromCharCode(((c & 31) << 6) | (c2 & 63)); }
-    else if (c < 0xf0) {
-      c2 = bytes[i++]; c3 = bytes[i++];
-      out += String.fromCharCode(((c & 15) << 12) | ((c2 & 63) << 6) | (c3 & 63));
-    } else {
-      c2 = bytes[i++]; c3 = bytes[i++]; c4 = bytes[i++];
-      cp = (((c & 7) << 18) | ((c2 & 63) << 12) | ((c3 & 63) << 6) | (c4 & 63)) - 0x10000;
-      out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 1023));
-    }
-  }
-  return out;
-}
-
-var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-function b64Bytes(str) {
-  var out = [], buf = 0, bits = 0, i, v;
-  for (i = 0; i < str.length; i++) {
-    v = B64.indexOf(str.charAt(i));
-    if (v < 0) continue;
-    buf = (buf << 6) | v; bits += 6;
-    if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); }
-  }
-  return out;
-}
-
-function hex(bytes) {
-  var s = '', i;
-  for (i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
-  return s;
-}
-
-/* ---------------------------------------------------------------- gate */
-function derive(pass) {
-  var k = sha256(utf8Bytes(SALT + pass)), i;
-  for (i = 0; i < ROUNDS; i++) k = sha256(k);
-  return k;
-}
-
-function unlock(pass) {
-  var k = derive(pass);
-  if (hex(sha256(k.concat(utf8Bytes(':check')))).slice(0, 32) !== VERIFY) return null;
-  var data = b64Bytes(PAYLOAD), out = new Array(data.length), block = null, i;
-  for (i = 0; i < data.length; i++) {
-    if (i % 32 === 0) block = sha256(k.concat(utf8Bytes(':' + (i / 32))));
-    out[i] = data[i] ^ block[i % 32];
-  }
-  return utf8String(out);
-}
-
-function init() {
-  var form = document.getElementById('gate-form');
-  if (!form) return;
-  var input = document.getElementById('gate-pass');
-  var err = document.getElementById('gate-error');
-  var btn = document.getElementById('gate-submit');
-  var host = document.getElementById('teachers-content');
-
-  function fail(msg) {
-    err.textContent = msg;
-    input.setAttribute('aria-invalid', 'true');
-    btn.disabled = false;
-    btn.textContent = 'Unlock';
-    input.focus();
-  }
-
-  input.oninput = function () {
-    err.textContent = '';
-    input.removeAttribute('aria-invalid');
-  };
-
-  form.onsubmit = function (e) {
-    if (e && e.preventDefault) e.preventDefault();
-    var pass = input.value.trim().toLowerCase();
-    if (!pass) { fail('Enter the passphrase to continue.'); return false; }
-    btn.disabled = true;
-    btn.textContent = 'Checking\u2026';
-    err.textContent = '';
-    /* let the button repaint before the key derivation blocks the thread */
-    setTimeout(function () {
-      var html;
-      try { html = unlock(pass); } catch (ex) { html = null; }
-      if (html === null) { fail('That passphrase is not correct.'); return; }
-      var gate = document.getElementById('gate');
-      if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
-      host.innerHTML = html;
-      host.removeAttribute('hidden');
-      var h = host.querySelector('h2');
-      if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
-      var live = document.getElementById('gate-live');
-      if (live) live.textContent = 'Teachers\u2019 area unlocked.';
-    }, 30);
-    return false;
-  };
-}
-
-if (document.readyState === 'loading' && window.addEventListener) {
-  window.addEventListener('DOMContentLoaded', init, false);
-} else {
-  init();
-}
-}());
-
-</script>
+</script><script src="assets/gate.js"></script>
 </body>
 </html>
