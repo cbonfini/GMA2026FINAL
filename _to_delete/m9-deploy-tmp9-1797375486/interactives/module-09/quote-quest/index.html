@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Quest — Identifying Immigration Rhetoric Across Ideologies</title>
+<meta name="description" content="Learning lab for Global Migration 101, Module 9. Match three political statements on immigration to their speakers, then analyze the patterns that emerge. Exercise designed by María D. Bermúdez.">
+<link rel="icon" type="image/png" href="../../../assets/img/RMCH_Icon_Color_web.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#073F64; --blue:#348DBC; --primary:#1D6E9E; --primary-050:#E7F2F9;
+  --gold:#F7A803; --gold-ink:#8A5C00; --terra:#A64B03; --green-ink:#4E7A1E;
+  --ink:#3F3F3A; --muted:#63635C; --line:#D4E2EC; --line-soft:#E4ECF2;
+  --bg:#F2F7FB; --surface:#FFFFFF;
+  --font-d:"Montserrat",Arial,sans-serif; --font-b:"Inter",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-b);color:var(--ink);background:var(--bg);line-height:1.55}
+button{font:inherit;cursor:pointer}
+a{color:var(--primary)}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;padding:12px 18px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#0E5584 70%,var(--primary) 100%);color:#fff;padding:54px 0 50px;position:relative;overflow:hidden}
+.hero::after{content:"\201C";position:absolute;right:16px;top:-60px;font-family:Georgia,serif;font-size:19rem;line-height:1;color:rgba(255,255,255,.08);pointer-events:none}
+.hero .kicker{font-family:var(--font-d);font-weight:800;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:0 0 14px;max-width:18ch}
+.hero .sub{font-size:clamp(1rem,2vw,1.15rem);color:#CBE0EF;max-width:56ch;margin:0 0 8px}
+.hero .credit{font-size:.88rem;color:#93B9D4;margin:0}
+.utilbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;max-width:980px;margin:14px auto 0;padding:0 20px}
+.main{max-width:980px;margin:16px auto 0;padding:0 20px 60px}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;box-shadow:0 10px 34px rgba(7,63,100,.08);padding:clamp(24px,4.5vw,46px);margin-bottom:22px}
+.sc-kicker{font-family:var(--font-d);font-weight:800;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.sc-kicker::after{content:"";height:3px;width:44px;background:var(--gold);border-radius:2px}
+h2{font-family:var(--font-d);font-weight:800;color:var(--navy);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.15;margin:0 0 12px}
+h3{font-family:var(--font-d);color:var(--navy);font-size:1.05rem;margin:0 0 8px}
+.lede{font-size:1rem;max-width:68ch;margin:0 0 6px}
+.fine{font-size:.85rem;color:var(--muted)}
+.quote-card{border:1px solid var(--line-soft);border-radius:14px;background:#FDFEFF;padding:22px 24px;margin-top:18px}
+.q-tag{display:inline-block;font-family:var(--font-d);font-weight:800;font-size:.8rem;letter-spacing:.14em;color:#fff;background:var(--navy);border-radius:7px;padding:5px 12px;margin-bottom:12px}
+blockquote{margin:0 0 16px;font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.65;color:#2E2E29;border-left:4px solid var(--gold);padding-left:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:block;border:2px solid var(--line);border-radius:11px;background:#fff;padding:11px 14px;font-size:.92rem;font-weight:600;color:var(--navy);cursor:pointer;transition:border-color .15s var(--ease),background .15s var(--ease)}
+.opt label:hover{border-color:var(--primary)}
+.opt input:checked + label{border-color:var(--navy);background:var(--primary-050)}
+.opt input:focus-visible + label{outline:3px solid var(--navy);outline-offset:2px}
+.quote-card.correct{border-color:#AFCB8A;background:#F8FBF2}
+.quote-card.wrong{border-color:#E0B28C;background:#FDF7F0}
+.verdict{display:none;margin-top:14px;border-radius:12px;padding:14px 18px;font-size:.95rem}
+.quote-card.correct .verdict,.quote-card.wrong .verdict{display:block}
+.quote-card.correct .verdict{background:#EFF5E8;border:1px solid #CBDFAF}
+.quote-card.wrong .verdict{background:#FDF0E6;border:1px solid #EAD2BC}
+.verdict .v-tag{display:block;font-family:var(--font-d);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.quote-card.correct .verdict .v-tag{color:var(--green-ink)}
+.quote-card.wrong .verdict .v-tag{color:var(--terra)}
+.prompts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin-top:14px}
+.pr{border:1px solid var(--line-soft);border-top:4px solid var(--gold);border-radius:12px;background:#FDFEFF;padding:12px 15px;font-size:.9rem}
+.pr strong{display:block;font-family:var(--font-d);color:var(--navy);margin-bottom:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:700;font-size:1rem;letter-spacing:.04em;border-radius:12px;padding:13px 26px;border:0;text-decoration:none;transition:transform .15s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#271C00;box-shadow:0 6px 20px rgba(247,168,3,.3)}
+.btn-quiet{background:var(--primary-050);color:var(--navy);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+#patterns{display:none}
+#patterns.open{display:block}
+.pattern-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:11px}
+.pattern-list li{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line-soft);border-radius:12px;background:#FDFEFF;padding:13px 17px;font-size:.95rem}
+.pattern-list .n{flex:none;font-family:var(--font-d);font-weight:800;color:var(--gold-ink);background:#FFF3D6;border-radius:8px;width:30px;height:30px;display:grid;place-items:center;font-size:.85rem}
+.pattern-list strong{color:var(--navy)}
+textarea{width:100%;min-height:200px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;color:var(--ink);resize:vertical;background:#FDFEFF}
+textarea:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-050)}
+.wc{font-size:.85rem;color:var(--muted);margin-top:6px}
+.wc.inrange{color:var(--green-ink);font-weight:600}
+.privnote{font-size:.85rem;color:var(--muted);margin-top:10px}
+.gma-paired{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:16px 0 6px;max-width:1000px}
+.gma-paired ol{margin:0;padding-left:20px;font-size:.95rem;line-height:1.5}
+footer{border-top:1px solid var(--line-soft);background:var(--surface);padding:20px;text-align:center;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="../../../assets/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the exercise</a>
+<div id="gma-sitebar" style="font-family:Montserrat,Arial,sans-serif;background:#fff;border-bottom:1px solid #e4ecf2;padding:9px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:9999"><a href="../../../index.html" style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;color:#073F64;text-decoration:none;letter-spacing:.03em"><img src="../../../assets/img/RMCH_Icon_Color_web.png" alt="" style="height:26px;width:auto">GLOBAL MIGRATION 101</a><nav aria-label="Course site" style="margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;font-family:Inter,Arial,sans-serif;font-size:.84rem"><a href="../../../index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Home</a><a href="../../../modules.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Modules</a><a href="../../../presentations/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Lectures</a><a href="../../../interactives.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;background:#eef4f9;color:#073F64;font-weight:600;white-space:nowrap">Interactives</a><a href="../../../interviews.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Interviews</a><a href="../../../glossary/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Glossary</a><a href="../../../resources.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Resources</a><a href="../../../teaching-guide.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Teaching Guide</a></nav></div><script>if(window.self!==window.top){var gsb=document.getElementById('gma-sitebar');if(gsb)gsb.style.display='none';}</script>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Global Migration 101 · Learning lab · Module 9 · Part 2</p>
+    <h1>Quote Quest: Identifying Immigration Rhetoric Across Ideologies</h1>
+    <p class="sub">Three public statements on immigration. Different decades, different countries, different political orientations. Match each to its speaker — then look at what the three have in common.</p>
+    <p class="credit">Exercise designed by María D. Bermúdez · 15&ndash;20 minutes · Answers stay on this page</p>
+  </div>
+</header>
+
+<div class="utilbar">
+  <a href="../../../modules/module-09.html" style="font-size:.88rem">&larr; Module 9: Borders, Sovereignty, and Policy</a>
+</div>
+
+<main class="main" id="main">
+
+<section class="card" aria-labelledby="ctx-title">
+  <p class="sc-kicker">Context</p>
+  <h2 id="ctx-title">Three statements, one task</h2>
+  <p class="lede">You will be given three public statements on immigration made by different political figures at different historical moments. Two speakers are American politicians representing different political parties; one is a British politician. Examine the language, concerns, and framing of each statement.</p>
+  <p class="lede"><strong>The speakers, in no particular order:</strong> Enoch Powell, 1968 (British Conservative politician) · Barack Obama, 2005 (U.S. Democratic Senator) · Donald Trump, 2016 (U.S. Republican presidential candidate).</p>
+  <p class="fine">For each quote: who said it, what is the primary concern, what language frames the problem, and what solution or value is asserted?</p>
+</section>
+
+<section class="card" aria-labelledby="match-title">
+  <p class="sc-kicker">Step 1 · Match the speaker</p>
+  <h2 id="match-title">Who said it?</h2>
+
+  <div class="quote-card" id="qc-a">
+    <span class="q-tag">Quote A</span>
+    <blockquote>&ldquo;There are among the immigrants who have come to live here in the last fifteen years or so, many thousands whose wish and purpose is to be integrated and whose every thought is bent in that direction. But to imagine that such a thing enters the heads of a great and growing majority of immigrants and their descendants is an absurd misconception, and a dangerous one.&rdquo;</blockquote>
+    <div class="opts" role="radiogroup" aria-label="Speaker of Quote A">
+      <span class="opt"><input type="radio" name="qa" id="qa-powell" value="powell"><label for="qa-powell">Enoch Powell, 1968</label></span>
+      <span class="opt"><input type="radio" name="qa" id="qa-obama" value="obama"><label for="qa-obama">Barack Obama, 2005</label></span>
+      <span class="opt"><input type="radio" name="qa" id="qa-trump" value="trump"><label for="qa-trump">Donald Trump, 2016</label></span>
+    </div>
+    <div class="verdict" id="v-a"></div>
+  </div>
+
+  <div class="quote-card" id="qc-b">
+    <span class="q-tag">Quote B</span>
+    <blockquote>&ldquo;Not everyone who seeks to join our country will be able to assimilate successfully. It is our right as a sovereign nation to choose immigrants that we think are the likeliest to thrive and flourish here.&rdquo;</blockquote>
+    <div class="opts" role="radiogroup" aria-label="Speaker of Quote B">
+      <span class="opt"><input type="radio" name="qb" id="qb-powell" value="powell"><label for="qb-powell">Enoch Powell, 1968</label></span>
+      <span class="opt"><input type="radio" name="qb" id="qb-obama" value="obama"><label for="qb-obama">Barack Obama, 2005</label></span>
+      <span class="opt"><input type="radio" name="qb" id="qb-trump" value="trump"><label for="qb-trump">Donald Trump, 2016</label></span>
+    </div>
+    <div class="verdict" id="v-b"></div>
+  </div>
+
+  <div class="quote-card" id="qc-c">
+    <span class="q-tag">Quote C</span>
+    <blockquote>&ldquo;We simply cannot allow people to pour into the United States undetected, undocumented, unchecked, and circumventing the line of people who are waiting patiently, diligently, and lawfully to become immigrants in this country.&rdquo;</blockquote>
+    <div class="opts" role="radiogroup" aria-label="Speaker of Quote C">
+      <span class="opt"><input type="radio" name="qc" id="qc-powell" value="powell"><label for="qc-powell">Enoch Powell, 1968</label></span>
+      <span class="opt"><input type="radio" name="qc" id="qc-obama" value="obama"><label for="qc-obama">Barack Obama, 2005</label></span>
+      <span class="opt"><input type="radio" name="qc" id="qc-trump" value="trump"><label for="qc-trump">Donald Trump, 2016</label></span>
+    </div>
+    <div class="verdict" id="v-c"></div>
+  </div>
+
+  <div class="prompts3">
+    <div class="pr"><strong>Primary concern</strong>What problem does each speaker say immigration creates?</div>
+    <div class="pr"><strong>Framing language</strong>Which specific words carry the frame?</div>
+    <div class="pr"><strong>Solution asserted</strong>What value or remedy is being claimed?</div>
+  </div>
+
+  <p style="margin-top:22px"><button class="btn btn-gold" id="checkBtn" disabled>Check my matches</button> <span class="fine" id="checkHint" style="margin-left:10px">Answer all three quotes first.</span></p>
+</section>
+
+<section class="card" id="patterns" aria-labelledby="pat-title">
+  <p class="sc-kicker">Step 2 · What emerges</p>
+  <h2 id="pat-title">Patterns across the spectrum</h2>
+  <p class="lede">Despite the different speakers, time periods, and political contexts, look at what the three statements share:</p>
+  <ol class="pattern-list">
+    <li><span class="n">01</span><div><strong>Cross-ideological consensus on restriction.</strong> All three speakers, regardless of party or country, frame immigration negatively — as a problem requiring management.</div></li>
+    <li><span class="n">02</span><div><strong>Shifting rationales.</strong> Powell emphasizes cultural incompatibility; Trump emphasizes selection criteria; Obama emphasizes legal procedure. The problem is diagnosed differently depending on political context.</div></li>
+    <li><span class="n">03</span><div><strong>Temporal trends.</strong> Powell (1968) and Trump (2016) both reference cultural and assimilative concerns; Obama (2005) frames the issue as procedural — a rhetorical evolution toward legal-technical language.</div></li>
+    <li><span class="n">04</span><div><strong>Consistent othering.</strong> All three quotes construct immigrants as a distinct group requiring management by the state, rather than as potential members of the political community.</div></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="write-title">
+  <p class="sc-kicker">Step 3 · Your analysis</p>
+  <h2 id="write-title">What does this exercise reveal?</h2>
+  <p class="lede">In 200&ndash;300 words, analyze: What patterns emerge when examining these three statements together? Despite the different speakers, time periods, and political contexts, what similarities do you observe in how immigration is framed as a &ldquo;problem&rdquo;? What does this exercise reveal about how immigration has been discussed across the political spectrum?</p>
+  <label class="sr-only" for="anText">Your 200 to 300 word analysis</label>
+  <textarea id="anText" placeholder="Write your analysis here&hellip;"></textarea>
+  <p class="wc" id="anCount">0 words · aim for 200&ndash;300</p>
+  <p style="margin-top:14px"><button class="btn btn-quiet" id="copyBtn" type="button">Copy my analysis</button></p>
+  <p class="privnote">Nothing you write here is saved or sent anywhere. Copy your text into your notes or your assignment before leaving the page.</p>
+</section>
+
+<section class="card" aria-labelledby="about-title">
+  <h2 id="about-title" style="font-size:1.3rem">About this learning lab</h2>
+  <p class="lede">Part 2 exercise of Module 9: Borders, Sovereignty, and Policy. The lecture section <em>From Useful to Dangerous</em> describes the securitization of migration — naming migration an existential threat so that extraordinary measures become normal. This exercise puts the words themselves on the table.</p>
+  <div class="gma-paired">
+    <div><h3>Undergraduate</h3><ol><li>Identify the tensions states face in regulating migration, and explain why the same tensions recur across very different countries</li></ol></div>
+    <div><h3>Graduate</h3><ol><li>Analyze sovereignty as both a legal principle and a political claim, accounting for its colonial construction and its contemporary purchase</li></ol></div>
+  </div>
+  <p class="fine" style="margin-top:12px">The Module 9 paired learning outcomes this lab supports. Exercise design: María D. Bermúdez. Sources: Powell, &ldquo;Rivers of Blood&rdquo; (1968); Obama, Senate floor speech on comprehensive immigration reform (2005); Trump, campaign statement (2016).</p>
+</section>
+
+</main>
+
+<footer>Global Migration 101 · Refugees &amp; Migrants in Our Common Home — Villanova University</footer>
+
+<script>
+(function(){
+'use strict';
+var KEY = { qa:'powell', qb:'trump', qc:'obama' };
+var INFO = {
+  qa: { who:'Enoch Powell, April 1968 — the &ldquo;Rivers of Blood&rdquo; speech.', note:'A British Conservative MP opposing Commonwealth immigration. His concern centers on integration failure and demographic change, in a language of incompatibility between immigrant groups and established British society. The speech provoked immediate backlash from his own party leader.' },
+  qb: { who:'Donald Trump, 2016 — presidential campaign statement.', note:'Frames immigration as a matter of national selection criteria and assimilative capacity. The emphasis on &ldquo;sovereign nation&rdquo; rights centers on state capacity to evaluate and choose immigrants based on potential success metrics.' },
+  qc: { who:'Barack Obama, 2005 — U.S. Senate floor speech.', note:'Then a Democratic Senator from Illinois, speaking on immigration reform. The concern is not cultural assimilation (as in Powell) or immigrant selection (as in Trump) but procedural integrity and legal orderliness — immigration framed as a regulatory problem rather than a cultural one.' }
+};
+var checkBtn = document.getElementById('checkBtn');
+var hint = document.getElementById('checkHint');
+function allAnswered(){
+  return ['qa','qb','qc'].every(function(n){ return document.querySelector('input[name='+n+']:checked'); });
+}
+document.addEventListener('change', function(e){
+  if(e.target.matches('input[type=radio]')){
+    checkBtn.disabled = !allAnswered();
+    hint.textContent = checkBtn.disabled ? 'Answer all three quotes first.' : 'Ready when you are.';
+  }
+});
+checkBtn.addEventListener('click', function(){
+  var allRight = true;
+  [['qa','a'],['qb','b'],['qc','c']].forEach(function(pair){
+    var name = pair[0], suf = pair[1];
+    var chosen = document.querySelector('input[name='+name+']:checked').value;
+    var card = document.getElementById('qc-'+suf);
+    var v = document.getElementById('v-'+suf);
+    var ok = chosen === KEY[name];
+    if(!ok) allRight = false;
+    card.classList.remove('correct','wrong');
+    card.classList.add(ok ? 'correct' : 'wrong');
+    v.innerHTML = '<span class="v-tag">' + (ok ? 'Correct' : 'Not quite') + '</span>' +
+      '<strong>' + INFO[name].who + '</strong> ' + INFO[name].note;
+  });
+  document.getElementById('patterns').classList.add('open');
+  hint.textContent = allRight ? 'All three matched. Now look at the patterns below.' : 'Read each explanation — then look at the patterns below.';
+  document.getElementById('patterns').scrollIntoView({behavior:'smooth', block:'start'});
+});
+var ta = document.getElementById('anText'), wc = document.getElementById('anCount');
+ta.addEventListener('input', function(){
+  var n = (ta.value.trim().match(/\S+/g) || []).length;
+  wc.textContent = n + ' words · aim for 200–300';
+  wc.className = 'wc' + (n >= 200 && n <= 300 ? ' inrange' : '');
+});
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var btn = this;
+  function done(ok){ btn.textContent = ok ? 'Copied ✓' : 'Select and copy manually'; setTimeout(function(){ btn.textContent = 'Copy my analysis'; }, 2200); }
+  var text = 'Quote Quest — my analysis\n\n' + ta.value;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}, function(){done(false);}); }
+  else { try { ta.select(); document.execCommand('copy'); done(true); } catch(e){ done(false); } }
+});
+})();
+</script>
+</body>
+</html>

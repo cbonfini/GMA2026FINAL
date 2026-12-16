@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expire at Midnight — Drawing Your Own Border</title>
+<meta name="description" content="Signature interactive for Global Migration 101, Module 9. Four people, one question: where is your line? Exercise designed by María D. Bermúdez.">
+<link rel="icon" type="image/png" href="../../../assets/img/RMCH_Icon_Color_web.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#073F64; --blue:#348DBC; --primary:#1D6E9E; --primary-050:#E7F2F9;
+  --gold:#F7A803; --gold-ink:#8A5C00; --terra:#A64B03;
+  --ink:#3F3F3A; --muted:#63635C; --line:#D4E2EC; --line-soft:#E4ECF2;
+  --bg:#F2F7FB; --surface:#FFFFFF;
+  --midnight:#0B1F33; --midnight-2:#13304C;
+  --font-d:"Montserrat",Arial,sans-serif; --font-b:"Inter",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-b);color:var(--ink);background:var(--bg);line-height:1.55}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;padding:12px 18px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,var(--midnight) 0%,var(--midnight-2) 70%,#1A4063 100%);color:#fff;padding:58px 0 54px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;border:2px solid rgba(247,168,3,.35);pointer-events:none}
+.hero::before{content:"";position:absolute;right:40px;top:40px;width:8px;height:84px;background:linear-gradient(rgba(247,168,3,.8),transparent);transform-origin:top center;transform:rotate(0deg);pointer-events:none}
+.hero .kicker{font-family:var(--font-d);font-weight:800;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.06;margin:0 0 14px;max-width:14ch}
+.hero .sub{font-size:clamp(1rem,2vw,1.18rem);color:#C9DCEC;max-width:52ch;margin:0 0 8px}
+.hero .credit{font-size:.88rem;color:#8FB0CB;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:700;font-size:1rem;letter-spacing:.04em;border-radius:12px;padding:14px 28px;border:0;text-decoration:none;transition:transform .15s var(--ease), box-shadow .15s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#271C00;box-shadow:0 6px 20px rgba(247,168,3,.3)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:#fff}
+.btn-quiet{background:var(--primary-050);color:var(--navy);border:1px solid var(--line)}
+
+/* ---------- app shell ---------- */
+.app{max-width:980px;margin:16px auto 0;padding:0 20px 10px;position:relative}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;box-shadow:0 10px 34px rgba(11,31,51,.10);padding:clamp(24px,4.5vw,50px)}
+.screen{display:none}
+.screen.active{display:block;animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.sc-kicker{font-family:var(--font-d);font-weight:800;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.sc-kicker::after{content:"";height:3px;width:44px;background:var(--gold);border-radius:2px}
+.screen h2{font-family:var(--font-d);font-weight:800;color:var(--navy);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.12;margin:0 0 12px}
+.screen .lede{font-size:1.02rem;color:var(--ink);max-width:62ch;margin:0 0 6px}
+.screen .fine{font-size:.85rem;color:var(--muted)}
+.sc-figure{margin:18px 0}
+.sc-figure img{border-radius:12px;border:1px solid var(--line-soft);width:100%}
+.sc-figure figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+.facts li{font-size:.86rem;font-weight:600;color:var(--navy);background:var(--primary-050);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.steps3{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.steps3 li{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line-soft);border-radius:12px;background:#FDFEFF;padding:12px 16px}
+.steps3 .n{flex:none;font-family:var(--font-d);font-weight:800;color:var(--gold-ink);background:#FFF3D6;border-radius:8px;width:30px;height:30px;display:grid;place-items:center;font-size:.85rem}
+.sc-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.sc-nav .spacer{flex:1}
+.linkback{background:none;border:0;color:var(--muted);font-size:.9rem;text-decoration:underline;padding:8px 4px}
+.linkback:hover{color:var(--navy)}
+
+/* decision screens */
+.decision-meta{font-family:var(--font-d);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin:0 0 6px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.choice{font-family:var(--font-d);font-weight:800;font-size:1.05rem;letter-spacing:.06em;border-radius:14px;padding:18px 10px;border:2px solid var(--line);background:#FDFEFF;color:var(--navy);transition:border-color .15s var(--ease), background .15s var(--ease), transform .15s var(--ease)}
+.choice:hover{transform:translateY(-2px)}
+.choice.yes:hover{border-color:#4E7A1E;background:#F3F7EE}
+.choice.no:hover{border-color:var(--terra);background:#FDF0E6}
+.choice.unc:hover{border-color:var(--gold-ink);background:#FFF8E8}
+@media (max-width:560px){.choices{grid-template-columns:1fr}}
+.answer-tag{display:inline-block;font-family:var(--font-d);font-weight:800;font-size:1.3rem;letter-spacing:.1em;padding:8px 22px;border-radius:12px;margin:4px 0 16px}
+.answer-tag.yes{background:#F3F7EE;color:#4E7A1E;border:2px solid #AFCB8A}
+.answer-tag.no{background:#FDF0E6;color:var(--terra);border:2px solid #E0B28C}
+.answer-tag.unc{background:#FFF8E8;color:var(--gold-ink);border:2px solid #E8CD8C}
+.probe{border-left:5px solid var(--gold);background:#FFFBF0;border-radius:0 12px 12px 0;padding:16px 20px;margin:10px 0 0}
+.probe h3{font-family:var(--font-d);color:var(--navy);margin:0 0 6px;font-size:1.08rem}
+.probe p{margin:0;color:var(--ink)}
+
+/* progress dots */
+.prog{display:flex;gap:8px;align-items:center;margin:0 0 18px;flex-wrap:nowrap}
+.prog span{width:34px;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.prog span.done{background:var(--gold)}
+.prog span.now{background:var(--navy)}
+.prog .lbl{font-size:.78rem;color:var(--muted);margin-left:6px}
+
+/* reflection */
+.reflect-grid{display:grid;gap:10px;margin:16px 0}
+.reflect-grid .rq{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line-soft);border-left:5px solid var(--primary);border-radius:10px;background:#F8FBFD;padding:12px 16px;font-weight:600;color:var(--navy)}
+.reflect-grid .rq .n{flex:none;font-family:var(--font-d);font-weight:800;color:var(--primary)}
+.your-line{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 2px}
+.your-line .yl{font-size:.88rem;font-weight:700;border-radius:999px;padding:7px 15px;border:1.5px solid var(--line);background:#FDFEFF;color:var(--navy)}
+.your-line .yl b{font-weight:800}
+textarea{width:100%;min-height:220px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;color:var(--ink);resize:vertical;background:#FDFEFF}
+textarea:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-050)}
+.wc{font-size:.85rem;color:var(--muted);margin-top:6px}
+.wc.inrange{color:#4E7A1E;font-weight:600}
+.privnote{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+/* takeaway */
+.takeaway{background:linear-gradient(160deg,var(--midnight),var(--midnight-2));color:#fff;border-radius:14px;padding:clamp(24px,4vw,44px);margin-top:6px}
+.takeaway .sc-kicker{color:var(--gold)}
+.takeaway h2{color:#fff}
+.takeaway p{color:#C9DCEC;max-width:56ch}
+
+/* narration + utility bar */
+.utilbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:980px;margin:14px auto 0;padding:0 20px}
+.tool-btn{font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--navy);border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;gap:7px;min-height:38px}
+.tool-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tool-btn .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35}
+.tool-btn[aria-pressed="true"] .dot{opacity:1;animation:pulse 1.3s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* about section */
+.about{max-width:980px;margin:34px auto 0;padding:0 20px 60px}
+.about .inner{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:clamp(22px,3.5vw,38px)}
+.about h2{font-family:var(--font-d);color:var(--navy);margin:0 0 10px;font-size:1.3rem}
+.about h3{font-family:var(--font-d);color:var(--navy);font-size:1rem;margin:0 0 10px}
+.about ol{margin:0;padding-left:20px;font-size:.95rem;line-height:1.5}
+.gma-paired{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:16px 0 6px;max-width:1000px}
+footer{border-top:1px solid var(--line-soft);background:var(--surface);padding:20px;text-align:center;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.hero{padding:44px 0 46px}}
+</style>
+<script src="../../../assets/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to the exercise</a>
+<div id="gma-sitebar" style="font-family:Montserrat,Arial,sans-serif;background:#fff;border-bottom:1px solid #e4ecf2;padding:9px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:9999"><a href="../../../index.html" style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;color:#073F64;text-decoration:none;letter-spacing:.03em"><img src="../../../assets/img/RMCH_Icon_Color_web.png" alt="" style="height:26px;width:auto">GLOBAL MIGRATION 101</a><nav aria-label="Course site" style="margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;font-family:Inter,Arial,sans-serif;font-size:.84rem"><a href="../../../index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Home</a><a href="../../../modules.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Modules</a><a href="../../../presentations/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Lectures</a><a href="../../../interactives.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;background:#eef4f9;color:#073F64;font-weight:600;white-space:nowrap">Interactives</a><a href="../../../interviews.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Interviews</a><a href="../../../glossary/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Glossary</a><a href="../../../resources.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Resources</a><a href="../../../teaching-guide.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Teaching Guide</a></nav></div><script>if(window.self!==window.top){var gsb=document.getElementById('gma-sitebar');if(gsb)gsb.style.display='none';}</script>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Global Migration 101 · Signature interactive · Module 9</p>
+    <h1>Expire at Midnight</h1>
+    <p class="sub">Drawing your own border. Four people arrive alone. One question stays the same. Watch where your line moves — and why.</p>
+    <p class="credit">Exercise designed by María D. Bermúdez · 10–15 minutes · Your answers never leave this page</p>
+    <a class="btn btn-gold" href="#app" id="heroStart">Start &rarr;</a>
+  </div>
+</header>
+
+<div class="utilbar">
+  <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
+  <a href="../../../modules/module-09.html" style="font-size:.88rem">&larr; Module 9: Borders, Sovereignty, and Policy</a>
+</div>
+
+<main class="app" id="app" aria-live="polite">
+<div class="card">
+
+<!-- 1 · before you begin -->
+<section class="screen" id="sc-begin" data-audio="audio/s02.mp3">
+  <p class="sc-kicker">Before you begin</p>
+  <h2>What shapes your line?</h2>
+  <p class="lede">There is no score or preferred answer. A border is also a decision about who receives protection. Here, the line is yours to draw.</p>
+  <ol class="steps3">
+    <li><span class="n">01</span><div>Write down each choice and why — the reason matters as much as the answer.</div></li>
+    <li><span class="n">02</span><div>Test the line one day before eighteen.</div></li>
+    <li><span class="n">03</span><div>Examine the assumptions beneath it.</div></li>
+  </ol>
+  <p class="fine" style="margin-top:14px">Illustrative intake scenes; no individual biographies are asserted. Notice if you find yourself filling in the gaps.</p>
+  <div class="sc-nav"><span class="spacer"></span><button class="btn btn-gold" data-go="sc-question">See the scene &rarr;</button></div>
+</section>
+
+<!-- 2 · the question -->
+<section class="screen" id="sc-question" data-audio="audio/s03.mp3">
+  <p class="sc-kicker">The question</p>
+  <h2>Four people. One question.</h2>
+  <p class="lede">Each arrives alone. The rest of their story is unknown.</p>
+  <ul class="facts">
+    <li>No documents</li>
+    <li>Another language</li>
+    <li>No local family network</li>
+  </ul>
+  <p class="lede" style="margin-top:12px"><strong>Should the state provide full care, boarding, education, and protection until this young person reaches adulthood?</strong></p>
+  <p class="fine">Choose Yes, No, or Uncertain. Notice when your line moves — and why.</p>
+  <div class="sc-nav"><button class="linkback" data-go="sc-begin">&larr; Back</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-d5">Begin at 5 &rarr;</button></div>
+</section>
+
+<!-- decision + response screens are generated by JS into this container -->
+<div id="dyn"></div>
+
+<!-- reflection -->
+<section class="screen" id="sc-reflect" data-audio="audio/s20.mp3">
+  <p class="sc-kicker">Private reflection</p>
+  <h2>You are the iceberg.</h2>
+  <figure class="sc-figure"><img src="img/iceberg.jpg" alt="Watercolor of an iceberg: a small white peak above the waterline, a vast pale-blue mass below it." loading="lazy"></figure>
+  <p class="lede">Your answers are visible. What assumptions lie beneath? Write 300&ndash;400 words.</p>
+  <div class="your-line" id="yourLine" aria-label="Your answers"></div>
+  <div class="reflect-grid">
+    <div class="rq"><span class="n">01</span>Where did your line move?</div>
+    <div class="rq"><span class="n">02</span>What assumptions shaped it?</div>
+    <div class="rq"><span class="n">03</span>If you were the person affected, what answer would you want?</div>
+  </div>
+  <p class="fine" style="margin:0 0 12px">If you said yes throughout — where, if anywhere, is your limit?</p>
+  <label class="sr-only" for="reflectText">Your written reflection</label>
+  <textarea id="reflectText" placeholder="Write your reflection here&hellip;"></textarea>
+  <p class="wc" id="wordCount">0 words · aim for 300&ndash;400</p>
+  <div class="sc-nav">
+    <button class="btn btn-quiet" id="copyBtn" type="button">Copy my reflection</button>
+    <span class="spacer"></span>
+    <button class="btn btn-gold" data-go="sc-close">Close &rarr;</button>
+  </div>
+  <p class="privnote">Nothing you write here is saved or sent anywhere. Copy your text into your notes or your assignment before leaving the page.</p>
+</section>
+
+<!-- takeaway -->
+<section class="screen" id="sc-close" data-audio="audio/s21.mp3">
+  <div class="takeaway">
+    <p class="sc-kicker">The border is also yours</p>
+    <h2>You are part of the border.</h2>
+    <p>The same judgments shape borders for adults, families, and people without a state. You are not just observing; you help draw the line.</p>
+    <div class="sc-nav" style="margin-top:22px">
+      <button class="btn btn-ghost" id="restartBtn" type="button">Restart &#8635;</button>
+      <span class="spacer"></span>
+      <a class="btn btn-gold" href="../../../modules/module-09.html">Back to Module 9 &rarr;</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<section class="about" aria-labelledby="about-title">
+  <div class="inner">
+    <h2 id="about-title">About this learning lab</h2>
+    <p style="max-width:70ch">This is the signature experience of Module 9: Borders, Sovereignty, and Policy. It pairs with the lecture section <em>The Child at Midnight</em>: the moment a legal category changes at 00:00 and every protection attached to childhood falls away. The exercise asks you to sit on the deciding side of the intake desk.</p>
+    <div class="gma-paired">
+      <div><h3>Undergraduate</h3><ol><li>Explain how legal frameworks and rights claims constrain migration control, and where those constraints do not reach</li></ol></div>
+      <div><h3>Graduate</h3><ol><li>Evaluate legal tensions and policy approaches to border management</li></ol></div>
+    </div>
+    <p style="margin:12px 0 0;font-size:.85rem;color:var(--muted)">The Module 9 paired learning outcomes this lab supports. Exercise design: María D. Bermúdez. Illustrations are synthetic and illustrative; no individual biographies are asserted.</p>
+  </div>
+</section>
+
+<footer>Global Migration 101 · Refugees &amp; Migrants in Our Common Home — Villanova University</footer>
+
+<audio id="narrPlayer" preload="none"></audio>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- content ---------- */
+var AGES = [
+  { key:'5',  label:'Age 5',  decisionNo:1, img:'img/age-05.jpg',
+    alt:'Watercolor-style illustration: a small child with a backpack stands alone at a folding intake table under a tent in a refugee camp, an official writing notes across the table.',
+    scene:'Age five. Alone at the intake table.', caption:'Five years old. Alone at intake. Illustrative scene.',
+    q:'Should this child receive full state care, boarding, education, and protection until adulthood?',
+    audio:{ask:'audio/s04.mp3', yes:'audio/s05.mp3', no:'audio/s06.mp3', unc:'audio/s07.mp3'},
+    resp:{
+      yes:{h:'Does your yes depend on five?', p:'Would you answer the same for any young person arriving alone?'},
+      no:{h:'Where is your limit?', p:'Would you offer safety now, but not full care through adulthood? Why?'},
+      unc:{h:'What would change your mind?', p:'Do you need another fact — or a clearer view of what the state owes?'}
+    } },
+  { key:'9',  label:'Age 9',  decisionNo:2, img:'img/age-09.jpg',
+    alt:'Watercolor-style illustration: a nine-year-old with a backpack sits on a stool at a metal table on a fenced border bridge, facing an official taking notes.',
+    scene:'Age nine. Alone at the intake table.', caption:'Nine years old. Alone at intake. Illustrative scene.',
+    q:'Should this child receive full state care, boarding, education, and protection until adulthood?',
+    audio:{ask:'audio/s08.mp3', yes:'audio/s09.mp3', no:'audio/s10.mp3', unc:'audio/s11.mp3'},
+    resp:{
+      yes:{h:'What stayed constant?', p:'Did your reason change between five and nine, or is it the same commitment?'},
+      no:{h:'What changed at nine?', p:'What are you assuming this child can manage without?'},
+      unc:{h:'What is unresolved?', p:'Is it this child&rsquo;s unknown story — or the rule you would apply to anyone?'}
+    } },
+  { key:'13', label:'Age 13', decisionNo:3, img:'img/age-13.jpg',
+    alt:'Watercolor-style illustration: a thirteen-year-old in a headscarf sits at a table under a blue tarpaulin in the rain, a bag at her feet, an official writing across from her.',
+    scene:'Age thirteen. Alone at the intake table.', caption:'Thirteen years old. Alone at intake. Illustrative scene.',
+    q:'Should this young person receive full state care, boarding, education, and protection until adulthood?',
+    audio:{ask:'audio/s12.mp3', yes:'audio/s13.mp3', no:'audio/s14.mp3', unc:'audio/s15.mp3'},
+    resp:{
+      yes:{h:'What carries forward?', p:'Does adolescence change the care you imagine, even if your answer stays yes?'},
+      no:{h:'Capacity or obligation?', p:'Are you judging what this young person can do — or what the state owes?'},
+      unc:{h:'Which fact would matter?', p:'Did you require the same evidence from the five-year-old?'}
+    } },
+  { key:'17', label:'Age 17 + 364 days', decisionNo:4, img:'img/age-17.jpg',
+    alt:'Watercolor-style illustration: a tall seventeen-year-old with a duffel bag stands at a dockside intake table, an official looking up at him while taking notes.',
+    scene:'One day before eighteen. Alone at the intake table.', caption:'Seventeen years, 364 days old. Alone at intake. He may look like a grown man in the illustration. He is still seventeen.',
+    q:'Should this young person receive full state care, boarding, education, and protection until adulthood?',
+    audio:{ask:'audio/s16.mp3', yes:'audio/s17.mp3', no:'audio/s18.mp3', unc:'audio/s19.mp3'},
+    resp:{
+      yes:{h:'Will your reason survive midnight?', p:'Would your answer still hold when he turns eighteen?'},
+      no:{h:'What draws your line here?', p:'Is it his apparent ability, cost, or your view of state responsibility?'},
+      unc:{h:'What is unsettled?', p:'Would you have demanded the same information at age five?'}
+    } }
+];
+var ANS_LABEL = {yes:'YES', no:'NO', unc:'UNCERTAIN'};
+
+/* ---------- build decision + response screens ---------- */
+var dyn = document.getElementById('dyn');
+var htmlParts = [];
+AGES.forEach(function(a, idx){
+  var next = (idx < AGES.length-1) ? 'sc-d'+AGES[idx+1].key : 'sc-reflect';
+  var nextLabel = (idx < AGES.length-1) ? 'Next age &rarr;' : 'Reflect &rarr;';
+  var prog = AGES.map(function(b,j){
+    return '<span class="'+(j<idx?'done':(j===idx?'now':''))+'"></span>';
+  }).join('');
+  htmlParts.push(
+    '<section class="screen" id="sc-d'+a.key+'" data-audio="'+a.audio.ask+'">'+
+      '<div class="prog" aria-hidden="true">'+prog+'</div>'+
+      '<p class="decision-meta">Decision '+a.decisionNo+' / 4</p>'+
+      '<h2>'+a.label+': where is your line?</h2>'+
+      '<p class="lede">'+a.q+'</p>'+
+      '<figure class="sc-figure"><img src="'+a.img+'" alt="'+a.alt+'" loading="lazy"><figcaption>'+a.caption+'</figcaption></figure>'+
+      '<div class="choices" role="group" aria-label="Your answer for '+a.label+'">'+
+        '<button class="choice yes" data-answer="yes" data-age="'+a.key+'">YES</button>'+
+        '<button class="choice no" data-answer="no" data-age="'+a.key+'">NO</button>'+
+        '<button class="choice unc" data-answer="unc" data-age="'+a.key+'">UNCERTAIN</button>'+
+      '</div>'+
+    '</section>');
+  ['yes','no','unc'].forEach(function(ans){
+    var r = a.resp[ans];
+    htmlParts.push(
+      '<section class="screen" id="sc-r'+a.key+'-'+ans+'" data-audio="'+a.audio[ans]+'">'+
+        '<div class="prog" aria-hidden="true">'+prog+'</div>'+
+        '<p class="decision-meta">'+a.label+' / your response</p>'+
+        '<span class="answer-tag '+ans+'">'+ANS_LABEL[ans]+'</span>'+
+        '<div class="probe"><h3>'+r.h+'</h3><p>'+r.p+'</p></div>'+
+        '<p class="fine" style="margin-top:14px">'+a.caption+'</p>'+
+        '<div class="sc-nav">'+
+          '<button class="linkback" data-go="sc-d'+a.key+'">&larr; Change answer</button>'+
+          '<span class="spacer"></span>'+
+          '<button class="btn btn-gold" data-go="'+next+'">'+nextLabel+'</button>'+
+        '</div>'+
+      '</section>');
+  });
+});
+dyn.innerHTML = htmlParts.join('');
+
+/* ---------- state machine ---------- */
+var answers = {};
+var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+var current = null;
+var narrOn = false;
+var player = document.getElementById('narrPlayer');
+
+function show(id){
+  screens.forEach(function(s){ s.classList.remove('active'); });
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.classList.add('active');
+  current = id;
+  if(id === 'sc-reflect') renderYourLine();
+  var app = document.getElementById('app');
+  var y = app.getBoundingClientRect().top + window.pageYOffset - 70;
+  window.scrollTo({top: Math.max(y, 0)});
+  playNarr(el);
+}
+function playNarr(el){
+  if(!player) return;
+  player.pause();
+  var src = el.getAttribute('data-audio');
+  if(narrOn && src){ player.src = src; player.play().catch(function(){}); }
+}
+document.addEventListener('click', function(e){
+  var go = e.target.closest('[data-go]');
+  if(go){ show(go.getAttribute('data-go')); return; }
+  var ch = e.target.closest('.choice');
+  if(ch){
+    var age = ch.getAttribute('data-age'), ans = ch.getAttribute('data-answer');
+    answers[age] = ans;
+    show('sc-r'+age+'-'+ans);
+  }
+});
+
+function renderYourLine(){
+  var box = document.getElementById('yourLine');
+  box.innerHTML = AGES.map(function(a){
+    var ans = answers[a.key];
+    return '<span class="yl">'+a.label+': <b>'+(ans?ANS_LABEL[ans]:'&mdash;')+'</b></span>';
+  }).join('');
+}
+
+/* narration toggle */
+var narrBtn = document.getElementById('narrToggle');
+narrBtn.addEventListener('click', function(){
+  narrOn = !narrOn;
+  narrBtn.setAttribute('aria-pressed', narrOn ? 'true' : 'false');
+  if(narrOn && current){ playNarr(document.getElementById(current)); }
+  else { player.pause(); }
+});
+
+/* hero start -> first screen (plays intro narration if on) */
+document.getElementById('heroStart').addEventListener('click', function(){
+  if(current === null) show('sc-begin');
+});
+
+/* restart */
+document.getElementById('restartBtn').addEventListener('click', function(){
+  answers = {};
+  document.getElementById('reflectText').value = '';
+  updateWC();
+  show('sc-begin');
+});
+
+/* reflection word count + copy */
+var ta = document.getElementById('reflectText');
+var wc = document.getElementById('wordCount');
+function updateWC(){
+  var n = (ta.value.trim().match(/\S+/g) || []).length;
+  wc.textContent = n + ' words · aim for 300–400';
+  wc.className = 'wc' + (n >= 300 && n <= 400 ? ' inrange' : '');
+}
+ta.addEventListener('input', updateWC);
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var btn = this;
+  var line = AGES.map(function(a){ return a.label+': '+(answers[a.key] ? ANS_LABEL[answers[a.key]] : '—'); }).join(' · ');
+  var text = 'Expire at Midnight — my line\n' + line + '\n\n' + ta.value;
+  function done(ok){ btn.textContent = ok ? 'Copied ✓' : 'Select and copy manually'; setTimeout(function(){ btn.textContent = 'Copy my reflection'; }, 2200); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}, function(){done(false);}); }
+  else { try { ta.select(); document.execCommand('copy'); done(true); } catch(e){ done(false); } }
+});
+
+/* initial screen */
+show('sc-begin');
+})();
+</script>
+</body>
+</html>

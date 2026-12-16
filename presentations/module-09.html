@@ -4,18 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture: Borders, Sovereignty, and Policy — Global Migration 101</title>
-<meta name="description" content="Narrated, accessible lecture deck for Global Migration 101: Borders, Sovereignty, and Policy.">
+<meta name="description" content="Narrated, accessible lecture deck for Global Migration 101: Borders, Sovereignty, and Policy. Three parts: What are borders? The Borderlands. How borders define us.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../assets/img/RMCH_Icon_Color_web.png">
 <link rel="stylesheet" href="../assets/css/deck.css">
+<style>
+
+/* ---- Module 09 deck additions ---- */
+.s-figure { margin: 10px 0 14px; }
+.s-figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-soft); display: block; background:#fff; }
+.s-figure figcaption { font-size: .78rem; color: var(--text-muted); margin-top: 6px; }
+.divider-part { font-family: var(--font-display); font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--primary-700); font-size: .85rem; margin: 0 0 6px; }
+.divider-title { text-transform: uppercase; letter-spacing: .02em; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.4rem) !important; }
+.roadmap { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 11px; }
+.roadmap li { display: flex; gap: 14px; align-items: center; border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 16px; background: #FDFEFF; }
+.roadmap .rm-n { font-family: var(--font-display); font-weight: 800; color: var(--primary); font-size: 1.15rem; }
+.roadmap strong { display: block; color: var(--navy); font-family: var(--font-display); }
+.roadmap span:not(.rm-n) { color: var(--text-muted); font-size: .92rem; }
+.stepstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+.stepstrip .step { border: 1px solid var(--border-soft); border-top: 4px solid var(--primary); border-radius: 12px; background: #FDFEFF; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+.stepstrip .st-n { font-family: var(--font-display); font-weight: 800; color: var(--primary); font-size: .85rem; }
+.stepstrip strong { color: var(--navy); font-family: var(--font-display); font-size: .98rem; }
+.stepstrip span:not(.st-n) { color: var(--text-muted); font-size: .86rem; line-height: 1.4; }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 11px; margin-top: 12px; }
+.trio-card { border: 1px solid var(--border-soft); border-left: 5px solid var(--brand-blue); border-radius: 10px; background: #F8FBFD; padding: 13px 16px; display: flex; flex-direction: column; gap: 4px; }
+.trio-card strong { color: var(--primary-700); font-family: var(--font-display); }
+.trio-card span { color: var(--text); font-size: .92rem; line-height: 1.45; }
+.trio-card .tc-src { color: var(--text-muted); font-size: .78rem; font-weight: 600; }
+.hub { margin-top: 14px; }
+.hub-center { margin: 0 auto 14px; width: max-content; max-width: 100%; font-family: var(--font-display); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--primary); border-radius: 999px; padding: 10px 26px; font-size: .95rem; box-shadow: 0 4px 14px rgba(29,110,158,.25); }
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 11px; }
+.hub-card { border: 1px solid var(--border-soft); border-top: 4px solid var(--acc-gold); border-radius: 12px; background: #FDFEFF; padding: 13px 16px; }
+.hub-card strong { display: block; color: var(--navy); font-family: var(--font-display); margin-bottom: 3px; }
+.hub-card span { color: var(--text-muted); font-size: .92rem; }
+.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.tc-col { border: 1px solid var(--border-soft); border-radius: 12px; background: #FDFEFF; padding: 16px 18px; text-align: center; }
+.tc-head { font-family: var(--font-display); font-weight: 700; color: var(--primary-700); font-size: .92rem; letter-spacing: .05em; text-transform: uppercase; margin: 0 0 10px; }
+.tc-step { margin: 0; font-weight: 650; color: var(--navy); background: var(--primary-050); border-radius: 8px; padding: 8px 10px; }
+.tc-arrow { margin: 4px 0; color: var(--primary); font-size: 1.1rem; }
+.tc-note { margin: 10px 0 0; font-size: .88rem; color: var(--text-muted); }
+.rings-wrap { margin: 8px auto 0; max-width: 760px; width: 100%; }
+.rings { width: 100%; height: auto; display: block; }
+.ring-label { font-family: Montserrat, Inter, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 4px; }
+.ring-border { fill: #1D6E9E; }
+.ring-boundary { fill: #A64B03; }
+.ring-sub { font-family: Inter, sans-serif; font-size: 18px; fill: #63635C; }
+.ring-note { font-family: Inter, sans-serif; font-style: italic; font-size: 16px; fill: #A64B03; }
+.ages-row { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; align-items: baseline; margin: 12px 0 0; font-family: var(--font-display); font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+.ages-row .ages-arrow { color: var(--terra); }
+.myth-pair.compacts .myth { background: var(--primary-050); }
+.myth-pair.compacts .myth .mtag { color: var(--primary-700); }
+@media (max-width: 640px) {
+  .stepstrip { grid-template-columns: 1fr 1fr; }
+  .twocol { grid-template-columns: 1fr; }
+}
+@media print { .s-figure img { max-height: 320px; object-fit: contain; } }
+</style>
 <script src="../assets/js/gate.js"></script>
 </head>
 <body>
 <a class="skip" href="#stage">Skip to slides</a>
 <header class="deck-top">
   <a class="back" href="../index.html">Home</a>
-  <a class="back" href="../modules/module-09.html">← Module page</a>
+  <a class="back" href="../modules/module-09.html">&larr; Module page</a>
   <p class="deck-name">Borders, Sovereignty, and Policy</p>
   <div class="deck-tools">
     <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
@@ -25,382 +77,478 @@
 
 <main class="stage" id="stage" aria-label="Lecture slides: Borders, Sovereignty, and Policy">
 <section class="slide cover" id="s1" data-kind="cover" data-audio="audio/module-09/slide-01.mp3">
+<p class="s-eyebrow">cover</p>
 <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
 <p class="s-eyebrow">Global Migration 101 · Systems &amp; Governance</p>
 <h1>Borders, Sovereignty, and Policy</h1>
-<p class="s-subtitle">How do states regulate migration — and what legal, ethical, and practical limits constrain that authority?</p>
-<div class="chips"><span class="chip">Legal</span><span class="chip">Analytical</span></div>
-<p class="s-lede" style="margin-top:18px;font-size:.82rem">Statistics updated June 2026 (UNHCR Global Trends 2026, IOM World Migration Report 2026). Audio narration may cite the earlier end-2024 figures.</p>
+<p class="s-subtitle">A border may look like a line on a map — its effects are made through laws, institutions, and judgments about belonging.</p>
+<div class="chips"><span class="chip">What are borders?</span><span class="chip">The Borderlands</span><span class="chip">How borders define us</span></div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Narration transcript</h3><p>Migration governance sits at the intersection of two powerful but sometimes incompatible principles: state sovereignty — the right of a government to control who enters its territory — and international human rights law, which constrains how that control may be exercised. This module examines how borders work legally and practically, what tools states use to manage migration, and where the tension between domestic authority and international obligation plays out in law, policy, and lived experience.</p>
+<h3>Narration transcript</h3><p>Welcome to Module Nine: Borders, Sovereignty, and Policy. A border may look like a line on a map, but its effects are made through laws, institutions, and judgments about belonging. In this lecture, we follow the border from the idea behind it, to the tools used to enforce it, to the way those tools shape human lives. Keep one question in mind: not only where is the border, but what does it do?</p>
 </aside>
 </section>
 
-<section class="slide" id="s2" data-kind="concept" data-audio="audio/module-09/slide-02.mp3">
-<p class="s-eyebrow">Concept</p>
-<h2>State Sovereignty and the Right to Control Migration</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Under international law, states retain the sovereign right to control admission to their territory.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Hollifield&#x27;s concept of the &#x27;liberal paradox&#x27;</span><span class="pt-src">Hollifield&#x27;s, 2004</span> <span class="pt-more">liberal democracies face a structural tension between the economic openness they need (requiring labor mobility) and …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The &#x27;migration state&#x27; concept</span> <span class="pt-more">as states have built more elaborate border control apparatus, they have also accumulated more international legal …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Historical evolution</span> <span class="pt-more">the universalized system of passports and visas as a requirement for movement emerged after World War I.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The politics-policy gap</span><span class="pt-src">Castles, 2004</span> <span class="pt-more">public demand for strict immigration control consistently outstrips what governments can achieve in practice.</span></span></li>
+<section class="slide" id="s2" data-kind="framework" data-audio="audio/module-09/slide-02.mp3">
+<p class="s-eyebrow">Module 09 · The roadmap</p>
+<h2>Three parts. One question.</h2>
+<p class="s-subtitle">How do borders become lived decisions?</p>
+<figure class="s-figure"><img src="img/module-09/art-4.jpg" alt="Three watercolor icons: a folded map with a line between two figures, a border booth with a stamped document, and a person with an identity card, shield, and house." loading="lazy"></figure>
+<ol class="roadmap">
+<li><span class="rm-n">01</span><div><strong>What are borders?</strong><span>How a line is imagined</span></div></li>
+<li><span class="rm-n">02</span><div><strong>The Borderlands</strong><span>How control is carried out</span></div></li>
+<li><span class="rm-n">03</span><div><strong>How borders define us</strong><span>How sorting follows people</span></div></li>
 </ol>
-<div class="s-callout"><span class="ctag">Key point</span>Hollifield (2004): the &#x27;liberal paradox&#x27; — liberal states need open economies but face political pressure for closed borders. Rights-based constraints limit closure, while economic interests limit openness. The result is permanent tension.</div>
+<div class="s-callout"><span class="ctag">The arc</span>From line, to control, to lived consequence.</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>Under international law, states retain the sovereign right to control admission to their territory; no treaty generally requires a state to admit non-citizens (with narrow exceptions such as diplomatic status and refugee non-refoulement).</li>
-<li>Hollifield&#x27;s (2004) concept of the &#x27;liberal paradox&#x27;: liberal democracies face a structural tension between the economic openness they need (requiring labor mobility) and the political pressure for closure; rights-based constraints inscribed in constitutions and international treaties limit what governments can actually do to exclude.</li>
-<li>The &#x27;migration state&#x27; concept: as states have built more elaborate border control apparatus, they have also accumulated more international legal obligations — creating a ratchet effect in which more control generates more legal vulnerability.</li>
-<li>Historical evolution: the universalized system of passports and visas as a requirement for movement emerged after World War I; prior to 1914, much of international movement was relatively unrestricted; border control is a twentieth-century institutional construction, not a natural feature of the international order.</li>
-<li>The politics-policy gap: public demand for strict immigration control consistently outstrips what governments can achieve in practice; Stephen Castles (2004) argues this is because migration is a social transformation process, not a manageable flow — states are trying to control something that operates at a deeper level than policy can reach.</li>
-</ul>
-<h3>Instructor notes</h3><p>Begin by establishing the baseline: international law does give states broad rights to control entry. This is important to acknowledge before introducing the constraints, so students don&#x27;t misread the legal framework. The liberal paradox concept helps explain why immigration policy so often frustrates everyone — restrictionists find restrictions don&#x27;t work, and advocates find protections are inadequate. Hollifield&#x27;s article is foundational reading for graduate students.</p>
-<h3>Narration transcript</h3><p>Let us start from the most basic legal principle: states have the right to control their borders. This is a foundational element of the Westphalian system of sovereign states — the right to determine who may enter your territory is one of the core attributes of sovereignty, and no general international treaty overrides it. But James Hollifield&#x27;s influential 2004 analysis identified what he called the &#x27;liberal paradox&#x27;: wealthy liberal democracies need open economies to function. They need migrant labor, capital mobility, and trade. But they also face intense political pressure for immigration restriction. And critically, they have inscribed rights-based constraints into their own constitutions, courts, and treaty obligations that limit how far they can actually go in restricting entry. Courts strike down deportation orders. International obligations require asylum processes. Anti-discrimination law constrains enforcement. Hollifield&#x27;s point is that liberal democracies are, in a structural sense, unable to fully control immigration even when they want to — not because borders are open, but because their own legal commitments constrain the tools available. This is why every major receiving country has a politics-policy gap: politicians promise more control than the legal and institutional system can deliver.</p>
+<h3>Narration transcript</h3><p>We will move through three connected parts. First, we ask what a border is, and how people decide who belongs on either side. Then we enter the borderlands, where policies and categories become checkpoints, procedures, and decisions. Finally, we look beyond the crossing itself to ask how borders continue to shape people’s rights and sense of belonging. Together, these parts take us from the imagined line, through the machinery of control, to its lived consequences.</p>
 </aside>
 </section>
 
-<section class="slide" id="s3" data-kind="definition" data-audio="audio/module-09/slide-03.mp3">
-<p class="s-eyebrow">Definition</p>
-<h2>The 1951 Refugee Convention and Non-Refoulement</h2>
+<section class="slide" id="s3" data-kind="concept" data-audio="audio/module-09/slide-03.mp3">
+<p class="s-eyebrow">Part One · The idea of a border</p>
+<h2>The Unknown Beyond</h2>
+<figure class="s-figure"><img src="img/module-09/art-5.jpg" alt="Watercolor landscape split by a winding dark line: cultivated, familiar farmland on one side; the same land fading into pale, uncertain mist on the other." loading="lazy"><figcaption>Conceptual illustration</figcaption></figure>
+<div class="s-callout"><span class="ctag">Hold this</span>We decide where the border starts — and where it ends.</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>What do borders represent? At their simplest, they are lines. At their deepest, they represent our fears of what lies on the other side. The unknown - everything beyond our control- has always existed. And we have always drawn lines between ourselves and it. Those lines separated the world we understood from the world we did not. They protected the familiar from the foreign. The safe from the dangerous.</p><p>Once we draw the border, we fill the space beyond it. We project everything that frightens us onto the unknown. People fill the unknown that surrounds them with what they fear in themselves and what they fear in their own society. The unknown becomes a screen for our anxieties. You confront a world that is not your own, and it is uncontrolled and disordered. That disorder is partly real. But much of it is our own fear made visible.</p><p>This is not modern. It is ancient. Every culture has stories about the boundary between the civilized and the wild, the human and the inhuman, the order we have created and the chaos we have not. The unknown is usually defined as uncultivated, uninhabited by people like us, a liminal space. But here is what matters: what we call unknown, what we call dangerous, what we call &quot;other&quot; - that is a human construct. We decide where the border starts and where it ends.</p>
+</aside>
+</section>
+
+<section class="slide" id="s4" data-kind="definition" data-audio="audio/module-09/slide-04.mp3">
+<p class="s-eyebrow">Part One · Two kinds of line</p>
+<h2>The Boundary of Belonging</h2>
+<p class="s-lede">Crossing is not the same as belonging.</p>
+<figure class="s-figure"><img src="img/module-09/art-6.jpg" alt="Watercolor of a tall border fence running through an open desert landscape toward distant mountains." loading="lazy"><figcaption>Conceptual illustration</figcaption></figure>
 <dl class="defs">
-<div class="def-row"><dt>The 1951 Refugee Convention and its 1967 Protocol form the cornerstone of international refugee law.</dt><dd></dd></div>
-<div class="def-row"><dt>Article 33</dt><dd>the principle of non-refoulement prohibits states from returning a person to a territory where they face persecution.</dd></div>
-<div class="def-row"><dt>Non-refoulement applies not only at the border but also extraterritorially wherever a state exercises effective jurisdiction or control.</dt><dd></dd></div>
-<div class="def-row"><dt>Article 1F exclusions</dt><dd>the Convention excludes from refugee protection those who have committed crimes against peace, war crimes, crimes …</dd></div>
-<div class="def-row"><dt>The Convention&#x27;s temporal limitation (originally for events before 1951) was removed by the 1967 Protocol, making it apply to all refugee situations globally.</dt><dd></dd></div>
+<div class="def-row"><dt>Territorial border</dt><dd>A line that allocates jurisdiction.</dd></div>
+<div class="def-row"><dt>Social boundary</dt><dd>A line that sorts recognition and membership.</dd></div>
 </dl>
-<div class="s-callout"><span class="ctag">Definition</span>149 states are party to the 1951 Refugee Convention or 1967 Protocol. Non-refoulement is widely argued to bind even non-party states as customary international law, though its precise status remains debated.</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>The 1951 Refugee Convention and its 1967 Protocol form the cornerstone of international refugee law; 149 states are party to the Convention, the Protocol, or both, making it one of the most widely ratified human rights treaties.</li>
-<li>Article 33: the principle of non-refoulement prohibits states from returning a person to a territory where they face persecution; this is widely argued to bind even non-party states as customary international law, though scholars debate whether it has attained jus cogens status — under customary international law.</li>
-<li>Non-refoulement applies not only at the border but also extraterritorially wherever a state exercises effective jurisdiction or control — a contested but increasingly accepted interpretation that makes interdiction at sea and offshore processing legally problematic.</li>
-<li>Article 1F exclusions: the Convention excludes from refugee protection those who have committed crimes against peace, war crimes, crimes against humanity, or serious non-political crimes outside the country of refuge — these exclusions are intended to be narrowly construed but are sometimes applied broadly.</li>
-<li>The Convention&#x27;s temporal limitation (originally for events before 1951) was removed by the 1967 Protocol, making it apply to all refugee situations globally; this universal application created the modern global refugee protection system.</li>
-</ul>
-<h3>Instructor notes</h3><p>Faculty may need to explain jus cogens — the category of peremptory norms from which no derogation is permitted under any circumstances. To the extent non-refoulement binds states as customary law, even states that have not ratified the Convention are theoretically bound. In practice, enforcement mechanisms are weak. Graduate students should engage with the legal debate about extraterritoriality, which is the most contested area of contemporary refugee law. Lindsay Harris (U of San Francisco Law) and Michele Pistone (Villanova) bring expert legal grounding for these issues.</p>
-<h3>Narration transcript</h3><p>The 1951 Refugee Convention is the foundation of international refugee protection law. Adopted in the aftermath of World War II, it defines who a refugee is and what protections they are entitled to. The most critical provision is Article 33: no state shall return a refugee to a country where their life or freedom would be threatened. This is the principle of non-refoulement. It has a special status in international law: it is widely argued to bind states as customary international law — with some scholars, though not all, regarding it as a peremptory (jus cogens) norm, binding even on states that have not ratified the Convention. One hundred and forty-nine states are parties to the Convention or its 1967 Protocol, which removed the original temporal and geographic limitations. But legal clarity about what non-refoulement requires in principle has not translated into consistent application in practice. The most contested contemporary question is whether non-refoulement applies extraterritorially — that is, whether a state violates the principle when it intercepts people on the high seas or in foreign territory before they ever reach its border. International human rights bodies have increasingly said yes. States have largely tried to avoid that conclusion.</p>
-</aside>
-</section>
-
-<section class="slide" id="s4" data-kind="framework" data-audio="audio/module-09/slide-04.mp3">
-<p class="s-eyebrow">Framework</p>
-<h2>Immigration Policy Tools: Visas, Quotas, Pathways</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Visa systems</span> <span class="pt-more">pre-entry screening through visa requirements constitutes the most powerful migration control mechanism.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Admissions quotas and caps</span> <span class="pt-more">numerical limits on categories of legal entry (employment visas, family reunification, humanitarian admissions) are the …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Labor migration pathways</span> <span class="pt-more">H-1B visas (US), Tier 2 skilled worker visas (UK), and seasonal worker programs create legal channels for specific …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Family reunification</span> <span class="pt-more">in most OECD countries, family reunification is the single largest category of legal permanent immigration.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Temporary protection status (TPS)</span> <span class="pt-more">a category used by the US and other states to grant temporary legal status to nationals of countries experiencing crisis.</span></span></li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>Visa requirements are not applied uniformly: a Finnish passport enables visa-free access to 186 countries; an Afghan passport to about 28. Nationality determines mobility — not individual characteristics.</div>
-<aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>Visa systems: pre-entry screening through visa requirements constitutes the most powerful migration control mechanism; wealthy states impose visa requirements on nationals of countries with high emigration pressure while maintaining visa-free access for nationals of wealthy origin states — structuring mobility by nationality.</li>
-<li>Admissions quotas and caps: numerical limits on categories of legal entry (employment visas, family reunification, humanitarian admissions) are the primary domestic policy instruments; the US admits approximately 1.1 million lawful permanent residents annually; the UK and Canada use points-based systems that score applicants on human capital criteria.</li>
-<li>Labor migration pathways: H-1B visas (US), Tier 2 skilled worker visas (UK), and seasonal worker programs create legal channels for specific labor needs while excluding most would-be migrants from legal pathways — creating incentives for irregular entry.</li>
-<li>Family reunification: in most OECD countries, family reunification is the single largest category of legal permanent immigration; political efforts to restrict it (Canada&#x27;s &#x27;points system&#x27; reforms, UK spousal income thresholds) generate significant human rights concerns about family integrity.</li>
-<li>Temporary protection status (TPS): a category used by the US and other states to grant temporary legal status to nationals of countries experiencing crisis — currently used for Venezuelans, Ukrainians, and others — with periodic renewal uncertainty creating long-term status precarity.</li>
-</ul>
-<h3>Instructor notes</h3><p>The comparative visa index point is highly effective for illustrating structural inequality in the global mobility regime. Most students are unaware that passport power varies so dramatically by nationality. This is worth spending time on because it concretizes an otherwise abstract point about how the international system structures who can move freely and who cannot. The points-based system debate is a good comparative policy discussion, especially contrasting UK, Canadian, and Australian approaches.</p>
-<h3>Narration transcript</h3><p>States use a range of tools to control who enters legally. The most powerful is the visa system — a pre-entry screening mechanism that requires travelers to obtain permission before boarding a flight or crossing a border. Visa requirements are not applied equally: wealthy states grant visa-free access to nationals of other wealthy states while requiring visas from nationals of countries with high emigration pressure. This means that your passport — your nationality — largely determines your mobility in the modern world. A Finnish passport provides visa-free access to 186 countries. An Afghan passport provides it to about 28. This passport privilege is not based on individual characteristics. It is based on where you were born. Beyond visas, states use numerical quotas, points-based admissions systems, and categorical pathways — for skilled workers, family members, and humanitarian cases — to manage legal entry. These systems shape incentives powerfully: when legal pathways are narrow or inaccessible, irregular entry becomes more likely. Understanding the architecture of legal admissions is essential for understanding why so much migration is characterized as irregular.</p>
+<h3>Narration transcript</h3><p>In this module, we ask what borders are, but the answer is not simple. Borders are lines, yes. But they are also ideas, decisions, stories we tell about who we are and who we are not. They are as much psychological as they are physical.</p><p>There is a contradiction at the heart of every border. It surrounds us, yet it is far away. It is both of us and not of us. It defines us by excluding others. A border is a line drawn across territory, but more importantly, it is a line drawn through people - dividing those who belong from those who are merely allowed. And that division is never natural. It is always constructed. It is always chosen.</p><p>Borders tell us what a society fears, what it values, what it is willing to defend. And they have been part of human organization since humans first organized. The specific shape of borders changes. The border policies we implement change with time, and the power of borders to define identity changes with it.</p><p>But the impulse to draw a line between ourselves and the other, between safety and threat, between order and chaos - that impulse is ancient.</p><p>This module traces that history. In each period, the border looks different. But the psychological work it does - the way it makes us safe by making someone else foreign - remains constant.</p>
 </aside>
 </section>
 
 <section class="slide" id="s5" data-kind="case" data-audio="audio/module-09/slide-05.mp3">
-<p class="s-eyebrow">Case study</p>
-<h2>Comparing Immigration Systems: US, Canada, EU, Australia</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">United States</span> <span class="pt-more">a mixed system combining family-based (approximately 65 percent of lawful permanent residence), employment-based …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Canada</span> <span class="pt-more">a points-based Express Entry system scores applicants on human capital (education, language, work experience, age).</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Australia</span> <span class="pt-more">a similar points-based system for skilled migration combined with a humanitarian program.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">European Union</span> <span class="pt-more">no single EU immigration system.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Comparative finding</span> <span class="pt-more">no system has resolved the policy paradoxes Hollifield identified.</span></span></li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>The Dublin Regulation (replaced by the AMMR in June 2026) assigned asylum responsibility to the EU country of first arrival — generating structural overload in Greece and Italy, and incentivizing onward unauthorized movement by asylum seekers to reach preferred destinations.</div>
+<p class="s-eyebrow">Case · Classical Athens</p>
+<h2>Athens and the Internal Line</h2>
+<figure class="s-figure"><img src="img/module-09/art-7.jpg" alt="Watercolor of the classical Athenian agora: market stalls, citizens and workers in conversation, the Acropolis above." loading="lazy"><figcaption>Conceptual illustration, not an exact historical reconstruction</figcaption></figure>
+<div class="s-callout"><span class="ctag">One city. Different standing.</span>Citizens, metics, and enslaved people lived within the same city, but did not share the same political rights. The boundary ran through society.</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>United States: a mixed system combining family-based (approximately 65 percent of lawful permanent residence), employment-based (approximately 13 percent), and humanitarian (approximately 13 percent) admissions; the diversity visa lottery adds approximately 50,000 annually; the undocumented population is estimated at 10-12 million.</li>
-<li>Canada: a points-based Express Entry system scores applicants on human capital (education, language, work experience, age); family class and humanitarian categories supplement economic immigration; Canada&#x27;s federal-provincial dynamics allow regional immigration programs addressing local labor shortages.</li>
-<li>Australia: a similar points-based system for skilled migration combined with a humanitarian program; offshore detention of unauthorized maritime arrivals at Nauru and Manus Island (Papua New Guinea) has been condemned by UN human rights bodies but has continued under successive governments.</li>
-<li>European Union: no single EU immigration system; Schengen creates internal free movement among 29 member states; the Dublin Regulation — replaced in June 2026 by the Asylum and Migration Management Regulation (AMMR) — assigned asylum responsibility to the first state of arrival — generating disproportionate burden on frontline states like Greece and Italy and producing systematic asylum seeker suffering.</li>
-<li>Comparative finding: no system has resolved the policy paradoxes Hollifield identified; all face irregular migration flows, asylum backlog pressures, and political polarization; the tension between labor market needs and public opinion on restriction is universal.</li>
-</ul>
-<h3>Instructor notes</h3><p>This comparative slide works well as a structured discussion: what is each system trying to achieve, and what trade-offs does it make? Students often find the Australia offshore detention model particularly challenging to discuss because it involves explicit cruelty as deterrence. This is worth addressing directly: deterrence-based models raise fundamental questions about whether states may treat asylum seekers cruelly to deter others from seeking safety. Graduate students can engage with the legal critique of deterrence models through the lens of Hathaway and Gammeltoft-Hansen. Expert Lorena Avila (Villanova) and Sarah Diaz (Loyola Chicago Law) bring important comparative legal expertise.</p>
-<h3>Narration transcript</h3><p>Looking at immigration systems comparatively reveals both diversity in design and convergence in the problems they face. The United States operates a complex mixed system that prioritizes family reunification, with employment-based and humanitarian categories adding additional streams. Canada and Australia have moved toward points-based systems that explicitly prioritize human capital attributes — education, language skills, work experience. The European Union is a unique case: the Schengen Agreement creates a borderless internal zone among 29 member states, but external migration governance remains fragmented among national systems. The Dublin Regulation — since replaced by the AMMR (June 2026) — attempted to rationalize asylum responsibility by assigning it to the first country of arrival — but this created structural overload in Greece and Italy, which receive most irregular arrivals, while northern European countries received most of the applications from asylum seekers who moved onward without authorization. The result was a system that satisfied no one and produced documented harm to the people it was supposed to process. Every one of these systems faces the same fundamental challenge: labor markets want more workers than voters want to admit, and the legal and ethical obligations of refugee protection impose constraints that political majorities sometimes reject.</p>
+<h3>Narration transcript</h3><p>Athens, 451 before our era. The city has just defeated Persia and stands victorious and proud. Yet it is also entirely dependent on foreigners. They row the ships. They run the workshops. They invest economically. They teach the children. The city cannot survive without them. Everyone knows this.</p><p>That same year, Pericles enacts new legislation. To be a citizen of Athens, you must now have two Athenian parents, not one. Everyone else is categorized into a new system. First, the “true Athenians”, citizens with full rights. Metics - literally the ones who changed homes - resident foreigners with permission to work and live and pay a special tax, but no vote, no land, no marriage into a citizen family. And below them, slaves with nothing.</p><p>Notice what Pericles did not do. He did not build walls first. Athens had walls. But the line that mattered was not around the city. It ran through it. It divided people who lived on the same street, who bought bread from the same baker. One person belonged. The other was allowed. One was inside the category of &quot;us.&quot; The other was outside it.</p><p>This tells us something fundamental: classification may precede territory. The legal decision about who counts as a member comes before the physical structures that enforce that decision. A border is fundamentally a decision about membership and belonging. The walls, the checkpoints, the guards - these are secondary consequences. They are there to reinforce a boundary that has already been drawn in law, in language, in the imagination of the society.</p>
 </aside>
 </section>
 
 <section class="slide" id="s6" data-kind="concept" data-audio="audio/module-09/slide-06.mp3">
-<p class="s-eyebrow">Concept</p>
-<h2>Detention and Deportation: Rights and Realities</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Immigration detention</span> <span class="pt-more">administrative — not criminal — detention used to manage people in immigration proceedings.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Indefinite detention</span> <span class="pt-more">where removal is not feasible (stateless persons, countries refusing to accept deportees), detainees can be held …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Documented harms</span> <span class="pt-more">medical neglect, sexual abuse, solitary confinement, and deaths in custody have been documented in immigration …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Deportation effectiveness gap</span> <span class="pt-more">EU member states issued approximately 420,000 removal orders in 2022 but effectively returned only about 20 percent of …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Family separation</span> <span class="pt-more">the US &#x27;zero tolerance&#x27; policy of 2018 separated approximately 5,500 children from parents at the border.</span></span></li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>EU: 420,000 removal orders in 2022, only 20 percent effectively executed. The majority of people under deportation orders remain in the country in precarious limbo — the enforcement gap creates suffering without achieving its stated purpose.</div>
+<p class="s-eyebrow">Concept · The nation-state</p>
+<h2>The Nation and the &lsquo;We&rsquo;</h2>
+<p class="s-lede">Conceptual diagram · dimensions are related, not chronological.</p>
+<div class="hub">
+  <div class="hub-center">A shared &lsquo;we&rsquo;</div>
+  <div class="hub-grid">
+    <div class="hub-card"><strong>Identity</strong><span>Who belongs?</span></div>
+    <div class="hub-card"><strong>Law</strong><span>Who has rights?</span></div>
+    <div class="hub-card"><strong>Territory</strong><span>Who has the authority to decide?</span></div>
+    <div class="hub-card"><strong>Exclusion</strong><span>Who is the other?</span></div>
+  </div>
+</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>Immigration detention: administrative — not criminal — detention used to manage people in immigration proceedings; the US held an average of approximately 40,000 immigration detainees per day in 2023; EU states collectively detained hundreds of thousands annually.</li>
-<li>Indefinite detention: where removal is not feasible (stateless persons, countries refusing to accept deportees), detainees can be held indefinitely in administrative limbo; UN human rights bodies have consistently found prolonged administrative detention without judicial review violates the right to liberty.</li>
-<li>Documented harms: medical neglect, sexual abuse, solitary confinement, and deaths in custody have been documented in immigration detention facilities in the US, UK, Australia, and EU member states; independent monitoring access is often restricted.</li>
-<li>Deportation effectiveness gap: EU member states issued approximately 420,000 removal orders in 2022 but effectively returned only about 20 percent of those ordered deported — meaning 80 percent of removal orders are not executed, creating large populations with precarious status and no resolution.</li>
-<li>Family separation: the US &#x27;zero tolerance&#x27; policy of 2018 separated approximately 5,500 children from parents at the border; pediatric, psychiatric, and human rights bodies documented severe psychological harm including developmental regression and long-term trauma.</li>
-</ul>
-<h3>Instructor notes</h3><p>The deportation effectiveness gap is one of the most politically underappreciated facts in migration policy. Public debate tends to assume that removal orders translate into removals. The data shows they mostly do not — because destination countries refuse to accept deportees, because courts intervene, because people cannot be located, or because administrative capacity is insufficient. Students should understand that &#x27;tough&#x27; rhetoric about deportation frequently does not match operational reality, and that the gap between rhetoric and reality creates the large population of people living in legal limbo.</p>
-<h3>Narration transcript</h3><p>Immigration detention and deportation are the bluntest instruments of state migration control — the point at which sovereign authority becomes physical coercion. The United States operated one of the world&#x27;s largest immigration detention systems in 2023, holding roughly 40,000 people on any given day in facilities ranging from purpose-built federal centers to county jails contracted by ICE. These are not criminal detainees — they are administrative detainees held while their immigration cases are resolved. But the conditions in many facilities have been documented by oversight bodies, journalists, and human rights organizations as involving medical neglect, sexual abuse, and in some cases death. Deportation — the actual removal of people — is legally authorized but operationally complex. EU member states issued some 420,000 removal orders in 2022 but effectively returned only about 20 percent of those people. Countries of origin sometimes refuse to accept deportees. Courts issue last-minute stays. People cannot be located. Administrative capacity is limited. The result is that the vast majority of people under removal orders remain in the country in a state of legal precarity — not formally authorized to stay, not actually removed. This limbo has documented social, economic, and mental health consequences.</p>
+<h3>Narration transcript</h3><p>For most of human history, borders were about territory. A state controlled land. But something changed in the nineteenth century with the rise of the nation-state. A new idea emerged: the people - united by shared language, shared history, shared identity – exist in a territory and need borders to define them. It is not about just land. It is the creation of a homeland. A space that belonged to a nation.</p><p>This required something new. Nationality. The idea that your identity is bound to a territory, and that territory belongs to your nation. Your nationality is the nation&#x27;s claim on you, and your claim on it. Once a people think of themselves as one unified nation, they need a line that says where that people end. The border became not just a line between territories, but the outline of a &quot;we.&quot;</p><p>But borders are ideas as much as they are physical places. And borders are restless. Throughout history, they have moved. Religious divisions redrew them. Wars shifted them. Alliances formed and dissolved, carrying borders with them. Empires collapsed and new states claimed territory that empires had held. The borders we see today on a map are not permanent features of the earth. They are temporary settlements in an ongoing negotiation about power, identity, and territory. They reflect the victory of some political projects and the defeat of others. Yet each time a border shifts, the society behind it retells the story of who belongs and who does not.</p><p>And every outline has two sides. A border that draws the &quot;we&quot; also draws the &quot;other.&quot; It says not only who belongs but who does not. Once a border names the other, the society behind it tends to adopt that name and believe it, without asking. The myth becomes fact. The classification becomes identity.</p><p>This is where borders become powerful. Physical walls can be jumped. Checkpoints can be breached. But if a border has become inseparable from national identity - if crossing it means crossing from &quot;us&quot; to &quot;them&quot; in a fundamental way - then defending it becomes defending the nation itself. The border is no longer just a line on a map. It is the outline of a people&#x27;s understanding of who they are.</p>
 </aside>
 </section>
 
-<section class="slide" id="s7" data-kind="debate" data-audio="audio/module-09/slide-07.mp3">
-<p class="s-eyebrow">Debate</p>
-<h2>Non-Refoulement Under Pressure: Cooperative Deterrence</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Hathaway and Gammeltoft-Hansen</span><span class="pt-src">Hathaway and Gammeltoft-Hansen, 2015</span> <span class="pt-more">analyze &#x27;cooperative deterrence&#x27; — bilateral and multilateral arrangements in which destination states pay or pressure …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The evasion logic</span> <span class="pt-more">if the destination state funds the transit state to commit the interception, and the transit state violates …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Pijnenburg</span><span class="pt-src">Pijnenburg, 2020</span> <span class="pt-more">the &#x27;containment instead of refoulement&#x27; concept shows that transit state proxies shift but do not eliminate state …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The Italy-Libya Memorandum of Understanding</span><span class="pt-src">2017, renewed 2023</span> <span class="pt-more">Italy funds the Libyan Coast Guard to intercept migrants in the Mediterranean and return them to Libya.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Broader EU externalization</span><span class="pt-src">Statement, 2016</span> <span class="pt-more">the EU-Turkey Statement and EU-Tunisia Memorandum (2023) follow similar logic.</span></span></li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>Hathaway and Gammeltoft-Hansen (2015): cooperative deterrence allows states to violate non-refoulement indirectly — the legal fiction of distance must not be permitted to shield states from responsibility for foreseeable harms they fund and design.</div>
+<section class="slide" id="s7" data-kind="framework" data-audio="audio/module-09/slide-07.mp3">
+<p class="s-eyebrow">History · Inherited lines</p>
+<h2>The Lines Drawn</h2>
+<p class="s-lede">Europe: first the nation, then the border. Much of the colonial world: first the border, then the nation.</p>
+<div class="twocol">
+  <div class="tc-col">
+    <p class="tc-head">Europe: nation, then border</p>
+    <p class="tc-step">Political community</p>
+    <p class="tc-arrow" aria-hidden="true">&darr;</p>
+    <p class="tc-step">Border</p>
+    <p class="tc-note">A border is drawn to delimit a political community.</p>
+  </div>
+  <div class="tc-col">
+    <p class="tc-head">Colonial world: border, then nation</p>
+    <p class="tc-step">Line</p>
+    <p class="tc-arrow" aria-hidden="true">&darr;</p>
+    <p class="tc-step">Nation-building</p>
+    <p class="tc-note">A colonial line came first; the nation was built inside it.</p>
+  </div>
+</div>
+<div class="s-callout"><span class="ctag">Key term</span><em>Uti possidetis</em> — retaining inherited boundaries at independence.</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>Hathaway and Gammeltoft-Hansen (2015): analyze &#x27;cooperative deterrence&#x27; — bilateral and multilateral arrangements in which destination states pay or pressure transit states to intercept and contain migrants before they reach the destination&#x27;s territory, diffusing legal responsibility.</li>
-<li>The evasion logic: if the destination state funds the transit state to commit the interception, and the transit state violates non-refoulement, the destination state claims no direct responsibility; Hathaway and Gammeltoft-Hansen argue this legal fiction must not be permitted — complicity liability attaches.</li>
-<li>Pijnenburg (2020): the &#x27;containment instead of refoulement&#x27; concept shows that transit state proxies shift but do not eliminate state responsibility; destination states remain legally implicated under the law of state responsibility for internationally wrongful acts.</li>
-<li>The Italy-Libya Memorandum of Understanding (2017, renewed 2023): Italy funds the Libyan Coast Guard to intercept migrants in the Mediterranean and return them to Libya; systematic torture, enslavement, and extrajudicial killing in Libyan detention facilities are extensively documented — making Italy&#x27;s role potentially complicit in non-refoulement violations.</li>
-<li>Broader EU externalization: the EU-Turkey Statement (2016) and EU-Tunisia Memorandum (2023) follow similar logic — paying transit states to prevent departures in exchange for development aid, visa liberalization, or other concessions.</li>
-</ul>
-<h3>Instructor notes</h3><p>This is the most intellectually demanding slide in the module — it requires students to track the structure of indirect legal responsibility. A clarifying analogy: if I pay someone to commit an act I am prohibited from committing myself, most legal systems hold me liable as an accessory. Hathaway and Gammeltoft-Hansen argue the same logic should apply to states. This debate is live in European human rights courts right now, and the legal outcome will shape the future of border externalization globally. Graduate students should engage with the primary texts.</p>
-<h3>Narration transcript</h3><p>The most consequential legal debate in contemporary migration governance concerns what Hathaway and Gammeltoft-Hansen call &#x27;cooperative deterrence&#x27; — the proliferation of bilateral arrangements through which wealthy destination states pay transit states to intercept migrants before they can reach the destination&#x27;s territory. The Italy-Libya arrangement is the clearest example: Italy funds the Libyan Coast Guard to intercept boats in the Mediterranean and return their passengers to Libya — where torture, enslavement, and extrajudicial killing in Libyan detention facilities are extensively documented by United Nations investigators and human rights organizations. Italy&#x27;s legal position is that it bears no responsibility for what happens in Libya after the interception. Hathaway and Gammeltoft-Hansen argue this is a legal fiction. If a state designs, funds, and directs an interception scheme with foreseeable lethal consequences, it cannot escape legal responsibility simply because the physical act is performed by a proxy. Pijnenburg&#x27;s 2020 analysis develops this argument further, showing that the law of state responsibility for internationally wrongful acts can and should reach states that facilitate non-refoulement violations by transit state partners. These legal arguments are now being tested in European human rights courts.</p>
+<h3>Narration transcript</h3><p>We said that the nation drew the border. That is the European story, and it is the story most textbooks tell. But there is one great exception to that order, and it covers most of the world.</p><p>Look at the map of Africa. Look at the Middle East, at South Asia, at the Americas. The majority of the borders you see were drawn by colonial powers, often in rooms in Berlin, Paris, or London, by people who had never seen the land. The Berlin Conference of 1884 partitioned a continent with a ruler. When independence came, the new states kept those lines. There is even a legal name for the rule: uti possidetis, “as you possess”. Keep the borders you inherited. The International Court of Justice confirmed it for Africa in 1986, and the reasoning was practical: redrawing the lines looked more dangerous than living with them.</p><p>Here the nation did not come first. The line came first, and the nation had to be built afterwards, inside it, out of peoples who had not chosen each other. Colonial rule did not end with the flag. It continued through the border it left behind, through economies designed to face outward, and through crises that the imposed line still produces. This is why sovereignty is claimed so loudly in postcolonial states and felt so weakly in practice. Even if the border is a fabrication, it has taken on reality. It is real. The “we” it is supposed to outline is still being made.</p><p>Two histories, then. In Europe the nation drew the border. In most of the rest of the world the border was handed down, and the nation was asked to fit.</p>
 </aside>
 </section>
 
-<section class="slide" id="s8" data-kind="case" data-audio="audio/module-09/slide-08.mp3">
-<p class="s-eyebrow">Case study</p>
-<h2>Border Externalization: The EU Trust Fund for Africa</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The EU Emergency Trust Fund for Africa</span><span class="pt-src">EUTF, 2015–2023</span> <span class="pt-more">a 4.9 billion euro fund established after the 2015 European migration crisis to address &#x27;root causes&#x27; of migration and …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Pacciardi</span><span class="pt-src">Pacciardi, 2024</span> <span class="pt-more">argues the EUTF is not a development instrument but a &#x27;narrative device&#x27;</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The Khartoum Process</span> <span class="pt-more">within the EUTF framework, the EU cooperated with Sudan&#x27;s Omar al-Bashir government on border management.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Effectiveness</span> <span class="pt-more">evidence that the EUTF reduced irregular arrivals to Europe is methodologically contested.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Normative implications</span> <span class="pt-more">using development aid as a migration-control instrument blurs the humanitarian-security boundary.</span></span></li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>The EU Trust Fund for Africa cooperated with the Bashir government — indicted by the ICC for genocide — as a migration-control partner. Migration-security imperatives overrode human rights conditionality.</div>
+<section class="slide" id="s8" data-kind="concept" data-audio="audio/module-09/slide-08.mp3">
+<p class="s-eyebrow">Concept · Sovereignty</p>
+<h2>Sovereignty: The Word</h2>
+<figure class="s-figure" style="max-width:760px"><img src="img/module-09/art-8.jpg" alt="Watercolor of a state outline containing a government building surrounded by five simple human figures." loading="lazy"><figcaption>Conceptual illustration</figcaption></figure>
+<div class="s-callout"><span class="ctag">Authority + obligation</span>A state governs territory and admission. Its choices still meet duties to people on the move.</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>The EU Emergency Trust Fund for Africa (EUTF, 2015–2023): a 4.9 billion euro fund established after the 2015 European migration crisis to address &#x27;root causes&#x27; of migration and slow irregular arrivals from Africa, combining development assistance, governance support, and border management aid.</li>
-<li>Pacciardi (2024): argues the EUTF is not a development instrument but a &#x27;narrative device&#x27; — reframing migration containment as development cooperation and extending EU border control into African territory under the cover of humanitarian language.</li>
-<li>The Khartoum Process: within the EUTF framework, the EU cooperated with Sudan&#x27;s Omar al-Bashir government on border management — providing capacity-building and equipment — despite the ICC having issued an arrest warrant for Bashir for crimes against humanity and genocide in Darfur.</li>
-<li>Effectiveness: evidence that the EUTF reduced irregular arrivals to Europe is methodologically contested; route shifts, Libyan political dynamics, and seasonal factors complicate causal attribution; the core African migration systems it targeted (Sahel, Horn of Africa) have not fundamentally changed.</li>
-<li>Normative implications: using development aid as a migration-control instrument blurs the humanitarian-security boundary; it transforms African governments into border guards for Europe, raises conditionality questions, and may undermine longer-term development relationships.</li>
-</ul>
-<h3>Instructor notes</h3><p>The Khartoum Process dimension of the EUTF is one of the most striking real-world illustrations of how migration-control imperatives can override other policy values. Students should be asked: what does it tell us about the EU&#x27;s stated commitment to human rights that it cooperated with a genocide-indicted government because that government controlled a migration corridor? The answer is not simple — it illustrates the genuine trade-offs in foreign policy — but it should not be glossed over.</p>
-<h3>Narration transcript</h3><p>The EU Emergency Trust Fund for Africa, established in 2015 with approximately 4.9 billion euros, is one of the most consequential and contested migration policy instruments of the past decade. On paper, it funds development projects in African countries to address the root causes of migration. In practice, as Agnese Pacciardi argues in her 2024 analysis, the EUTF is primarily a border externalization instrument — using the language and legal architecture of development cooperation to extend EU migration control into African territory. The most striking illustration is the Khartoum Process: within the EUTF framework, the EU cooperated directly with the Sudanese government of Omar al-Bashir on border management, providing training, equipment, and institutional capacity-building to forces descended from the Janjaweed militia — later formalized as the Rapid Support Forces (RSF), now a principal party to Sudan’s civil war — at the exact same time that the International Criminal Court had issued an outstanding arrest warrant against Bashir for crimes against humanity and genocide in Darfur. Migration control literally overrode human rights conditionality. The EU judged that Bashir&#x27;s government controlled a key migration corridor, and that controlling that corridor was more urgent than maintaining human rights standards in external relations. This is a case study that illustrates, with uncomfortable clarity, the hierarchy of priorities in EU external migration governance.</p>
+<h3>Narration transcript</h3><p>Sovereignty is in the title of this module, so let us be precise about what it means and what it does.</p><p>As a legal principle it is simple. A state has authority over its territory and the people in it, and that authority includes deciding who may enter. It is usually traced to the Peace of Westphalia in 1648. No international treaty overrides it. The 1951 Refugee Convention, which we will meet in Part Two, does not give anyone a right to enter a country; it limits what a state may do once a person is on its territory or in its hands.</p>
 </aside>
 </section>
 
 <section class="slide" id="s9" data-kind="concept" data-audio="audio/module-09/slide-09.mp3">
-<p class="s-eyebrow">Concept</p>
-<h2>Domestic vs. International Law: Rights Conflicts in Practice</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Constitutional constraints</span> <span class="pt-more">many liberal democracies have constitutional provisions protecting due process, equal protection, and liberty interests …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Dualist vs. monist systems: in dualist legal systems (US, UK), international treaty obligations do not automatically become domestic law.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The European Court of Human Rights</span> <span class="pt-more">the ECHR has been a major arena for challenging EU member state migration practices.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Non-refoulement in domestic litigation</span><span class="pt-src">Byrne, 2020</span> <span class="pt-more">Noll, Vedsted-Hansen, and Byrne show how the crisis in EU asylum law is partly a crisis of legal scholarship.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The UK Rwanda policy</span> <span class="pt-more">the UK Supreme Court ruled in November 2023 that Rwanda was not a &#x27;safe third country&#x27; for asylum seekers, blocking the …</span></span></li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>UK Supreme Court, November 2023: Rwanda is not a &#x27;safe third country.&#x27; The court found real risk of refoulement — blocking the government&#x27;s flagship deterrence policy and forcing a constitutional confrontation between Parliament and the courts.</div>
-<aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>Constitutional constraints: many liberal democracies have constitutional provisions protecting due process, equal protection, and liberty interests that apply to non-citizens on their territory; courts have repeatedly struck down executive immigration actions on constitutional grounds (US Supreme Court cases on DACA, travel ban; UK Supreme Court on Rwanda deportation policy).</li>
-<li>Dualist vs. monist systems: in dualist legal systems (US, UK), international treaty obligations do not automatically become domestic law — Parliament or Congress must incorporate them; in monist systems (many EU member states), treaty obligations are directly applicable in domestic courts.</li>
-<li>The European Court of Human Rights: the ECHR has been a major arena for challenging EU member state migration practices; Article 3 (prohibition of torture and inhuman or degrading treatment) has been applied to deportations to countries with inadequate protection.</li>
-<li>Non-refoulement in domestic litigation: Noll, Vedsted-Hansen, and Byrne (2020) show how the crisis in EU asylum law is partly a crisis of legal scholarship — the gap between international law doctrine and political-institutional reality has widened, requiring courts to fill gaps left by political actors.</li>
-<li>The UK Rwanda policy: the UK Supreme Court ruled in November 2023 that Rwanda was not a &#x27;safe third country&#x27; for asylum seekers, blocking the government&#x27;s plan to deport asylum seekers there; the government subsequently attempted to legislate its way around the ruling — illustrating the friction between political will and legal constraint.</li>
-</ul>
-<h3>Instructor notes</h3><p>The UK Rwanda case is an excellent live teaching example because it involved the full range of legal issues covered in this module: non-refoulement, safe third country concepts, the relationship between domestic and international law, and the tension between executive policy and judicial review. Graduate students engaging in legal analysis through the signature experience assignment (legal analysis: migration law case study) may find this case particularly tractable.</p>
-<h3>Narration transcript</h3><p>The tension between domestic political authority and international legal obligation is not merely theoretical — it plays out in courtrooms regularly. In November 2023, the UK Supreme Court ruled that Rwanda was not a safe third country for asylum seekers, blocking the government&#x27;s flagship policy of deporting asylum seekers to Rwanda for processing. The court found there was a real risk that people deported to Rwanda would be returned from Rwanda to countries where they faced persecution — a non-refoulement violation one step removed. The UK government&#x27;s response was to attempt to pass legislation declaring Rwanda safe as a matter of law, regardless of the factual evidence — a direct confrontation with the principle of judicial review. This episode illustrates Hollifield&#x27;s liberal paradox in action: a government with a democratic mandate to restrict asylum faced constitutional and international legal constraints on how it could do so. The broader lesson is that immigration policy is made not just by parliaments and executives but also by courts interpreting constitutional provisions and international obligations — and the tensions between these institutions are structural, not accidental.</p>
-</aside>
-</section>
-
-<section class="slide" id="s10" data-kind="data" data-audio="audio/module-09/slide-10.mp3">
-<p class="s-eyebrow">By the numbers</p>
-<h2>Migration Governance Data: Scale of State Control</h2>
-<div class="statgrid">
-<div class="stat-card"><div class="big">1,000 km</div><div class="lbl">Global border walls: according to research compiled by the Transnational Institute, the length of border walls and fences worldwide has expanded from …</div></div>
-<div class="stat-card"><div class="big">3.2 million</div><div class="lbl">US immigration enforcement: US Customs and Border Protection recorded approximately 3.2 million encounters at the southern border in fiscal year 2023.</div><span class="src">Pew Research Center, 2023</span></div>
-<div class="stat-card"><div class="big">1.1 million</div><div class="lbl">EU asylum applications: 1.1 million first-time asylum applications were received in EU member states in 2023 (Eurostat), the highest since 2015-16.</div></div>
-<div class="stat-card"><div class="big">20%</div><div class="lbl">Global deportations: deportation data is fragmented but suggests millions of removal orders and hundreds of thousands of actual deportations annually.</div></div>
-<div class="stat-card"><div class="big">$25 billion</div><div class="lbl">Cost of border enforcement: the US spent approximately $25 billion on Customs and Border Protection and Immigration and Customs Enforcement combined …</div></div>
+<p class="s-eyebrow">Concept · The claim of control</p>
+<h2>Sovereignty: The Claim</h2>
+<figure class="s-figure"><img src="img/module-09/art-9.jpg" alt="Three watercolor circles: an institution with a law book, two groups in overlapping dialogue, and a speaker at a podium before an audience." loading="lazy"></figure>
+<div class="trio">
+  <div class="trio-card"><strong>Legal</strong><span>Territory, admission, and jurisdiction.</span></div>
+  <div class="trio-card"><strong>Contested</strong><span>Law, force, and consent shape the claim.</span></div>
+  <div class="trio-card"><strong>Political</strong><span>Who is protected? Who is excluded?</span></div>
 </div>
-<div class="s-callout"><span class="ctag">Key point</span>Global border walls have grown from ~1,000 km in 1989 to over 63,000 km by 2022 — a sixty-fold increase since the fall of the Berlin Wall, according to the Transnational Institute.</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>Global border walls: according to research compiled by the Transnational Institute, the length of border walls and fences worldwide has expanded from approximately 1,000 km in 1989 to over 63,000 km by 2022 — a sixty-fold increase since the fall of the Berlin Wall.</li>
-<li>US immigration enforcement: US Customs and Border Protection recorded approximately 3.2 million encounters at the southern border in fiscal year 2023 — the highest recorded figure; the undocumented population in the US is estimated at 10-12 million (Pew Research Center, 2023).</li>
-<li>EU asylum applications: 1.1 million first-time asylum applications were received in EU member states in 2023 (Eurostat), the highest since 2015-16; major origin countries included Syria, Afghanistan, and Venezuela.</li>
-<li>Global deportations: deportation data is fragmented but suggests millions of removal orders and hundreds of thousands of actual deportations annually; the US deported approximately 270,000 people in FY2023 (DHS); EU effective return rates remain around 20 percent of orders.</li>
-<li>Cost of border enforcement: the US spent approximately $25 billion on Customs and Border Protection and Immigration and Customs Enforcement combined in FY2023; the EU border agency Frontex had a budget of approximately 845 million euros in 2023 — representing massive public expenditure on border control.</li>
-</ul>
-<h3>Instructor notes</h3><p>The data on global border walls is striking and worth dwelling on: the Berlin Wall fell in 1989 and was celebrated as the end of walls — yet in the subsequent three decades the world built far more walls than the Cold War era ever contained. This is a powerful inversion of the expected narrative and invites discussion of why. The cost data — tens of billions annually — is also worth contextualizing against humanitarian aid budgets, which are routinely under-resourced.</p>
-<h3>Narration transcript</h3><p>The scale of investment in border enforcement globally is staggering. Researchers at the Transnational Institute have documented that the total length of border walls and fences worldwide grew from approximately 1,000 kilometers in 1989 — the year the Berlin Wall fell — to over 63,000 kilometers by 2022. That is a sixty-fold increase over three decades. The United States alone spent approximately 25 billion dollars on border enforcement in fiscal year 2023, recording 3.2 million encounters at the southern border — the highest in recorded history. Despite that investment, the undocumented population in the United States has remained relatively stable at an estimated 10 to 12 million people, according to Pew Research Center analysis. The EU&#x27;s border agency Frontex had a budget of approximately 845 million euros in 2023, a figure that has grown dramatically over the decade. Meanwhile, UNHCR routinely operates at massive funding shortfalls — facing a 52 percent gap between needs and available funds in 2024. The juxtaposition of escalating border enforcement budgets against chronically under-resourced humanitarian response is a structural feature of the current global migration governance order.</p>
+<h3>Narration transcript</h3><p>But there is no single agreed account of what sovereignty requires. For some, it is a monopoly of legitimate force inside a territory, as Max Weber put it. For others, it is the power to decide who is friend and who is enemy, as Carl Schmitt argued. For international lawyers it is a bundle of rights held against other states. For a citizen it is mostly a feeling: that there is a “we”, and that the “we” is in charge.</p><p>That feeling is where sovereignty does its political work. “Take back control.” “Secure the border.” “Our country first.” You will hear versions of these sentences in South Africa, in Italy, in Spain, in Britain, in the United States, in Bangladesh when the Rohingya are discussed. The countries have nothing in common. Their borders have nothing in common. The sentence works everywhere, because it is not heard as a statement about policy. It is heard as a statement about identity. A politician who promises to defend the border is rarely promising fewer arrivals; few can deliver that, as Part Two will show. They are promising to defend the outline of the “we”. That promise costs nothing and pays at every election, and it has reshaped party systems on several continents.</p><p>And sovereignty is under pressure from directions no border can face. A pandemic closes borders overnight and shows how little a line can do against a virus. Climate change moves people across borders that were never designed for drought. And for some island states the territory itself is disappearing beneath the sea: Tuvalu signed a treaty with Australia in 2023 that plans for the day its people must leave. A sovereign right, and no territory left to exercise it on.</p><p>Hold all of this together. Sovereignty is a legal principle, a contested concept, a political claim, and a promise made about a line that is dissolving in more than one way.</p>
 </aside>
 </section>
 
-<section class="slide" id="s11" data-kind="discussion" data-audio="audio/module-09/slide-11.mp3">
-<p class="s-eyebrow">Discussion</p>
-<h2>Policy Discussion: What Makes Migration Policy Effective?</h2>
-<ul class="prompts">
-<li><span class="qmark" aria-hidden="true">?</span><span>What is &#x27;effectiveness&#x27; in migration policy.</span></li>
-<li><span class="qmark" aria-hidden="true">?</span><span>Castles (2017): migration policies systematically fail because states try to manage an inherent social transformation through bureaucratic controls.</span></li>
-<li><span class="qmark" aria-hidden="true">?</span><span>Evidence on what works: orderly legal pathways appear to reduce irregular migration by providing alternatives.</span></li>
-<li><span class="qmark" aria-hidden="true">?</span><span>The &#x27;crimmigration&#x27; debate: scholars like Juliet Stumpf argue that the blending of criminal and immigration law (&#x27;crimmigration&#x27;) has deepened enforcement without improving governance.</span></li>
-</ul>
-<div class="s-callout"><span class="ctag">Ask the room</span>Discussion: What trade-offs are unavoidable in migration policy design? Which values should have priority when they conflict?</div>
+<section class="slide" id="s10" data-kind="discussion" data-audio="audio/module-09/slide-10.mp3">
+<p class="s-eyebrow">Part One · The question to carry forward</p>
+<h2>What We Ask of Borders</h2>
+<figure class="s-figure" style="max-width:700px"><img src="img/module-09/art-10.jpg" alt="Watercolor of a person thinking inside a small roped circle, surrounded by icons: a lock and shield, a departing bag, neighbors, a home and work, and speech bubbles." loading="lazy"></figure>
+<div class="s-callout"><span class="ctag">Carry this forward</span>&ldquo;The problem is not the border itself, but the political faith that the border is the solution.&rdquo;</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>What is &#x27;effectiveness&#x27; in migration policy — and who defines it? Reducing irregular arrivals? Protecting human rights? Meeting labor market needs? Maintaining public trust? These goals frequently conflict.</li>
-<li>Castles (2017): migration policies systematically fail because states try to manage an inherent social transformation through bureaucratic controls — the aspiration to &#x27;control migration&#x27; may be fundamentally misconceived.</li>
-<li>Evidence on what works: orderly legal pathways appear to reduce irregular migration by providing alternatives; circular migration agreements in the EU have shown some success in matching labor needs without permanent settlement; integration investment appears to produce economic and social returns.</li>
-<li>The &#x27;crimmigration&#x27; debate: scholars like Juliet Stumpf argue that the blending of criminal and immigration law (&#x27;crimmigration&#x27;) has deepened enforcement without improving governance — creating mass criminalization of migration while failing to address its drivers.</li>
-<li>Discussion prompt: if you were advising a government on designing a migration governance system from scratch — one that had to be both politically viable and consistent with human rights obligations — what would the key features be? What would you have to give up?</li>
-</ul>
-<h3>Instructor notes</h3><p>This is the generative discussion slide for the module. Faculty should allow significant time here. Students often begin from the assumption that there is a technically correct answer to migration policy — this discussion is designed to surface the underlying value conflicts. The &#x27;design from scratch&#x27; prompt works especially well in graduate seminars. For undergraduate classes, the Castles argument that policy may be fundamentally misconceived is productively provocative and often generates pushback worth exploring.</p>
-<h3>Narration transcript</h3><p>Before we close this module, I want to pose a central question for reflection. What does it even mean for migration policy to be &#x27;effective&#x27;? Effective for whom, and by what measure? For a restrictionist government, effectiveness means reducing arrivals. For a labor economist, it means matching workers to jobs. For a refugee lawyer, it means ensuring no one is returned to persecution. For a receiving community, it might mean smooth integration with minimal social friction. These goals do not always align — and choosing between them involves value judgments that policy analysis alone cannot resolve. Stephen Castles made a provocative argument in 2017 that migration policies are structurally prone to failure — not because governments are incompetent, but because they are trying to control something that is, at its root, a social transformation process. Migration is not a flow to be turned on and off. It is a consequence of interconnected global systems — economic inequality, political instability, social networks, climate change — that states can influence at the margins but cannot fundamentally control. If that is right, it suggests that the most important question in migration governance may not be how to restrict migration more effectively, but how to manage it more humanely and with greater respect for the rights of everyone involved.</p>
+<h3>Narration transcript</h3><p>So here is the central contradiction: we keep expecting more of borders than they can deliver. We defend them fiercely while knowing they are constructions. We treat them as natural while knowing we created them. A border is supposed to keep threats at a distance, but the threats we imagine beyond it often tell us more about ourselves than about what is actually there.</p><p>The significance of the unknown beyond the border is hard to appreciate when travel and communication have narrowed the space between people and cultures. It is easy to forget how vast it must have seemed, how wild and unknowable the space beyond the wall seemed to the first citizens who stood behind it. Now we can see what is beyond the border. We can communicate with people on the other side. We can understand their lives. There is no need to be scared anymore.</p><p>What we discover beyond the border is not unknown monsters. It is people like us. People driven by the same needs, the same desires, the same hopes. Perhaps that similarity is precisely what we cannot bear to see, because it tells us that we just happened to be lucky enough to be born on the right side of the fence. So we maintain the border not because it works, but because the border is where we tell the story of who we are. The border is the answer to the questions: who are we, and who are they?</p><p>In current political ideologies around the world, we treat the border as the fundamental basis for migration policies. The space where we will test the power of our understanding of the world. Even when the border proves, over and over again, unable to halt irregular crossing.</p><p>The problem is not the border itself, but the political faith that the border is the solution to democracy&#x27;s problems. That faith mistakes the symptom for the cure. In doing so, it deepens the democratic questions it was meant to resolve.</p><p>In this module we will examine how borders are maintained, who profits from them, and what they reveal about us.</p>
+</aside>
+</section>
+
+<section class="slide divider" id="s11" data-kind="case" data-audio="audio/module-09/slide-11.mp3">
+<p class="divider-part">Part Two</p>
+<h2 class="divider-title">The Borderlands</h2>
+<p class="s-subtitle">From line to body</p>
+<figure class="s-figure"><img src="img/module-09/art-11.jpg" alt="Watercolor of travelers with bags and a suitcase queuing toward a checkpoint where an officer reviews documents at a desk beside a scanner gate." loading="lazy"></figure>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>In Part One we said that a border is an idea before it is a place, and that classification comes before territory. Pericles decided what a foreigner was rather than worry about walls around Athens believed to keep them outside.</p>
 </aside>
 </section>
 
 <section class="slide" id="s12" data-kind="framework" data-audio="audio/module-09/slide-12.mp3">
 <p class="s-eyebrow">Framework</p>
-<h2>The Global Compact for Safe, Orderly and Regular Migration</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The Global Compact for Safe, Orderly and Regular Migration</span><span class="pt-src">GCM, 2018</span> <span class="pt-more">the first intergovernmental agreement covering all dimensions of international migration.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The GCM&#x27;s 23 objectives include</span> <span class="pt-more">reducing irregular migration drivers, facilitating regular pathways, combating trafficking, providing access to …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The Global Compact on Refugees</span><span class="pt-src">GCR, 2018</span> <span class="pt-more">a parallel instrument on refugee protection reaffirming burden-sharing principles, expanding resettlement, and …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Limits</span> <span class="pt-more">the non-binding nature of both Compacts reflects the political limits of multilateral migration governance.</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Significance</span> <span class="pt-more">despite their limitations, the Compacts represent an important discursive shift.</span></span></li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>2018: Two global compacts — the GCM and GCR — established the first comprehensive multilateral frameworks for migration and refugee governance. Non-binding, but normatively significant.</div>
+<h2>The border applies a decision</h2>
+<p class="s-lede">Classification begins before anyone reaches a checkpoint.</p>
+<div class="stepstrip">
+  <div class="step"><span class="st-n">01</span><strong>Policy</strong><span>Authority defines admission</span></div>
+  <div class="step"><span class="st-n">02</span><strong>Category</strong><span>A status is assigned</span></div>
+  <div class="step"><span class="st-n">03</span><strong>Encounter</strong><span>An officer applies it</span></div>
+  <div class="step"><span class="st-n">04</span><strong>Consequence</strong><span>Rights and options change</span></div>
+</div>
+<figure class="s-figure" style="max-width:640px"><img src="img/module-09/art-12.jpg" alt="Four watercolor icons: a government building with a decree, a person&#x27;s file folder, a face-scanning kiosk, and two doors, one open and one closed." loading="lazy"></figure>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>The Global Compact for Safe, Orderly and Regular Migration (GCM, 2018): the first intergovernmental agreement covering all dimensions of international migration; 164 states endorsed it; it is non-legally binding but represents the first global normative framework for migration governance.</li>
-<li>The GCM&#x27;s 23 objectives include: reducing irregular migration drivers, facilitating regular pathways, combating trafficking, providing access to services, improving data, and managing return and reintegration — a comprehensive agenda that reflects the full spectrum of migration governance challenges.</li>
-<li>The Global Compact on Refugees (GCR, 2018): a parallel instrument on refugee protection reaffirming burden-sharing principles, expanding resettlement, and committing to support host countries — but also non-binding and dependent on state voluntary action.</li>
-<li>Limits: the non-binding nature of both Compacts reflects the political limits of multilateral migration governance; several states (US, Hungary, Australia) refused to sign or withdrew; implementation depends entirely on national political will with no enforcement mechanism.</li>
-<li>Significance: despite their limitations, the Compacts represent an important discursive shift — establishing shared language and normative expectations for migration governance that advocates and civil society organizations can use to hold states accountable.</li>
-</ul>
-<h3>Instructor notes</h3><p>The Global Compacts are important to teach because they represent both the high-water mark of multilateral migration governance ambition and its limitations. The fact that they are non-binding reflects the political reality that states are not willing to cede sovereignty over migration decisions to international institutions. Graduate students can evaluate whether non-binding commitments have any practical value — and the evidence on whether the GCM has changed state behavior is mixed but worth examining.</p>
-<h3>Narration transcript</h3><p>In 2018, the international community adopted two landmark agreements on migration governance. The Global Compact for Safe, Orderly and Regular Migration — the GCM — was the first intergovernmental agreement to address all aspects of international migration in a single document, endorsed by 164 states. The Global Compact on Refugees reaffirmed international burden-sharing principles and expanded commitments on resettlement. Both are important milestones in the development of global migration governance. Both are also, critically, non-binding. They represent political commitments, not legal obligations. Their implementation depends entirely on the voluntary decisions of individual states. Several major states, including the United States under the Trump administration, refused to endorse them. Australia and Hungary also declined. This is the fundamental challenge of global migration governance: unlike trade law or even international criminal law, there is no international institution with enforcement authority over migration decisions. The Compacts create shared language, normative expectations, and accountability mechanisms, but they cannot compel state action. This is where the module&#x27;s core tension — between sovereignty and international obligation — remains unresolved.</p>
+<h3>Narration transcript</h3><p>We will examine now the border as a physical space that exists beyond a mere line drawn on a map. A locus of forces meets in this liminal gap between those inside and those outside, shaping a unique reality where protection, fear, and rejection can also meet human kindness, courage, and support.</p><p>Keep one thing straight from the start. The border classifies people. It does not build the classifications. The state does. The society does. The categories the guard applies at the fence, legal or illegal, admissible or removable, victim or transgressor, were decided long before, in a president’s office, in a congress hall, in a ballot box.</p><p>Michel Foucault traced this population classification technique to the confinement of the poor in seventeenth-century Paris and the disciplining of cities under plague a century later: classify a population with a binary system, then watch those on the wrong side of the line. Classifying population was designed to control it.</p><p>The physical border is where an abstract decision becomes a fence, a queue, a form, a locked room. Psychologists who study the psychogeography of borders point out that we invest external boundaries with powerful internal meaning. A fence is the physical form of an &quot;us versus them&quot;. It limits contact between two groups and feeds the stories each side tells about the other.</p><p>But what is the cost to maintain a physical border that does not do what it promises? The answer will take us from the line on the map to the human body, and we will see that cost might not only be paid in money.</p>
 </aside>
 </section>
 
-<section class="slide" id="s13" data-kind="concept" data-audio="audio/module-09/slide-13.mp3">
+<section class="slide" id="s13" data-kind="framework" data-audio="audio/module-09/slide-13.mp3">
+<p class="s-eyebrow">Toolkit</p>
+<h2>The border-control toolkit</h2>
+<p class="s-lede">Different tools answer different state objectives — and create different consequences.</p>
+<figure class="s-figure" style="max-width:640px"><img src="img/module-09/art-13.jpg" alt="Three watercolor icon groups: a passport at automated gates, an officer checking a traveler at a barrier booth, and a person with a bag directed out through a doorway." loading="lazy"></figure>
+<div class="trio">
+  <div class="trio-card"><strong>01 · Admission</strong><span>Visas · quotas · pathways</span></div>
+  <div class="trio-card"><strong>02 · Enforcement</strong><span>Detention · pushbacks · exit control</span></div>
+  <div class="trio-card"><strong>03 · Removal</strong><span>Removal · expulsion</span></div>
+</div>
+<p class="s-lede" style="margin-top:12px">See <a href="../modules/module-09.html#glossary">Module 09 Glossary: The Border Control Toolkit</a>.</p>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Every state, rich or poor, manages its border with the same instruments. Visas, quotas, resettlement pathways, detention, removal, expulsion, pushbacks etc.</p>
+</aside>
+</section>
+
+<section class="slide" id="s14" data-kind="data" data-audio="audio/module-09/slide-14.mp3">
+<p class="s-eyebrow">Global view</p>
+<h2>Border control happens everywhere</h2>
+<p class="s-lede">The mechanisms differ; the practice of deciding entry does not.</p>
+<figure class="s-figure"><img src="img/module-09/art-14.jpg" alt="World map with Brazil, South Africa, Uganda, India, Bangladesh, and Australia highlighted in gold." loading="lazy"><figcaption>Compare contexts — the highlighted states invite comparison, not a claim that their policies are identical</figcaption></figure>
+<div class="chips"><span class="chip">Brazil</span><span class="chip">South Africa</span><span class="chip">Uganda</span><span class="chip">India</span><span class="chip">Australia</span></div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>This immigration-control toolkit tends to be common to all countries. But it does not look or operate exactly the same everywhere. The countries on this slide invite comparison, not a claim that their policies are identical. Ask what each system is trying to decide: who may enter, under what conditions, and what happens to someone refused entry. Then ask how law, history, resources, and politics affect which tools are chosen and how people experience them. With that global frame in mind, we can now ask what maintaining this machinery costs.</p>
+</aside>
+</section>
+
+<section class="slide" id="s15" data-kind="data" data-audio="audio/module-09/slide-15.mp3">
+<p class="s-eyebrow">Policy question</p>
+<h2>What does the toolkit buy?</h2>
+<p class="s-lede"><strong>Border control:</strong> the rules, staff, technology, and contracts a state uses to decide who may cross.</p>
+<div class="mythgrid">
+<div class="myth-pair">
+  <div class="myth"><span class="mtag">Visible spending</span>Barriers · Staffing · Border infrastructure</div>
+  <div class="reality"><span class="mtag">Hidden contracts</span>Surveillance · Transport · Detention services</div>
+</div>
+</div>
+<div class="statgrid">
+  <div class="stat-card"><div class="big">~$15B</div><div class="lbl">U.S. border wall construction, 2017&ndash;2021, for roughly 450 miles — most replacing existing barriers.</div><span class="src">CBP figures, 2021</span></div>
+  <div class="stat-card"><div class="big">4,000 &rarr; 20,000</div><div class="lbl">U.S. Border Patrol agents, early 1990s to late 2010s.</div><span class="src">CBP staffing data</span></div>
+  <div class="stat-card"><div class="big">Hundreds of millions</div><div class="lbl">Frontex annual budget by the early 2020s, up from a few million euros at its 2005 creation.</div><span class="src">Frontex annual reports · porCausa (2022)</span></div>
+</div>
+<div class="s-callout"><span class="ctag">The question</span>Investment rises. Movement adapts. What succeeds?</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>But how expensive is to maintain this system? The figures are scattered, but the scale is clear. Frontex, the European Union&#x27;s border agency, grew from a budget of a few million euros at its creation in 2005 to several hundred million a year by the early 2020s, according to its own annual reports. The United States Border Patrol went from just over four thousand agents in the early 1990s to just under twenty thousand by the late 2010s, according to Customs and Border Protection staffing data. The wall built on the southern border between 2017 and 2021 cost about fifteen billion dollars for roughly 450 miles, most of it replacing barriers that already existed, according to CBP figures reported by the Biden administration in 2021.</p><p>This is only a very small part of the real cost. Maintaining a border has associated costs. Behind the wall sit the contracts: surveillance aircraft, private security inside migrant centers, radar, deportation flights, watchtower maintenance, health and cleaning services, building maintenance, night vision cameras, lighting, emergency services, transport and communication, including geolocation systems and satellite communications, private security, electricity, repairs, etc. A 2022 investigation by the porCausa Foundation of Spain&#x27;s border contracts found that the migration control industry operates with opaque, complex budgets, with associated costs running into the hundreds of millions per year paid to dozens of private contractors. A system that is replicated almost everywhere else in the world.</p><p>Now let’s look at the result. Irregular crossing attempts have not fallen. US Customs and Border Protection recorded more encounters at the southern border in fiscal year 2022 than in any year on record. Frontex in Europe recorded more irregular border detections in 2022 than in any year since 2016. It seemed that sea arrivals to southern Europe rose and fell with wars and weather, not with the height of the fence.</p><p>As the fence grows, the door for regular entry narrows. One example is the decrease in resettlement opportunities offered by wealthy states to refugees. Available quotas cover only a small fraction of the refugees UNHCR identifies as needing resettlement each year. When the legal door is that narrow, the irregular route is not an alternative. It is the only available way.</p><p>So if the expensive border-control toolkit fails at its stated task, what, then, does it succeed at?</p>
+</aside>
+</section>
+
+<section class="slide" id="s16" data-kind="concept" data-audio="audio/module-09/slide-16.mp3">
+<p class="s-eyebrow">Consequence</p>
+<h2>A closed route creates a market</h2>
+<p class="s-lede">When a regular path narrows, the journey — and its cost — changes.</p>
+<div class="stepstrip">
+  <div class="step"><span class="st-n">01</span><strong>Route closed</strong><span>A regular path narrows</span></div>
+  <div class="step"><span class="st-n">02</span><strong>Journey shifts</strong><span>Travel gets longer and riskier</span></div>
+  <div class="step"><span class="st-n">03</span><strong>Price &amp; debt rise</strong><span>A crossing costs more</span></div>
+  <div class="step"><span class="st-n">04</span><strong>Market grows</strong><span>Smuggling adapts</span></div>
+</div>
+<div class="s-callout"><span class="ctag">In their words</span>&ldquo;When governments close routes, the business becomes more profitable because the journey is longer and more dangerous. You cannot stop it.&rdquo; <span style="display:block;margin-top:4px;font-size:.85rem;color:var(--text-muted)">Smuggler, 2023, Europe&rsquo;s eastern border · UNODC, Global Study on Smuggling of Migrants (2018)</span></div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>A hardened border does not sit in an empty landscape. It creates a market around itself that responds and adapts to what the border is at each moment.</p><p>“When governments close routes, the business becomes more profitable because the journey is longer and more dangerous. You cannot stop it.” (Smuggler, 2023, Europe’s Eastern Border)</p><p>UNODC&#x27;s 2018 Global Study on Smuggling of Migrants reached the same conclusion: routes and prices track enforcement, and revenue runs to billions of dollars a year. The smuggler is not born as a challenge to the border. The smuggler is what the closed border produces.</p>
+</aside>
+</section>
+
+<section class="slide" id="s17" data-kind="definition" data-audio="audio/module-09/slide-17.mp3">
+<p class="s-eyebrow">Definition</p>
+<h2>Smuggling and trafficking are different</h2>
+<p class="s-lede">The legal distinction changes whose harm is centered.</p>
+<div class="mythgrid">
+<div class="myth-pair">
+  <div class="myth"><span class="mtag">Smuggling</span>Facilitating unauthorized entry for profit.<br><strong>Offense against the state.</strong><br><span style="font-size:.82rem;color:var(--text-muted)">UN Smuggling Protocol, 2000</span></div>
+  <div class="reality"><span class="mtag">Trafficking</span>Coercion or deception for exploitation.<br><strong>Offense against the person.</strong><br><span style="font-size:.82rem;color:var(--text-muted)">Palermo Protocol, 2000</span></div>
+</div>
+</div>
+<div class="s-callout"><span class="ctag">Not mutually exclusive</span>A person can be smuggled and also be trafficked. A smuggling journey can become a trafficking situation the moment the price can no longer be paid.</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The law separates two realities created at the border: Smuggling, under the 2000 UN Protocol, is procuring someone&#x27;s illegal entry for profit. It is a transaction, and the offence is against the state. Trafficking in persons, under the Palermo Protocol 2000, is an act, by means, for a purpose: recruitment or transport, through force, fraud, deception, or abuse of vulnerability, for exploitation. The offense is against the person. Trafficking does not even require an international border; in a TBH Ontario study, nine in ten identified victims of sex trafficking were born in Canada. But when Trafficking of Human Beings crosses a border, the victim gets swallowed by a deeper and more complicated system where it will be more difficult to be found.</p><p>A smuggling journey can become a trafficking situation the moment the price can no longer be paid. The closed border raises the price. The price creates debt. Debt is where exploitation begins. And the hardened border makes the second crime harder to prosecute, not easier. Victims who entered irregularly fear the state more than the trafficker; witnesses are deported before they testify. UNODC has recorded falling convictions in recent years even as identified victims rise. Enforcement designed to stop the crossing ends up protecting the exploiter who waits on the other side.</p><p>The border also reaches the people who help without profit. In 2017, a French farmer, Cédric Herrou, was tried for driving migrants across the Italian border and sheltering them. His defense: &quot;I am a Frenchman.&quot; A state that criminalizes crossing must decide what to do with its own citizens&#x27; compassion. That, too, is part of the cost.</p>
+</aside>
+</section>
+
+<section class="slide" id="s18" data-kind="framework" data-audio="audio/module-09/slide-18.mp3">
+<p class="s-eyebrow">Legal limits</p>
+<h2>Law sets limits on control</h2>
+<p class="s-lede">Sovereignty operates alongside protection duties.</p>
+<dl class="defs">
+<div class="def-row"><dt>Non-refoulement <span class="pt-src">1951 Refugee Convention</span></dt><dd>Protection against return to persecution or torture. In <em>Hirsi Jamaa v. Italy</em> (2012), the European Court of Human Rights ruled that pushbacks to Libya from the high seas violated the Convention.</dd></div>
+<div class="def-row"><dt>Article 1F</dt><dd>Convention exclusions for serious crimes — war crimes, crimes against peace, serious non-political crimes.</dd></div>
+<div class="def-row"><dt>Article 1C</dt><dd>Protection may cease when its grounds end: when the war stops, when the persecution stops, when the person can safely go home.</dd></div>
+</dl>
+<div class="s-callout"><span class="ctag">Keep straight</span>The Convention was never a blank cheque — and refugee status was always temporary in principle and reviewable in law.</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Borders have become increasingly expensive to maintain, and they are a source of political embarrassment when electoral promises about future hermetic borders are impossible to maintain.</p><p>In addition, harsh enforcement of borders challenges international norms - human rights and jus cogens-, which limit what can be done with the people who arrive at the border.</p><p>A democracy that intercepts a boat in its waters is bound by the 1951 Refugee Convention and the principle of non-refoulement, the rule that no one may be returned to persecution or torture. Some scholars argue that the rule has become a peremptory norm from which no state may derogate; others, including James Hathaway on your reading list, hold that it binds as treaty and as custom but has not reached that status. What no one disputes is that it binds every state that has signed the Convention. It is bound by the ICCPR, the Convention on the Rights of the Child, the Convention against Torture. In 2012, in Hirsi Jamaa v. Italy, the European Court of Human Rights ruled that Italy had violated the Convention by pushing migrants back to Libya from the high seas.</p><p>Two things about the Convention are worth keeping straight, because politicians on every side get them wrong. It was never a blank cheque. Article 1F excludes from protection anyone who has committed a war crime, a crime against peace, or a serious non-political crime. And Article 1C says protection ends when the reasons for it end: when the war stops, when the persecution stops, when the person can safely go home. Refugee status was always temporary in principle and reviewable in law. When a government announces, as the United Kingdom did in 2025, that refugee status will now be temporary and reviewed, it is not inventing a new restriction. It is politicising something the instrument always contained. Knowing that lets you judge the announcement for what it is.</p>
+</aside>
+</section>
+
+<section class="slide" id="s19" data-kind="concept" data-audio="audio/module-09/slide-19.mp3">
+<p class="s-eyebrow">Externalization</p>
+<h2>Moving the border out of sight</h2>
+<p class="s-lede"><strong>Externalization:</strong> control moves to other states, so people are stopped before the destination border.</p>
+<div class="stepstrip">
+  <div class="step"><span class="st-n">01</span><strong>Destination</strong><span>Fewer arrivals</span></div>
+  <div class="step"><span class="st-n">02</span><strong>Agreement</strong><span>Money · training · equipment</span></div>
+  <div class="step"><span class="st-n">03</span><strong>Transit state</strong><span>Control moves elsewhere</span></div>
+  <div class="step"><span class="st-n">04</span><strong>Interception</strong><span>People stopped earlier</span></div>
+</div>
+<p class="s-para" style="margin-top:14px">EU&ndash;Turkey (2016) · Italy&ndash;Libya (2017) · Spain&ndash;Senegal &amp; Mauritania · U.S.&ndash;Mexico arrangements.</p>
+<div class="s-callout"><span class="ctag">The question</span>Who remains accountable for what happens?</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>There is a limit to how a state can enforce migration controls. To contour these limits a new modality of population control has grown in the last 20 years: The externalization of the border, a strategy that comprises outsourcing the control of irregular migration flows to third countries (countries that are not the country of origin or the country of destination)</p><p>The European Union&#x27;s 2016 agreement with Turkey committed six billion euros, in two tranches, in exchange for Turkey holding millions of Syrian refugees back. Italy&#x27;s 2017 memorandum with Libya funds, trains and equips the Libyan coast guard to intercept boats and return people to detention centers that United Nations agencies have documented as sites of torture and sale. Spain has paid Senegal and Mauritania to prevent departures toward the Canaries. The United States has funded Mexican enforcement and made asylum seekers wait in Mexico. In most of these arrangements, the money need not be spent on border control at all, and no one audits what it buys.</p><p>Look at what has happened to the person in this transaction. The migrant is no longer a claimant with rights that a court can examine. The migrant is the unit of account. Turkey is paid per population held. Libya is paid for turning the boats. Serbia is paid for managing passing migrants and refugees on their way to Europe. Transit states have learned to commodify them. This is commodification in the precise sense: a human being converted into an object of exchange between states with a price tag attached. The reception countries that sign the agreement keep their courts clean, their cameras empty, and their treaties formally intact. The violation still happens. It happens in a way that exempts the contracting states from having to explain it.</p>
+</aside>
+</section>
+
+<section class="slide" id="s20" data-kind="data" data-audio="audio/module-09/slide-20.mp3">
+<p class="s-eyebrow">Data</p>
+<h2>The border becomes a record</h2>
+<p class="s-lede">A decision can travel with a person as data.</p>
+<figure class="s-figure" style="max-width:820px"><img src="img/module-09/art-20.jpg" alt="Watercolor sequence: a fingerprint, a faceless head-and-shoulders profile, and an identity record card, linked by dotted arrows." loading="lazy"></figure>
+<div class="chips"><span class="chip">Eurodac</span><span class="chip">U.S. biometrics</span><span class="chip">EES / ETIAS</span></div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Follow the trajectory of this lecture. The border began as an idea, became a line, then a fence, then a set of contracts, then an agreement with a third state thousand kilometers away. Controls increased; protections for human beings decreased. With the arrival of technology and AI, the border is leaving territory altogether and being written onto the body.</p><p>Consider what actually happens to a person who reaches Europe irregularly today. Before any decision about their claim, authorities take their fingerprints and enter them into Eurodac, the EU database created in 2003 to determine which member state is responsible for an asylum seeker. Under the reforms adopted in the 2024 Pact on Migration and Asylum, the minimum age for fingerprinting was lowered to six, and facial images were added. Anyone who later moves within Europe is matched against that record, which can be kept for 10 years or more. The United States operates the same logic through the biometric identity system it has run since 2004, which holds hundreds of millions of identities and is being expanded to include face, iris and DNA. Travelers who never intended to migrate are enrolled too: the EU&#x27;s Entry/Exit System registers the face and fingerprints of every non-EU visitor, and its ETIAS travel authorization screens them against security databases before they board any plane, any train, any boat.</p>
+</aside>
+</section>
+
+<section class="slide" id="s21" data-kind="concept" data-audio="audio/module-09/slide-21.mp3">
 <p class="s-eyebrow">Concept</p>
-<h2>The &#x27;Migration State&#x27; and the Limits of Policy Control</h2>
-<ol class="points">
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Hollifield&#x27;s migration state</span> <span class="pt-more">as states have built more elaborate immigration bureaucracies, they have simultaneously accumulated more international …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Castles</span><span class="pt-src">Castles, 2004</span> <span class="pt-more">migration policies are structurally prone to failure because states attempt to regulate what is fundamentally a social …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">The politics-policy gap</span> <span class="pt-more">in virtually every major receiving country, enforcement rhetoric exceeds what operational, legal, and constitutional …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Irregular migration as a policy artifact</span> <span class="pt-more">much irregularity is created by policy — visa regimes that offer no legal channel for needed workers produce irregular …</span></span></li>
-<li><span class="pt-n" aria-hidden="true"></span><span class="pt-body"><span class="pt-lead">Toward governance</span> <span class="pt-more">the shift from thinking about &#x27;migration control&#x27; to &#x27;migration governance&#x27; reflects an emerging scholarly and policy …</span></span></li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>Castles (2017): states fail at migration control not because they are incompetent but because they are trying to manage a social transformation process through bureaucratic controls. The aspiration itself may be misconceived.</div>
+<h2>A border that follows the body</h2>
+<p class="s-lede">A border can appear in ordinary settings long after arrival.</p>
+<div class="hub">
+  <div class="hub-center">Identity record</div>
+  <div class="hub-grid">
+    <div class="hub-card"><strong>Travel</strong><span>Checked when you fly</span></div>
+    <div class="hub-card"><strong>Work</strong><span>Checked when you apply</span></div>
+    <div class="hub-card"><strong>Housing</strong><span>Checked when you rent</span></div>
+    <div class="hub-card"><strong>Services</strong><span>Checked when you seek care</span></div>
+  </div>
+</div>
+<div class="s-callout"><span class="ctag">Notice</span>The traditional border was a line you crossed once. The biometric border is a database you are enrolled in and never leave.</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>Hollifield&#x27;s migration state: as states have built more elaborate immigration bureaucracies, they have simultaneously accumulated more international legal obligations and domestic constitutional commitments that constrain what those bureaucracies can actually do — a paradox of governance.</li>
-<li>Castles (2017): migration policies are structurally prone to failure because states attempt to regulate what is fundamentally a social transformation process; policy can shift migration flows temporarily but cannot sustainably suppress migration driven by deep structural inequalities.</li>
-<li>The politics-policy gap: in virtually every major receiving country, enforcement rhetoric exceeds what operational, legal, and constitutional constraints allow; the gap between promised and delivered control generates public disillusionment that fuels political polarization.</li>
-<li>Irregular migration as a policy artifact: much irregularity is created by policy — visa regimes that offer no legal channel for needed workers produce irregular workers; border walls that block legal crossings produce clandestine crossings; policies that criminalize asylum seeking generate more unauthorized border crossings as people try to evade processing.</li>
-<li>Toward governance: the shift from thinking about &#x27;migration control&#x27; to &#x27;migration governance&#x27; reflects an emerging scholarly and policy consensus that sustainable management requires orderly legal pathways, development investment in origin regions, international burden-sharing, and rights-consistent enforcement — not simply more restriction.</li>
-</ul>
-<h3>Instructor notes</h3><p>This slide is best positioned immediately before the GCM slide in the deck — it provides the critical framing that explains why the multilateral governance approach of the Global Compacts represents an attempt to transcend the limits of unilateral state control. The shift from &#x27;control&#x27; to &#x27;governance&#x27; language is itself analytically significant and worth dwelling on with graduate students.</p>
-<h3>Narration transcript</h3><p>James Hollifield&#x27;s observation about the migration state points toward a deeper paradox in migration governance. The more elaborate the enforcement apparatus a state builds — the more visa regulations, border walls, detention facilities, deportation programs — the more it also builds up legal obligations, court challenges, and bureaucratic complexity that constrains what it can actually do. And Stephen Castles made the uncomfortable argument that the fundamental aspiration of migration control — treating migration as a flow to be turned on and off by government decree — may be misconceived. Migration is not a flow. It is a social process, driven by deep structural forces: global inequality, demographic imbalances, climate pressures, social networks, and the aspirations of millions of individual human beings. These forces do not respond simply to enforcement pressure. They respond by finding new routes, new methods, new legal categories. Much of what we call &#x27;irregular&#x27; migration is, in an important sense, a policy artifact — created by the absence of legal pathways for needed workers, by visa regimes that lock out people who have compelling reasons to move, by enforcement measures that push migration into dangerous terrain. The emerging scholarly and policy consensus, reflected in the 2018 Global Compacts, is that governing migration sustainably requires orderly legal pathways, international burden-sharing, development investment in origin regions, and rights-consistent enforcement — not simply escalating restriction. Whether states have the political will to implement that consensus is a different question.</p>
+<h3>Narration transcript</h3><p>Notice what has changed. The traditional border was a line you crossed once. The biometric border is a database you are enrolled in and never leave. It is present when you fly, when you apply for a job, when you rent a flat, when you seek medical care, whenever a document is checked against a record. The border no longer has to be at the edge of the territory, because it is wherever your body is. And the decision is no longer made by a guard looking at you. A match, a score, an algorithm sorts you into the categories the state built. The binary Foucault described, normal or abnormal, inside or outside the norm, is now applied automatically, silently, and at scale.</p><p>In Part One we said the border runs through people, not around territory. The biometric border makes that literal. Your body carries the classification. You cannot leave it at the border, because there is no border to leave it at. The migrant who was turned into a commodity by externalization is now turned into a record. And a record has no rights.</p><p>How does all this affect the people? Every system built to sort the outsider is eventually pointed at the citizen. The visa database becomes the police database. The refugee fingerprint file becomes the standard for identity. The traveler enrolled at the airport is enrolled for life. The border that was supposed to separate “us” from “them” ends up enrolling all of us, and the question of who belongs risks transforming that political question into a technical query: Are you allowed to pass according to the data?</p><p>Through history, borders have adapted, transformed, and moved: from the map, to the fence, to the contract, to the foreign state, and finally into the body. At each step it has been less effective at stopping migration than at turning a person into a category, a crossing into a crime, or a death into a budget line.</p>
 </aside>
 </section>
 
-<section class="slide" id="s14" data-kind="takeaways" data-audio="audio/module-09/slide-14.mp3">
-<p class="s-eyebrow">Key takeaways</p>
-<h2>Module Takeaways: Borders, Law, and the Limits of Control</h2>
-<ol class="takes">
-<li>States have broad sovereign authority to control entry, but this authority is constrained by international human rights obligations, domestic constitutional law …</li>
-<li>Non-refoulement — the prohibition on returning people to persecution — is the cornerstone of international refugee protection.</li>
-<li>No major receiving country has &#x27;solved&#x27; migration governance.</li>
-<li>Enforcement-heavy approaches (detention, deportation, border walls) generate large public expenditures and documented human rights harms.</li>
-<li>The 2018 Global Compacts represent the current horizon of multilateral migration governance ambition.</li>
-</ol>
-<div class="s-callout"><span class="ctag">Key point</span>The central question for migration governance is not &#x27;how do we stop migration?&#x27; but &#x27;how do we govern it in ways that are effective, humane, and consistent with the rights of everyone involved?&#x27;</div>
+<section class="slide" id="s22" data-kind="framework" data-audio="audio/module-09/slide-22.mp3">
+<p class="s-eyebrow">Coordination</p>
+<h2>International coordination, not a treaty</h2>
+<p class="s-lede">Both 2018 compacts offer cooperation, not enforceable duties.</p>
+<div class="mythgrid">
+<div class="myth-pair compacts">
+  <div class="myth"><span class="mtag">Global Compact on Refugees</span>Adopted December 2018.<br>Nonbinding coordination.</div>
+  <div class="reality"><span class="mtag">Global Compact for Migration</span>Adopted December 2018.<br>&ldquo;A non-legally binding cooperative framework&rdquo; — its own words.</div>
+</div>
+</div>
+<div class="s-callout"><span class="ctag">The question</span>What can cooperation achieve without enforceable duties?</div>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>States have broad sovereign authority to control entry, but this authority is constrained by international human rights obligations, domestic constitutional law, and the inherent social dynamics of migration that policy can influence but not fully control.</li>
-<li>Non-refoulement — the prohibition on returning people to persecution — is the cornerstone of international refugee protection; it is increasingly tested by cooperative deterrence arrangements, offshore processing, and border externalization strategies.</li>
-<li>No major receiving country has &#x27;solved&#x27; migration governance; all face versions of Hollifield&#x27;s liberal paradox — the structural tension between open economies, closed politics, and rights-based legal constraints.</li>
-<li>Enforcement-heavy approaches (detention, deportation, border walls) generate large public expenditures and documented human rights harms; their effectiveness in achieving policy goals is contested in the scholarly literature.</li>
-<li>The 2018 Global Compacts represent the current horizon of multilateral migration governance ambition — comprehensive in scope, significant in normative impact, but non-binding and unevenly implemented.</li>
-</ul>
-<h3>Instructor notes</h3><p>Close the module by returning to the central tension introduced at the beginning: sovereignty versus international obligation. Students should leave with a clear analytical vocabulary for thinking about migration policy — tools (visas, detention, externalization), constraints (non-refoulement, domestic courts, international law), and the structural paradoxes (liberal paradox, Castles&#x27; social transformation argument). The signature experience (legal analysis of a migration law case) should now be framed clearly; encourage students to choose a case that puts multiple elements from this module in tension.</p>
-<h3>Narration transcript</h3><p>Let us close by drawing together the central threads of this module. States have sovereign authority over their borders — that is the foundational principle of the international system. But sovereignty is not unlimited. International human rights law, embodied most powerfully in the 1951 Refugee Convention&#x27;s principle of non-refoulement, places real constraints on how that authority may be exercised. Domestic courts — in signatory and non-signatory states alike — add another layer of constraint. The result is a permanent tension that no state has fully resolved. Enforcement-heavy approaches — walls, detention, deportation, externalization — can shift migration patterns but cannot eliminate migration pressure, and they generate documented human rights harms and massive expenditures. The Global Compacts of 2018 established a normative framework for better governance but left implementation to voluntary state action. The fundamental insight from this module is that migration governance is not primarily a technical problem awaiting a technocratic solution. It is a site of genuine value conflict — between sovereignty and human rights, between economic interests and political sentiment, between the rights of citizens and the rights of migrants — and governing it well requires honest engagement with those conflicts rather than promises of control that the evidence suggests cannot be delivered.</p>
+<h3>Narration transcript</h3><p>Let us close where we began. The state builds the classifications. The border applies them. And when the physical border fails, the state does not abandon the classifications: It looks for a place where they can be applied without being seen, and finally for a place where they cannot be escaped at all.</p><p>If states cannot control the border alone, why have they never agreed to control it together? They have tried, and the record of the attempt is the clearest proof that the political will was never there. In 2016, at the New York Summit, the world’s governments promised two Global Compacts, one on refugees and one on migration. Both were adopted in December 2018. Neither is a treaty. The migration compact says so in its own text: it is, in its words, a non-legally binding cooperative framework. The United States withdrew from the negotiations before they ended; Hungary, Poland, the Czech Republic and Israel voted against; a dozen states abstained. The refugee compact, which does not even create new obligations but restates weaker versions of those the 1951 Convention already contains, still could not be made binding. A treaty would have required states to be held to something. A compact requires nothing, which is exactly why it was possible to sign. Coordination on borders has been offered to the world twice in a decade, and both times the world chose the version that could not bind it. The border remains governed at the scale where it is felt, by the state that feels it.</p>
 </aside>
 </section>
 
-<section class="slide" id="s15" data-kind="readings">
-<p class="s-eyebrow">Go deeper</p>
-<h2>Selected peer-reviewed readings</h2>
-<p class="s-lede">Full annotated list with DOIs and curated videos on the module page.</p>
-<ul class="readlist">
-<li><span class="authors">Nagy et al. (2021)</span> — External Border Control Techniques in the EU as a Challenge to the Principle of Non-Refoulement</li>
-<li><span class="authors">Hathaway et al. (2015)</span> — Non-Refoulement in a World of Cooperative Deterrence</li>
-<li><span class="authors">Hollifield et al. (2004)</span> — The Emerging Migration State</li>
-<li><span class="authors">Pacciardi et al. (2024)</span> — A European Narrative of Border Externalisation: The European Trust Fund for Africa Story</li>
-<li><span class="authors">Noll et al. (2020)</span> — Understanding the Crisis of Refugee Law: Legal Scholarship and the EU Asylum System</li>
-</ul>
+<section class="slide divider" id="s23" data-kind="case" data-audio="audio/module-09/slide-23.mp3">
+<p class="divider-part">Part Three</p>
+<h2 class="divider-title">How Borders Define Us</h2>
+<p class="s-subtitle">From a record written into the body to the lines inside society</p>
+<figure class="s-figure"><img src="img/module-09/art-23.jpg" alt="Watercolor street scene from behind: pedestrians of different ages and dress walking the same sidewalk, a barely visible dashed line running along the pavement between them." loading="lazy"></figure>
 <aside class="slide-notes print-notes" hidden>
-<h3>Full slide detail</h3><ul>
-<li>Nagy et al. (2021) — External Border Control Techniques in the EU as a Challenge to the Principle of Non-Refoulement</li>
-<li>Hathaway et al. (2015) — Non-Refoulement in a World of Cooperative Deterrence</li>
-<li>Hollifield et al. (2004) — The Emerging Migration State</li>
-<li>Pacciardi et al. (2024) — A European Narrative of Border Externalisation: The European Trust Fund for Africa Story</li>
-<li>Noll et al. (2020) — Understanding the Crisis of Refugee Law: Legal Scholarship and the EU Asylum System</li>
-</ul>
+<h3>Narration transcript</h3><p>In Part One the border was an idea. In Part Two it became a fence, a contract, a foreign coast guard, and finally a record written into the body.</p>
 </aside>
 </section>
 
-<section class="slide" id="s16" data-kind="discussion">
-<p class="s-eyebrow">Active learning</p>
-<h2>Signature learning experience</h2>
-<p class="s-lede">Differentiate expectations by level using the undergraduate and graduate outcomes for this module.</p>
-<div class="s-callout"><span class="ctag">Assignment</span>Legal analysis: migration law case study</div>
+<section class="slide" id="s24" data-kind="concept" data-audio="audio/module-09/slide-24.mp3">
+<p class="s-eyebrow">Concept</p>
+<h2>The Last Border Is Inside</h2>
+<p class="s-lede">A territorial crossing and social belonging are not the same threshold.</p>
+<div class="rings-wrap">
+<svg class="rings" viewBox="0 0 760 360" role="img" aria-label="Two concentric rings: the outer ring is the border — territory, nationality, passport; the inner ring is the boundary — race, class, religion, language.">
+  <ellipse cx="380" cy="185" rx="355" ry="168" fill="none" stroke="#1D6E9E" stroke-width="3"/>
+  <ellipse cx="380" cy="205" rx="225" ry="105" fill="#FDEEDF" stroke="#A64B03" stroke-width="3"/>
+  <text x="380" y="62" text-anchor="middle" class="ring-label ring-border">BORDER</text>
+  <text x="380" y="88" text-anchor="middle" class="ring-sub">territory · nationality · passport</text>
+  <text x="380" y="192" text-anchor="middle" class="ring-label ring-boundary">BOUNDARY</text>
+  <text x="380" y="222" text-anchor="middle" class="ring-sub">race · class · religion · language</text>
+  <text x="380" y="252" text-anchor="middle" class="ring-note">no passport can cross it</text>
+</svg>
+</div>
+<div class="s-callout"><span class="ctag">Keep two words apart</span>The external border admits or refuses. The boundary decides what you become once you are in — and it can keep you out for a lifetime without a single fence.</div>
 <aside class="slide-notes print-notes" hidden>
-<p>No additional notes for this slide.</p>
+<h3>Narration transcript</h3><p>Now ask the question that matters to the person who crossed. They are past the border. Are they in?</p><p>They are not. The border, just like in Athens 3000 years ago, continues to separate populations. The border inside the border is the line between those with access to rights and those outside them: nationality, protection, work, voting, a school place, a hospital bed are not universal prerogatives. The physical border is an obstacle. The internal border is the destination, and because the classification now travels with the body, many people spend years, or a lifetime, on the wrong side of it.</p><p>Keep two words apart, because confusing them is the most common mistake in migration debates. A border is the external limit of a territory. Nationality, passports, immigration law belong to it. A boundary is the internal line a society draws between those who belong and those who do not. Race, class, religion, language belong to it. We call them boundaries, but do not let the softer word mislead you. They act as the strongest borders of all, because they separate people who live inside the same society, under the same law, on the same street, and no passport can cross them. The external border admits or refuses. The boundary decides what you become once you are in, and it can keep you out for a lifetime without a single fence. And the two feed each other across generations: the immigrants of yesterday are the minorities of today. So when someone says “the border is out of control”, listen carefully. They may be talking about a fence. More often they are talking about a boundary, and about who they think is on the wrong side of it.</p>
 </aside>
 </section>
 
-<section class="slide closing" id="s17" data-kind="takeaways">
-<p class="s-eyebrow">Global Migration 101</p>
-<h2>Where we go next</h2>
-<p class="s-lede">Global Migration 101 — part of Refugees &amp; Migrants in Our Common Home , a Villanova University initiative of the Mother Cabrini Institute on Immigration.</p>
-<p class="s-lede">Verify access and licensing before classroom use.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="nav-btn" href="../modules/module-10.html" style="text-decoration:none;display:inline-flex;align-items:center">Next module: Migration, Labor, and the Economy →</a></div>
+<section class="slide" id="s25" data-kind="case" data-audio="audio/module-09/slide-25.mp3">
+<p class="s-eyebrow">Case</p>
+<h2>Two Doors, One Woman</h2>
+<p class="s-lede">Anna flees war. She does not choose the door; circumstances open one.</p>
+<figure class="s-figure" style="max-width:700px"><img src="img/module-09/art-25.jpg" alt="Watercolor silhouette of a woman holding two children&#x27;s hands, seen from behind, facing two identical closed doors." loading="lazy"></figure>
+<dl class="defs">
+<div class="def-row"><dt>Scenario 1</dt><dd>If resettlement reaches her first: registered, resettled, admitted as a refugee.</dd></div>
+<div class="def-row"><dt>Scenario 2</dt><dd>If danger forces her to leave first: smuggled, detained, called illegal.</dd></div>
+</dl>
+<div class="s-callout"><span class="ctag">Same person, same fear</span>Circumstances, not choice, decide her category. The border does not find out who you are. It decides.</div>
 <aside class="slide-notes print-notes" hidden>
-<p>No additional notes for this slide.</p>
+<h3>Narration transcript</h3><p>Meet Anna. She has fled the same war in both versions of this story. Her circumstances are identical. Circumstances decided which door opened.</p><p>In the first version, she waits four years in a refugee camp. A United Nations officer interviews her, registers her, and fingerprints her. She and her children are recorded in a large database. The situation in the camp starts turning violent and dangerous for a woman with no husband and children. She fears for her daughters. One day her name comes up. She has been accepted for resettlement. She flies to a European city with a document that says refugee. The border police stamp her in.</p><p>In the second version, she does not wait. She is too scared for her daughters. Someone tells her about a smuggler who helps people cross to a better place. She pays what the smuggler asks and arrives by rubber boat on a beach after five months of travel with her children. A police officer meets her. She requests asylum. She is detained and separated from her children. Her refugee claim is denied. She is going to be expelled from the country. She is called an illegal immigrant.</p><p>Nothing about Anna&#x27;s circumstances changed. Only the door did. The door decides the category, and the category decides everything afterward: whether she is detained, whether she may work, whether her children go to school, whether anyone is obliged to listen to her. Every category from the opening weeks of this course- refugee, asylum seeker, economic migrant, irregular migrant- is assigned at a border. The border does not find out who you are. It decides.</p>
+</aside>
+</section>
+
+<section class="slide" id="s26" data-kind="debate" data-audio="audio/module-09/slide-26.mp3">
+<p class="s-eyebrow">Framing</p>
+<h2>From Useful to Dangerous</h2>
+<p class="s-lede">Policy and rhetoric can recast people without changing who they are.</p>
+<div class="stepstrip">
+  <div class="step"><span class="st-n">01</span><strong>Labor demand</strong><span>Workers wanted</span></div>
+  <div class="step"><span class="st-n">02</span><strong>Policy shift</strong><span>Access narrows</span></div>
+  <div class="step"><span class="st-n">03</span><strong>Rhetoric</strong><span>Threat language</span></div>
+  <div class="step"><span class="st-n">04</span><strong>People</strong><span>Distinct lives</span></div>
+</div>
+<div class="s-callout"><span class="ctag">Securitization</span>Naming something an existential threat to the &ldquo;we&rdquo;, so that measures which would otherwise be unacceptable become normal. The state defines who is legal, then treats those it made illegal as the danger.</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Have immigrants always been perceived as rule breakers and border challengers? Like the border, our categorizations and perceptions of the “other” have changed over time.</p><p>Until the early 1970s, across most of Western Europe and North America, people who crossed without papers were useful. Factories needed hands, farms needed pickers, and nobody asked for documents because documents inconvenienced the employer. Then came 1973, the oil crisis, the end of the postwar boom. Industry wanted fewer and more specialized workers. The same hands were now surplus, and migrants who used to be temporary became permanent, too scared to be unable to pass the new reinforced borders. The migrant, once seen as useful, transformed in the collective imagination into a competitor: the person who was going to steal your job, your hospital bed, your identity. The word illegal moved from the paperwork to the person. In a zero-sum approach, and in a single generation, migration policy moved from utilitarianism to criminalization.</p><p>The language used to refer to migrants and refugees changed. Words like threat, criminals, mafias, waves…populate political discourses, flash news, and social discussion. The use of this word corresponds to the new general understanding of migration as an invasion. Pause on that word, because it carries a claim. An invasion requires a common purpose. It requires that the people arriving have agreed on why they are coming and what they intend to do. Now look at who actually arrives. A woman fleeing a militia. A farmer whose wells have dried. A young man whose town has no work. They may share a route, a season, even a smuggler. They do not share a plan. Just as the three hundred people walking off an aircraft are not an invading force just because they landed together. Three hundred people in a convoy across the Sahara are not one either. Migration is made of individual decisions that happen to coincide. The language of invasion converts coincidence into conspiracy, and it does so because a conspiracy justifies extraordinary measures in a way that three hundred separate lives never could.</p><p>Scholars call this securitization of migration: the act of naming something an existential threat to the &quot;we&quot;, so that measures which would otherwise be unacceptable become normal. In its quieter form, it is not a speech at all but a habit, a daily unease produced by agencies whose budgets depend on the threat being real. You will examine the words themselves in the exercise for this lecture. For now, hold the mechanism: the state defines who is legal, then treats those it made illegal as the danger.</p>
+</aside>
+</section>
+
+<section class="slide" id="s27" data-kind="concept" data-audio="audio/module-09/slide-27.mp3">
+<p class="s-eyebrow">Rights</p>
+<h2>The Right to Have Rights</h2>
+<p class="s-lede">Membership, protection, and lived access can diverge.</p>
+<div class="trio">
+  <div class="trio-card"><strong>Membership</strong><span>Who is recognized? By which state?</span></div>
+  <div class="trio-card"><strong>Protection</strong><span>Who will hear and enforce a claim?</span></div>
+  <div class="trio-card"><strong>Lived access</strong><span>Can documents, services, and safety be used?</span></div>
+</div>
+<div class="statgrid">
+  <div class="stat-card"><div class="big">~4.4M</div><div class="lbl">Stateless people in UNHCR&rsquo;s most recent global count — with the true number far higher; other estimates commonly reach ten million.</div><span class="src">UNHCR</span></div>
+  <div class="stat-card"><div class="big">3 generations</div><div class="lbl">Born in Dadaab, Kenya, since 1991 — now a third generation without a nationality. In Zaatari, Jordan, 20,000 births recorded.</div><span class="src">UNHCR · UNICEF</span></div>
+</div>
+<div class="s-callout"><span class="ctag">Arendt · Agamben</span>Before any particular right there is &ldquo;the right to have rights&rdquo; — and that right depends on belonging to a community that will recognize you.</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>To examine the consequences of human categorization, especially for those who are most vulnerable, let us begin with a question. What are you if no country recognizes you as a citizen? If you have no political community to stand behind your claims, to whom do you address them?</p><p>Hannah Arendt asked this in the aftermath of the Second World War, watching millions of displaced people with no state to protect them. Her answer was unsettling. Rights are not automatic. Before any particular right, there is what she called “the right to have rights”, and that right depends on belonging to a community that will recognize you. Lose the community and the rights go with it. The person is still there. Politically, they have disappeared. The philosopher Giorgio Agamben later gave the condition a name: bare life, existence over which power is exercised without any obligation in return.</p><p>Stateless: the person without a state. Something inconceivable in the 21st century. Yet, they are millions in the world. UNHCR counted around 4.4 million stateless people in its most recent global figures and states plainly that the true number is far higher, because most stateless people are not counted at all. Other estimates commonly reach ten million. And the number grows every day in specific, nameable places. In Cox&#x27;s Bazar in Bangladesh, the largest refugee settlement in the world, more than a million Rohingya live in a country that does not grant them nationality after fleeing one that stripped it from them; UNICEF estimates tens of thousands of children are born there each year, none of them citizens of anywhere. In Dadaab in Kenya, opened in 1991 for Somalis who expected to go home within months, several hundred thousand people remain, and a third generation is now being born without a nationality. Obtaining one might prove impossible. In Zaatari camp, in Jordan, 20,000 births have been recorded.</p><p>A child born in any of these places belongs, legally, nowhere. Statelessness is not what happens when the border system fails. It is what happens when it works.</p>
+</aside>
+</section>
+
+<section class="slide" id="s28" data-kind="debate" data-audio="audio/module-09/slide-28.mp3">
+<p class="s-eyebrow">Ethics</p>
+<h2>The Market of Pain</h2>
+<p class="s-lede">When suffering becomes the evidence, whose need is recognized?</p>
+<div class="mythgrid">
+<div class="myth-pair">
+  <div class="myth"><span class="mtag">Who is seen?</span>Whose need becomes visible?</div>
+  <div class="reality"><span class="mtag">Who must prove it?</span>Who must demonstrate suffering?</div>
+</div>
+</div>
+<div class="s-callout"><span class="ctag">Concept</span>Didier Fassin, <em>humanitarian reason</em>: compassion turned into a technique of government, in which the body&rsquo;s damage becomes its passport.</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Come back to the border itself, and to the person standing at it. To cross without authorization in search of a better life is already to enter a category defined by vulnerability: outside the law&#x27;s protection, dependent on whoever sells the crossing, exposed to the state&#x27;s decisions. Now ask what happens when a person arrives at that border already carrying vulnerability. A child. A woman traveling alone. A person with a disability. Someone already marked, before the journey began, as easier to harm.</p><p>The violence that runs through almost every form of smuggling is not evenly shared. It settles on those least able to confront it. The same debt, the same desert, the same locked room in Libya falls hardest on the body that cannot run, cannot fight, cannot bargain. The border does not create the world&#x27;s inequality. It increases it.</p><p>And here something strange happens at the point of admission. Since suffering has become the strongest claim to protection, suffering has become the base for acceptance. The asylum interview rewards the visible wound. The more you can show you have endured, the more you deserve to be let in. The anthropologist Didier Fassin calls this humanitarian reason: compassion turned into a technique of government, in which the body&#x27;s damage becomes its passport. It is a market of pain, and like any market it has a price and a queue.</p><p>Notice what this does to us. We read the border with the same divided opinions we bring to everything else in our own societies, and so we cannot easily say where our ethical and moral limits lie. Do we owe protection to the person who needs it most, or to the one who can prove it best? What we can say is that our compassion tracks vulnerability. A child represents the clearest test of what a border reveals about the society behind it.</p>
+</aside>
+</section>
+
+<section class="slide" id="s29" data-kind="discussion" data-audio="audio/module-09/slide-29.mp3">
+<p class="s-eyebrow">Interactive handoff</p>
+<h2>The Child at Midnight</h2>
+<p class="s-lede">Until when do you care?</p>
+<figure class="s-figure" style="max-width:700px"><img src="img/module-09/art-29.jpg" alt="Watercolor silhouette of a small child seen from behind, standing before a tall closed gate; above the gate a large clock points to midnight." loading="lazy"></figure>
+<p class="ages-row" aria-label="Ages six, ten, thirteen, seventeen — midnight turns seventeen into eighteen"><span>Ages 6 · 10 · 13 · 17</span><span class="ages-arrow" aria-hidden="true">00:00 &rarr; 18</span></p>
+<div class="s-callout"><span class="ctag">Continue in the learning lab</span>Work through each age for yourself in <a href="../interactives/module-09/expire-at-midnight/index.html">Expire at Midnight</a> — the decisions are yours, and so is the mirror.</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Children take the same routes as adults. They meet the same smugglers, the same debts, the same deserts. But the law says they are different. The Convention on the Rights of the Child, ratified by every state in the world except one, says the best interests of the child come first, and that detention of a child must be a last resort, for the shortest possible time.</p><p>Here is what happens instead. Child status must be proved. An officer conducts an age assessment. The wrist X-ray, or the wrist measurement, a method pediatric associations have called unreliable and unethical, is used to determine the age. But even the youngest can be detained.</p><p>So ask where your concern for this child stops. Does it stop when he turns eighteen? Legally, yes: at midnight on his birthday, he becomes an adult migrant, and every protection falls away, in literally one second. Does your moral position shift at midnight?</p>
+</aside>
+</section>
+
+<section class="slide" id="s30" data-kind="data" data-audio="audio/module-09/slide-30.mp3">
+<p class="s-eyebrow">Synthesis</p>
+<h2>The Fragile Line</h2>
+<p class="s-lede">A line can regulate entry. It cannot, by itself, resolve why people move.</p>
+<div class="trio">
+  <div class="trio-card"><strong>Climate</strong><span>Tens of millions of disaster displacements every year</span><span class="tc-src">IDMC</span></div>
+  <div class="trio-card"><strong>Livelihood</strong><span>Extreme poverty measured in the hundreds of millions</span><span class="tc-src">World Bank</span></div>
+  <div class="trio-card"><strong>Conflict</strong><span>More armed conflicts in recent years than at any point since 1946</span><span class="tc-src">Uppsala Conflict Data Program</span></div>
+</div>
+<div class="statgrid">
+  <div class="stat-card"><div class="big">43M &rarr; 120M</div><div class="lbl">Forcibly displaced people worldwide, 2012 to 2024 — nearly tripling in exactly the period when the world built the most fences and signed the most externalization agreements in its history.</div><span class="src">UNHCR</span></div>
+</div>
+<div class="s-callout"><span class="ctag">Pressures cross the line</span>Even when people cannot.</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>When engaging in Migration and Refugee studies, one of the first questions is always: why do people migrate? The answer cannot be found at the border. People move because of what pushes them: extreme poverty, which the World Bank still measures in the hundreds of millions of people; drought and flood that turn subsistence farming into famine, which the Internal Displacement Monitoring Center records as tens of millions of disaster displacements every single year; and conflict, with the Uppsala Conflict Data Program counting more armed conflicts in recent years than at any point since 1946. Put those drivers together, and you get the figure that frames everything in this module. In 2012 UNHCR counted around 43 million forcibly displaced people worldwide. By 2024 it counted around 120 million. The number nearly tripled in twelve years, in exactly the period when the world built the most fences, signed the most externalization agreements, and enrolled the most bodies in databases in its history.</p><p>Set that against the border. A line of zero width. A fence that is the cheapest item in its own budget. A coast guard paid by someone else. A fingerprint. These are the instruments we have placed between the largest displacement in recorded history and the places people are trying to reach. If the droughts do not end, if the wars multiply, if the poverty does not lift, on what grounds do we expect a fence to stop the reasons people move? The border was never designed to answer those causes. It was designed to sort the people who arrive because of them. To ask it to do more is to ask the wrong instrument the wrong question, and to pay, in money and in lives, for an answer it cannot give.</p>
+</aside>
+</section>
+
+<section class="slide" id="s31" data-kind="takeaways" data-audio="audio/module-09/slide-31.mp3">
+<p class="s-eyebrow">Reflection</p>
+<h2>The Mirror</h2>
+<figure class="s-figure" style="max-width:820px"><img src="img/module-09/art-31.jpg" alt="Watercolor of a coastline at night seen from above: dark land and sea, small clusters of warm lights along the shore, a pale moon path on the water." loading="lazy"></figure>
+<div class="s-callout"><span class="ctag">Every category is a choice</span>&ldquo;Every category is a choice, and every choice is a mirror.&rdquo; What form the border takes next is still to be decided. And the decision rests now with you.</div>
+<p class="s-lede" style="margin-top:14px"><a href="../modules/module-09.html#readings">Module 9 readings and glossary</a></p>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>A border is not a wall. A wall is only what you see when you look at one. A border is a decision about who belongs, made by people with the power to make it, and imposed on people without the power to contest it. The border sorts human beings into categories decided far from it. Every category is a choice, and every choice is a mirror.</p><p>Pericles drew his line twenty-four centuries ago: citizen, metic, slave. Athens needed all three but gave a voice only to one. We are still running that design.</p><p>Borders will not stop people moving; nothing ever has. Borders show what we are willing to do, and to whom, in order to retain an idea of who we believe we are. That is what sovereignty has become in our politics: less a legal principle than a promise about the line, made to people who want to be told the line is theirs. The problem is not the border. It is the political faith that the border is the answer to all our problems, a faith that mistakes the symptom for the cure and, in doing so, deepens the moral crisis that defines our societies today.</p><p>What the next form the border will take in world history is still to be decided. And the decision rests now with you.</p>
 </aside>
 </section>
 </main>
 
-<div class="notes-panel" id="notesPanel" hidden tabindex="-1" role="region" aria-label="Slide notes and transcript"></div>
+<div class="notes-panel" id="notesPanel" tabindex="-1" hidden></div>
 
 <nav class="deck-nav" aria-label="Slide navigation">
   <div class="deck-progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
-  <button type="button" class="nav-btn" id="prevBtn">← Previous</button>
-  <span class="deck-counter" id="deckCounter">1 / 17</span>
-  <button type="button" class="nav-btn" id="nextBtn">Next →</button>
+  <button type="button" class="nav-btn" id="prevBtn">&larr; Previous</button>
+  <span class="deck-counter" id="deckCounter" aria-hidden="true">1 / 31</span>
+  <button type="button" class="nav-btn" id="nextBtn">Next &rarr;</button>
 </nav>
-<p class="deck-foot-note">Global Migration 101 · Refugees &amp; Migrants in Our Common Home — Villanova University · Keyboard: ← → to navigate, N for notes</p>
-<div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+<p class="deck-foot-note">Lecture written by Mar&iacute;a Berm&uacute;dez &middot; AI-voiced narration &middot; Keyboard: &larr; &rarr; to navigate, N for notes. Narration figures reflect the sources cited in the transcript.</p>
+<div aria-live="polite" class="sr-only" id="announcer"></div>
 <audio id="narrPlayer" preload="none"></audio>
 <script src="../assets/js/deck.js"></script>
 </body>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Interactive Learning Labs — Global Migration 101 · Our Common Home</title>
+<meta content="Browser-based interactive learning labs for Global Migration 101 — games, simulations, and explorable explainers, with guidance for embedding them in any LMS." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="assets/css/styles.css" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="assets/img/RMCH_Icon_Color_web.png">
+<style>
+.pgwrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.pg-hero{padding:54px 0 26px;border-bottom:1px solid var(--border,#D8D3C7)}
+.pg-hero .lockup{height:50px;margin-bottom:18px}
+.pg-hero .eyebrow{margin-bottom:14px}
+.pg-hero h1{font-family:'Montserrat','Inter',Arial,sans-serif;font-size:2.4rem;color:#33332E;margin:.18em 0 .12em}
+.pg-hero p{color:#55524B;max-width:680px;font-size:1.04rem}
+.ix-mod{margin:34px 0 6px;font-family:'Montserrat','Inter',Arial,sans-serif;font-weight:800;font-size:1.06rem;color:var(--c);display:flex;align-items:center;gap:10px}
+.ix-mod .dot{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
+.ix-mod a{color:inherit;text-decoration:none}
+.ix-mod a:hover{text-decoration:underline}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin:14px 0 8px}
+.ixcard{display:flex;flex-direction:column;background:#fff;border:1px solid #E3DECF;border-top:4px solid var(--c);border-radius:12px;padding:18px 20px}
+.ixcard h2{font-family:'Montserrat','Inter',Arial,sans-serif;font-size:1.12rem;color:#33332E;margin:.1em 0 .4em;line-height:1.25}
+.ixcard p{font-size:.88rem;color:#55524B;margin:0 0 14px}
+.ix-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ix-open{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:.86rem;text-decoration:none;white-space:nowrap}
+.ix-open:hover{filter:brightness(.92)}
+.copy-embed{font:inherit;font-size:.82rem;font-weight:600;color:#55524B;background:#fff;border:1px solid #D8D3C7;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.copy-embed:hover{border-color:var(--c);color:var(--c)}
+.ix-note{background:#F7F5EF;border:1px solid #E3DECF;border-radius:10px;padding:14px 18px;font-size:.9rem;color:#55524B;margin:26px 0 8px}
+#embedding{scroll-margin-top:84px;margin:50px 0 60px;padding-top:30px;border-top:1px solid var(--border,#D8D3C7)}
+#embedding h2{font-family:'Montserrat','Inter',Arial,sans-serif;font-size:1.5rem;color:#33332E;margin:0 0 8px}
+#embedding p{max-width:76ch;color:#55524B}
+.lms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.lms-card{background:#fff;border:1px solid #E3DECF;border-radius:12px;padding:16px 18px}
+.lms-card h3{font-family:'Montserrat','Inter',Arial,sans-serif;font-size:1rem;margin:0 0 8px;color:#33332E}
+.lms-card ol{margin:0;padding-left:20px;font-size:.88rem;color:#55524B}
+.lms-card li{margin-bottom:4px}
+pre.embed-sample{background:#2B3A46;color:#DCE8F0;border-radius:10px;padding:16px 18px;font-size:.82rem;overflow-x:auto;line-height:1.55}
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="index.html"><img class="mark-img" src="assets/img/RMCH_Icon_Color_web.png" alt=""> Global Migration 101</a>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Menu" class="nav-toggle">☰</button>
+<nav class="nav-links" id="site-nav"><a href="index.html">Home</a><a href="modules.html">Modules</a><a href="presentations/index.html">Lectures</a><a class="active" href="interactives.html">Interactives</a><a href="interviews.html">Interviews</a><a href="glossary/index.html">Glossary</a><a href="resources.html">Resources</a><a href="teaching-guide.html">Teaching Guide</a></nav>
+</div></header>
+<main class="pgwrap" id="main">
+<div class="pg-hero">
+<img alt="Refugees &amp; Migrants in Our Common Home — Villanova University" class="lockup" src="assets/img/RMCH_Primary_Horizontal_Color_web.png"/>
+<div class="eyebrow">Hands-on Learning</div>
+<h1>Interactive learning labs</h1>
+<p>Twenty-one browser-based games, simulations, and explorable explainers from the design team and faculty — each tied to a module, each playable in 10–30 minutes with no installation or account. Open one directly, link it from your syllabus, or <a href="#embedding">embed it in your LMS</a>.</p>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-foundations)"><span class="dot"></span><a href="modules/module-02.html">Module 2 · Migration Data and Global Trends</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-foundations)"><h2>The Perception Gap</h2><p>An 8-question guess-the-number game on the module&rsquo;s core figures. Students lock in a guess, see it against the real data, and finish with a perception profile to bring to seminar. Figures updated December 2026.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-02/perception-gap/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-02/perception-gap/index.html" data-title="The Perception Gap">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-narratives)"><span class="dot"></span><a href="modules/module-03.html">Module 3 · Religion, Ethics, and Migration</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-narratives)"><h2>Human Dignity: The Four Rights of Migrants</h2><p>An interactive exploration of the four rights of migrants in Catholic Social Teaching — grounding the module&rsquo;s see&ndash;judge&ndash;act framework in human dignity.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-03/Module3_FourRights_Interactive.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-03/Module3_FourRights_Interactive.html" data-title="Human Dignity: The Four Rights of Migrants">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-foundations)"><span class="dot"></span><a href="modules/module-04.html">Module 4 · Drivers of Migration</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-foundations)"><h2>Case Map Builder</h2><p>Students classify real evidence from six migration cases to build a case map of interacting drivers — structural, institutional, and individual.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-04/case-map-builder-interactive/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-04/case-map-builder-interactive/index.html" data-title="Case Map Builder">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-foundations)"><h2>Leverage Point Explorer</h2><p>Students build a migration policy plan by finding the leverage points in a driver system — where intervention changes outcomes, and where it merely moves them.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-04/leverage-point-explorer-interactive/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-04/leverage-point-explorer-interactive/index.html" data-title="Leverage Point Explorer">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-future)"><span class="dot"></span><a href="modules/module-05.html">Module 5 · Climate Change and Migration</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-future)"><h2>Climate Policy Futures Lab</h2><p>How much displacement can policy still prevent? Students test adaptation, protection, and planned-relocation choices against climate-mobility scenarios.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-05/climate-policy-futures-lab-html/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-05/climate-policy-futures-lab-html/index.html" data-title="Climate Policy Futures Lab">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-historical)"><span class="dot"></span><a href="modules/module-06.html">Module 6 · Refugees, Asylum, and Forced Displacement</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-historical)"><h2>Asylum System Policy Critique Lab</h2><p>Where does an asylum system fail — and why? A guided critique exercise tracing a claim through the system&rsquo;s choke points.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-06/asylum-system-policy-critique-lab-html/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-06/asylum-system-policy-critique-lab-html/index.html" data-title="Asylum System Policy Critique Lab">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-historical)"><span class="dot"></span><a href="modules/module-07.html">Module 7 · Migration Through History</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-historical)"><h2>Migration Mapper</h2><p>Students map a migration journey across historical corridors, connecting the routes and systems of the past to the movements of the present.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-07/module-07-migration-mapper-interactive/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-07/module-07-migration-mapper-interactive/index.html" data-title="Migration Mapper">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-historical)"><span class="dot"></span><a href="modules/module-08.html">Module 8 · Migration Journey and Experience</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-historical)"><h2>Ethics Gate: Bearing Witness and Consuming Suffering</h2><p>A 20-minute ethics lab for students working with migration testimony — five scenarios on the line between bearing witness and consuming suffering.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-08/ethics-gate-package/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-08/ethics-gate-package/index.html" data-title="Ethics Gate">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-systems)"><span class="dot"></span><a href="modules/module-09.html">Module 9 · Borders, Sovereignty, and Policy</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-systems)"><h2>Yusu&rsquo;s Journey</h2><p>A case study in changing categories, not one permanent label — three checkpoints from Somalia to the U.S. border, two investigative lenses at each, and a 7-category evidence self-check. Designed by Mar&iacute;a D. Berm&uacute;dez.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-09/yusus-journey/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-09/yusus-journey/index.html" data-title="Yusu&rsquo;s Journey">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-systems)"><h2>Quote Quest: Immigration Rhetoric Across Ideologies</h2><p>Three political statements on immigration — Powell 1968, Obama 2005, Trump 2016. Match each to its speaker, then analyze what the three share across the political spectrum. Designed by Mar&iacute;a D. Berm&uacute;dez.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-09/quote-quest/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-09/quote-quest/index.html" data-title="Quote Quest">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-systems)"><h2>Expire at Midnight</h2><p>The Module 9 signature experience: a branching intake simulation at ages 5, 9, 13, and 17&nbsp;+&nbsp;364 days. Where is your line — and does it survive midnight? Designed by Mar&iacute;a D. Berm&uacute;dez.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-09/expire-at-midnight/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-09/expire-at-midnight/index.html" data-title="Expire at Midnight">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-systems)"><span class="dot"></span><a href="modules/module-10.html">Module 10 · Migration, Labor, and the Economy</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-systems)"><h2>Migrants, Money &amp; Trust — Five Journeys</h2><p>Play a migrant&rsquo;s first year inside a new country&rsquo;s financial system — five documented corridors, six decisions each, every journey a standalone 20&ndash;30 minute teaching lab.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-10/mmt-five-journeys/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-10/mmt-five-journeys/index.html" data-title="Migrants, Money &amp; Trust — Five Journeys">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-systems)"><h2>Labor, Money, and Protection Systems Lab</h2><p>How do labor markets distribute value, opportunity, and risk? A systems lab on who powers the global economy — and who is protected while doing it.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-10/labor-money-and-protection-systems-lab-html/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-10/labor-money-and-protection-systems-lab-html/index.html" data-title="Labor, Money, and Protection Systems Lab">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-narratives)"><span class="dot"></span><a href="modules/module-12.html">Module 12 · Media, Narratives, and Representation</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-narratives)"><h2>Frame-Spotter</h2><p>Students spot the frames at work in real migration coverage — what each headline and image foregrounds, and what it leaves out.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-12/Module12_FrameSpotter.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-12/Module12_FrameSpotter.html" data-title="Frame-Spotter">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-narratives)"><h2>Label Switcher</h2><p>What changes when &ldquo;refugee&rdquo; becomes &ldquo;migrant&rdquo;? Students switch the labels in real sentences and watch the meaning — and the politics — shift.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-12/Module12_LabelSwitcher.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-12/Module12_LabelSwitcher.html" data-title="Label Switcher">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-narratives)"><h2>Media &amp; Narratives Interactive Module</h2><p>A guided lab on how the story of migration gets told — narrative devices, representation choices, and their consequences.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-12/medianarratives-module-site-1/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-12/medianarratives-module-site-1/index.html" data-title="Media &amp; Narratives Interactive Module">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-human)"><span class="dot"></span><a href="modules/module-13.html">Module 13 · Cities, Communities, and Integration</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-human)"><h2>Sheffield and Barcelona: Two Routes to Sanctuary</h2><p>A 10-minute comparison of urban sanctuary in Sheffield and Barcelona — five governance choices, two very different routes to the same goal.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-13/m13-sheffield-barcelona-package/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-13/m13-sheffield-barcelona-package/index.html" data-title="Sheffield and Barcelona: Two Routes to Sanctuary">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-human)"><h2>Supporting Andrés</h2><p>A choice-based service-provider simulation: support a Venezuelan family through their first months in Bogotá, and live with the trade-offs each choice creates.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-13/m13-supporting-andres/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-13/m13-supporting-andres/index.html" data-title="Supporting Andrés">Copy embed code</button></div></div>
+</div>
+
+<h2 class="ix-mod" style="--c:var(--arc-future)"><span class="dot"></span><a href="modules/module-14.html">Module 14 · Solutions, Governance, and the Future</a></h2>
+<div class="ix-grid">
+<div class="ixcard" style="--c:var(--arc-future)"><h2>How a City Changed a Treaty</h2><p>A learning package tracing how municipal practice shaped the Global Compact for Migration — cities changed the text.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-14/how-a-city-changed-a-treaty-learning-package/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-14/how-a-city-changed-a-treaty-learning-package/index.html" data-title="How a City Changed a Treaty">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-future)"><h2>Binding or Not?</h2><p>A 10&ndash;15 minute sorting exercise: seven real migration-governance instruments, three legal categories — which ones actually bind?</p><div class="ix-actions"><a class="ix-open" href="interactives/module-14/m14-binding-or-not/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-14/m14-binding-or-not/index.html" data-title="Binding or Not?">Copy embed code</button></div></div>
+<div class="ixcard" style="--c:var(--arc-future)"><h2>Who Is Covered</h2><p>An explorable map of global migration governance — eighteen instruments and institutions, and the people each one does (and does not) cover.</p><div class="ix-actions"><a class="ix-open" href="interactives/module-14/m14-who-is-covered/index.html">Open the lab →</a><button type="button" class="copy-embed" data-href="interactives/module-14/m14-who-is-covered/index.html" data-title="Who Is Covered">Copy embed code</button></div></div>
+</div>
+
+<div class="ix-note"><strong>Looking for facilitator guidance?</strong> The passcode-protected Teachers&rsquo; Areas — teaching packs, discussion prompts, and answer keys — are listed in the <a href="teaching-guide.html#interactive-labs">Teaching Guide</a>.</div>
+
+<section id="embedding">
+<h2>Embedding a lab in your course</h2>
+<p>Every lab is a self-contained web page, so the fastest way to put one inside your LMS is an <strong>iframe embed</strong>: click <em>Copy embed code</em> on any lab above, then paste the code into your course page&rsquo;s HTML view. Students play the lab inside your course page, with no separate login. The embed does not report to your gradebook — for a completion mark, pair the lab with a short reflection prompt as the graded artifact, or use a SCORM package where one is provided (several labs ship a SCORM&nbsp;1.2 copy in their module&rsquo;s Handouts &amp; downloads section, which registers completion when a student opens it).</p>
+<div class="lms">
+<div class="lms-card"><h3>Canvas</h3><ol><li>Open a Page and click <strong>Edit</strong>.</li><li>Choose the <strong>&lt;/&gt;</strong> (HTML) view.</li><li>Paste the embed code and <strong>Save</strong>.</li></ol></div>
+<div class="lms-card"><h3>Moodle</h3><ol><li>Add a <strong>Page</strong> resource.</li><li>Click the <strong>HTML</strong> (&lt;/&gt;) button.</li><li>Paste and save.</li></ol></div>
+<div class="lms-card"><h3>Blackboard</h3><ol><li>Create an <strong>Item</strong>.</li><li>Open the <strong>source code</strong> view.</li><li>Paste and submit.</li></ol></div>
+<div class="lms-card"><h3>Brightspace</h3><ol><li>Create an HTML content item.</li><li>Toggle to <strong>HTML source</strong>.</li><li>Paste and publish.</li></ol></div>
+</div>
+<p>The embed code looks like this (the copy button fills in the right address for the lab you choose):</p>
+<pre class="embed-sample">&lt;iframe
+  src="https://&hellip;/interactives/module-02/perception-gap/index.html"
+  title="The Perception Gap"
+  width="100%" height="700"
+  style="border:1px solid #ccc;border-radius:12px"
+  loading="lazy" allowfullscreen&gt;&lt;/iframe&gt;</pre>
+<p>Prefer not to embed? Every lab also works as a plain link from your syllabus or course page — students open it in a new tab. If your institution restricts iframes from external sites, the plain link is the dependable fallback.</p>
+</section>
+
+<p style="text-align:center;color:#9C988D;font-size:.82rem;padding-bottom:40px"><a href="index.html" style="color:#33332E">← Back to home</a></p>
+</main>
+<script>
+document.querySelectorAll('.copy-embed').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var url = new URL(btn.getAttribute('data-href'), window.location.href).href;
+    var title = btn.getAttribute('data-title').replace(/"/g, '&quot;');
+    var code = '<iframe\n  src="' + url + '"\n  title="' + title + '"\n  width="100%" height="700"\n  style="border:1px solid #ccc;border-radius:12px"\n  loading="lazy" allowfullscreen></iframe>';
+    function done(ok){
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed — see console';
+      if (!ok) try { console.log(code); } catch(e){}
+      setTimeout(function(){ btn.textContent = 'Copy embed code'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+});
+</script>
+<script src="assets/js/main.js"></script></body></html>
