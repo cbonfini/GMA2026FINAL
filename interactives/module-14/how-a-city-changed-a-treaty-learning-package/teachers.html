@@ -41,7 +41,7 @@
   function remember(){try{sessionStorage.setItem(ACCESS_KEY,"granted")}catch(e){}}
   function unlock(moveFocus){gate.hidden=true;main.hidden=false;main.removeAttribute("aria-hidden");footerEl.hidden=false;skipLink.href="#main";skipLink.textContent="Skip to main content";document.title="Teacher Resource Area | How a City Changed a Treaty";if(moveFocus)requestAnimationFrame(function(){teacherTitle.focus()})}
   if(hasAccess())unlock(false);else{document.title="Teacher Access | How a City Changed a Treaty";requestAnimationFrame(function(){password.focus()})}
-  form.addEventListener("submit",function(event){event.preventDefault();if(password.value===TEACHER_PASSWORD){remember();password.removeAttribute("aria-invalid");error.textContent="";unlock(true)}else{password.setAttribute("aria-invalid","true");error.textContent="That password is not correct. Please try again.";password.focus();password.select()}});
+  form.addEventListener("submit",function(event){event.preventDefault();if(password.value.trim().toLowerCase()===TEACHER_PASSWORD){remember();password.removeAttribute("aria-invalid");error.textContent="";unlock(true)}else{password.setAttribute("aria-invalid","true");error.textContent="That password is not correct. Please try again.";password.focus();password.select()}});
   password.addEventListener("input",function(){password.removeAttribute("aria-invalid");error.textContent=""});
   showPassword.addEventListener("change",function(){password.type=showPassword.checked?"text":"password";password.focus()});
 }());

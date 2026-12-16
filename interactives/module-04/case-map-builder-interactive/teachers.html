@@ -209,7 +209,7 @@ const PASSCODE = "commonhome2026";
 function attemptEnter() {
   const input = document.getElementById("passcodeInput");
   const error = document.getElementById("gateError");
-  if (input.value === PASSCODE) {
+  if (input.value.trim().toLowerCase() === PASSCODE) {
     document.getElementById("gate").classList.add("hide");
     document.getElementById("content").classList.add("show");
     error.classList.remove("show");

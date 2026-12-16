@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yusu's Journey — Changing Categories, Not One Permanent Label</title>
+<meta name="description" content="Learning lab for Global Migration 101, Module 9. Follow Yusu from Somalia to the U.S. border and track how the words that describe him change at each moment. Exercise designed by María D. Bermúdez.">
+<link rel="icon" type="image/png" href="../../../assets/img/RMCH_Icon_Color_web.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#073F64; --blue:#348DBC; --primary:#1D6E9E; --primary-050:#E7F2F9;
+  --gold:#F7A803; --gold-ink:#8A5C00; --terra:#A64B03; --green-ink:#4E7A1E;
+  --ink:#3F3F3A; --muted:#63635C; --line:#D4E2EC; --line-soft:#E4ECF2;
+  --bg:#F2F7FB; --surface:#FFFFFF;
+  --font-d:"Montserrat",Arial,sans-serif; --font-b:"Inter",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-b);color:var(--ink);background:var(--bg);line-height:1.55}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;padding:12px 18px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#0E5584 65%,var(--primary) 100%);color:#fff;padding:56px 0 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-110px;width:320px;height:320px;border-radius:50%;border:2px dashed rgba(255,255,255,.22);pointer-events:none}
+.hero .kicker{font-family:var(--font-d);font-weight:800;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(2.1rem,5.5vw,3.3rem);line-height:1.06;margin:0 0 14px}
+.hero .sub{font-size:clamp(1rem,2vw,1.18rem);color:#CBE0EF;max-width:54ch;margin:0 0 8px}
+.hero .credit{font-size:.88rem;color:#93B9D4;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:700;font-size:1rem;letter-spacing:.04em;border-radius:12px;padding:14px 28px;border:0;text-decoration:none;transition:transform .15s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#271C00;box-shadow:0 6px 20px rgba(247,168,3,.3)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:#fff}
+.btn-quiet{background:var(--primary-050);color:var(--navy);border:1px solid var(--line)}
+
+.utilbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:980px;margin:14px auto 0;padding:0 20px}
+.tool-btn{font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--navy);border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;gap:7px;min-height:38px}
+.tool-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tool-btn .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35}
+.tool-btn[aria-pressed="true"] .dot{opacity:1;animation:pulse 1.3s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.app{max-width:980px;margin:16px auto 0;padding:0 20px 10px;position:relative}
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;box-shadow:0 10px 34px rgba(7,63,100,.10);padding:clamp(24px,4.5vw,50px)}
+.screen{display:none}
+.screen.active{display:block;animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.sc-kicker{font-family:var(--font-d);font-weight:800;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.sc-kicker::after{content:"";height:3px;width:44px;background:var(--gold);border-radius:2px}
+.screen h2{font-family:var(--font-d);font-weight:800;color:var(--navy);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.12;margin:0 0 12px}
+.screen .lede{font-size:1.02rem;color:var(--ink);max-width:64ch;margin:0 0 6px}
+.screen .fine{font-size:.85rem;color:var(--muted)}
+.sc-figure{margin:18px 0}
+.sc-figure img{border-radius:12px;border:1px solid var(--line-soft);width:100%}
+.sc-figure figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}
+.sc-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.sc-nav .spacer{flex:1}
+.linkback{background:none;border:0;color:var(--muted);font-size:.9rem;text-decoration:underline;padding:8px 4px}
+.linkback:hover{color:var(--navy)}
+
+.prog{display:flex;gap:8px;align-items:center;margin:0 0 18px;flex-wrap:nowrap}
+.prog span{width:34px;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.prog span.done{background:var(--gold)}
+.prog span.now{background:var(--navy)}
+
+.qtrio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin-top:16px}
+.qcard{border:1px solid var(--line-soft);border-top:4px solid var(--gold);border-radius:12px;background:#FDFEFF;padding:14px 16px}
+.qcard strong{display:block;font-family:var(--font-d);color:var(--navy);margin-bottom:4px;letter-spacing:.04em}
+.qcard span{color:var(--muted);font-size:.92rem;line-height:1.45}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+.facts li{font-size:.86rem;font-weight:600;color:var(--navy);background:var(--primary-050);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.casebox{border-left:5px solid var(--primary);background:#F8FBFD;border-radius:0 12px 12px 0;padding:16px 20px;margin:14px 0 0}
+.casebox .cb-tag{display:block;font-family:var(--font-d);font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:5px}
+.casebox p{margin:0;max-width:66ch}
+
+.lenses{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media (max-width:620px){.lenses{grid-template-columns:1fr}}
+.lens{position:relative;text-align:left;border:2px solid var(--line);border-radius:14px;background:#FDFEFF;padding:18px 18px 16px;transition:border-color .15s var(--ease),transform .15s var(--ease)}
+.lens:hover{transform:translateY(-2px);border-color:var(--primary)}
+.lens .l-tag{display:inline-block;font-family:var(--font-d);font-weight:800;font-size:.78rem;letter-spacing:.12em;color:#fff;background:var(--navy);border-radius:7px;padding:4px 10px;margin-bottom:9px}
+.lens.b .l-tag{background:var(--terra)}
+.lens strong{display:block;font-family:var(--font-d);color:var(--navy);font-size:1.08rem;margin-bottom:4px}
+.lens span{color:var(--muted);font-size:.92rem}
+.kd{display:grid;gap:11px;margin:16px 0 0}
+.kd .k,.kd .d{border-radius:12px;padding:15px 18px;font-size:.98rem;line-height:1.55}
+.kd .k{background:var(--primary-050);border:1px solid var(--line)}
+.kd .d{background:#FFF8E8;border:1px solid #E8CD8C}
+.kd .tag{display:block;font-family:var(--font-d);font-weight:800;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+.kd .k .tag{color:var(--primary)}
+.kd .d .tag{color:var(--gold-ink)}
+
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
+.route .stop{font-family:var(--font-d);font-weight:700;font-size:.9rem;color:var(--navy);background:#FDFEFF;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px}
+.route .arr{color:var(--terra);font-weight:700}
+.distrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin-top:14px}
+.dist{border:1px solid var(--line-soft);border-radius:12px;background:#FDFEFF;padding:13px 16px;text-align:center}
+.dist .big{font-family:var(--font-d);font-weight:800;color:var(--navy);font-size:1.35rem}
+.dist .lbl{font-size:.86rem;color:var(--muted);margin-top:2px}
+
+textarea{width:100%;min-height:170px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;color:var(--ink);resize:vertical;background:#FDFEFF}
+textarea:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-050)}
+.wc{font-size:.85rem;color:var(--muted);margin-top:6px}
+.wc.over{color:var(--terra);font-weight:600}
+.wc.inrange{color:var(--green-ink);font-weight:600}
+.privnote{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+.keygrid{display:grid;gap:11px;margin-top:16px}
+.keyrow{border:1px solid var(--line-soft);border-left:5px solid var(--blue);border-radius:10px;background:#F8FBFD;padding:13px 17px}
+.keyrow dt{font-weight:700;color:var(--navy);margin-bottom:2px;font-family:var(--font-d);font-size:.95rem}
+.keyrow dd{margin:0;font-size:.94rem}
+.keyrow.notest{border-left-color:var(--terra);background:#FDF4EC}
+.takeaway{background:linear-gradient(160deg,var(--navy),#0E5584);color:#fff;border-radius:14px;padding:18px 22px;margin-top:18px}
+.takeaway p{margin:0;color:#CBE0EF}
+.takeaway strong{color:#fff}
+
+.about{max-width:980px;margin:34px auto 0;padding:0 20px 60px}
+.about .inner{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:clamp(22px,3.5vw,38px)}
+.about h2{font-family:var(--font-d);color:var(--navy);margin:0 0 10px;font-size:1.3rem}
+.about h3{font-family:var(--font-d);color:var(--navy);font-size:1rem;margin:0 0 10px}
+.about ol{margin:0;padding-left:20px;font-size:.95rem;line-height:1.5}
+.gma-paired{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:16px 0 6px;max-width:1000px}
+footer{border-top:1px solid var(--line-soft);background:var(--surface);padding:20px;text-align:center;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.hero{padding:44px 0 46px}}
+</style>
+<script src="../../../assets/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to the exercise</a>
+<div id="gma-sitebar" style="font-family:Montserrat,Arial,sans-serif;background:#fff;border-bottom:1px solid #e4ecf2;padding:9px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:9999"><a href="../../../index.html" style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;color:#073F64;text-decoration:none;letter-spacing:.03em"><img src="../../../assets/img/RMCH_Icon_Color_web.png" alt="" style="height:26px;width:auto">GLOBAL MIGRATION 101</a><nav aria-label="Course site" style="margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;font-family:Inter,Arial,sans-serif;font-size:.84rem"><a href="../../../index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Home</a><a href="../../../modules.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Modules</a><a href="../../../presentations/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Lectures</a><a href="../../../interactives.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;background:#eef4f9;color:#073F64;font-weight:600;white-space:nowrap">Interactives</a><a href="../../../interviews.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Interviews</a><a href="../../../glossary/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Glossary</a><a href="../../../resources.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Resources</a><a href="../../../teaching-guide.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Teaching Guide</a></nav></div><script>if(window.self!==window.top){var gsb=document.getElementById('gma-sitebar');if(gsb)gsb.style.display='none';}</script>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Global Migration 101 · Learning lab · Module 9</p>
+    <h1>Yusu&rsquo;s Journey</h1>
+    <p class="sub">A case study in changing categories, not one permanent label. Stop at three checkpoints, choose which question to investigate first, and listen for the difference between what the story tells us and what we would still need to verify.</p>
+    <p class="credit">Exercise designed by María D. Bermúdez · 15&ndash;20 minutes · Yusu appears only as a silhouette</p>
+    <a class="btn btn-gold" href="#app" id="heroStart">Start &rarr;</a>
+  </div>
+</header>
+
+<div class="utilbar">
+  <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
+  <a href="../../../modules/module-09.html" style="font-size:.88rem">&larr; Module 9: Borders, Sovereignty, and Policy</a>
+</div>
+
+<main class="app" id="app" aria-live="polite">
+<div class="card">
+
+<!-- how this works -->
+<section class="screen" id="sc-how" data-audio="audio/s02.mp3">
+  <p class="sc-kicker">How this works</p>
+  <h2>Three questions to keep asking</h2>
+  <p class="lede">At each checkpoint, choose one of two questions. Neither card is a quiz answer.</p>
+  <div class="qtrio">
+    <div class="qcard"><strong>Why move?</strong><span>What pushed him to leave? Drought and a militia threat both matter.</span></div>
+    <div class="qcard"><strong>Where move?</strong><span>Where did he go? Inside Somalia first, then across borders.</span></div>
+    <div class="qcard"><strong>Status?</strong><span>Which category applies at each moment? Categories change as he moves.</span></div>
+  </div>
+  <div class="sc-nav"><span class="spacer"></span><button class="btn btn-gold" data-go="sc-meet">Meet Yusu &rarr;</button></div>
+</section>
+
+<!-- meet yusu -->
+<section class="screen" id="sc-meet" data-audio="audio/s03.mp3">
+  <p class="sc-kicker">Case file · 01</p>
+  <h2>Meet Yusu</h2>
+  <p class="lede">Read his story before exploring the questions.</p>
+  <figure class="sc-figure"><img src="img/scene-somalia.jpg" alt="Watercolor illustration: a man shown only as a dark-blue silhouette with a shoulder bag, seen from behind, standing before a drought-cracked farm field with withered crops and dry mountains." loading="lazy"><figcaption>Somalia. Illustrative scene; Yusu appears only as a silhouette.</figcaption></figure>
+  <div class="casebox"><span class="cb-tag">Somalia</span><p>Drought ends Yusu&rsquo;s farm work and kills his family. He tries nearby areas, but a militia controls them. He fears harm tied to his ethnic identity.</p></div>
+  <ul class="facts" aria-label="What we know">
+    <li>Livelihood and family loss</li>
+    <li>Ethnic militia threat</li>
+  </ul>
+  <p class="fine">His first move is inside Somalia. At this stage he is an internally displaced person (IDP).</p>
+  <div class="sc-nav"><button class="linkback" data-go="sc-how">&larr; Back</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-i1">Explore &rarr;</button></div>
+</section>
+
+<!-- checkpoint 1 -->
+<section class="screen" id="sc-i1" data-audio="audio/s04.mp3">
+  <div class="prog" aria-hidden="true"><span class="now"></span><span></span><span></span></div>
+  <p class="sc-kicker">Investigate 01 / 03</p>
+  <h2>First movement: why and where?</h2>
+  <p class="lede">Choose a question to explore first. These are two lenses, not competing answers.</p>
+  <p class="fine">Why did he leave, and where can we confirm he went?</p>
+  <div class="lenses">
+    <button class="lens a" data-go="sc-i1a"><span class="l-tag">A · Causes</span><strong>Drought and militia threat</strong><span>Why did Yusu leave?</span></button>
+    <button class="lens b" data-go="sc-i1b"><span class="l-tag">B · Geography</span><strong>Inside Somalia, then Kenya</strong><span>Where does the story confirm he went?</span></button>
+  </div>
+  <p class="fine" style="margin-top:14px">Tap either card. Then compare the other question — or take the next step.</p>
+</section>
+
+<section class="screen" id="sc-i1a" data-audio="audio/s05.mp3">
+  <div class="prog" aria-hidden="true"><span class="now"></span><span></span><span></span></div>
+  <p class="sc-kicker">Lens A · Pressures</p>
+  <h2>Why Yusu left</h2>
+  <div class="kd">
+    <div class="k"><span class="tag">Known</span>Drought ended farm work; a militia threatened him because of ethnicity.</div>
+    <div class="d"><span class="tag">Distinction</span>Drought makes him a climate-forced (environmentally displaced) migrant. The militia threat makes him a forced migrant fleeing persecution. Both happen inside Somalia, so he is an IDP, not yet a refugee.</div>
+  </div>
+  <div class="sc-nav"><button class="linkback" data-go="sc-i1">&larr; Back to choices</button><button class="btn btn-quiet" data-go="sc-i1b">See other question</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-map">Next step &rarr;</button></div>
+</section>
+
+<section class="screen" id="sc-i1b" data-audio="audio/s06.mp3">
+  <div class="prog" aria-hidden="true"><span class="now"></span><span></span><span></span></div>
+  <p class="sc-kicker">Lens B · Geography</p>
+  <h2>Where Yusu went</h2>
+  <div class="kd">
+    <div class="k"><span class="tag">Known</span>He moved inside Somalia first, then crossed into Kenya and reached Dadaab.</div>
+    <div class="d"><span class="tag">Distinction</span>Inside Somalia he is an internally displaced person (IDP). Crossing into Kenya makes him an emigrant from Somalia and an immigrant in Kenya.</div>
+  </div>
+  <div class="sc-nav"><button class="linkback" data-go="sc-i1">&larr; Back to choices</button><button class="btn btn-quiet" data-go="sc-i1a">See other question</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-map">Next step &rarr;</button></div>
+</section>
+
+<!-- map -->
+<section class="screen" id="sc-map" data-audio="audio/s07.mp3">
+  <p class="sc-kicker">Route · Illustrated map</p>
+  <h2>Turning points, not a status map</h2>
+  <p class="lede">The map locates named places, not every crossing or legal status.</p>
+  <figure class="sc-figure"><img src="img/map-route-panels.jpg" alt="Two map panels: Somalia and Kenya with Dadaab marked near the border; and a second panel from Colombia through the Darién Gap, Panama, and Mexico to the U.S. border." loading="lazy"><figcaption>Exact origin and crossing points unknown; country order only, not a traveled path.</figcaption></figure>
+  <div class="distrow">
+    <div class="dist"><div class="big">~100 km</div><div class="lbl">Somalia to Dadaab</div></div>
+    <div class="dist"><div class="big">~12,000 km</div><div class="lbl">Kenya to Colombia</div></div>
+    <div class="dist"><div class="big">~5,500 km</div><div class="lbl">Colombia to the U.S. border, overland, including the Darién Gap</div></div>
+  </div>
+  <div class="sc-nav"><button class="linkback" data-go="sc-i1">&larr; Back</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-i2">In Kenya &rarr;</button></div>
+</section>
+
+<!-- checkpoint 2 -->
+<section class="screen" id="sc-i2" data-audio="audio/s08.mp3">
+  <div class="prog" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span></div>
+  <p class="sc-kicker">Investigate 02 / 03</p>
+  <h2>Dadaab: record versus rights</h2>
+  <p class="lede">In Kenya, UNHCR registers Yusu at Dadaab. One fact raises two questions.</p>
+  <figure class="sc-figure"><img src="img/scene-dadaab.jpg" alt="Watercolor illustration: inside a registration tent at a refugee camp, a dark-blue silhouette with a shoulder bag sits at a folding table; an aid worker seen from behind writes on a clipboard; rows of white tents beyond." loading="lazy"><figcaption>Dadaab, Kenya. Illustrative scene; Yusu appears only as a silhouette.</figcaption></figure>
+  <p class="fine">What does registration establish — and what still needs checking?</p>
+  <div class="lenses">
+    <button class="lens a" data-go="sc-i2a"><span class="l-tag">A · Record</span><strong>What the case confirms</strong><span>The reported registration event</span></button>
+    <button class="lens b" data-go="sc-i2b"><span class="l-tag">B · Rights</span><strong>What needs verification</strong><span>Documents, procedures, protection</span></button>
+  </div>
+  <p class="fine" style="margin-top:14px">Choose either question first. Registration does not answer every legal or practical question.</p>
+</section>
+
+<section class="screen" id="sc-i2a" data-audio="audio/s09.mp3">
+  <div class="prog" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span></div>
+  <p class="sc-kicker">Lens A · Record</p>
+  <h2>What registration confirms</h2>
+  <div class="kd">
+    <div class="k"><span class="tag">Known</span>The case says UNHCR registered Yusu at Dadaab, a refugee camp.</div>
+    <div class="d"><span class="tag">Distinction</span>&ldquo;Camp refugee&rdquo; is not a 1951 Convention category. UNHCR registers him as a refugee, but Kenya does not grant him asylum under national law.</div>
+  </div>
+  <div class="sc-nav"><button class="linkback" data-go="sc-i2">&larr; Back to choices</button><button class="btn btn-quiet" data-go="sc-i2b">See other question</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-onward">Next step &rarr;</button></div>
+</section>
+
+<section class="screen" id="sc-i2b" data-audio="audio/s10.mp3">
+  <div class="prog" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span></div>
+  <p class="sc-kicker">Lens B · Rights</p>
+  <h2>Registered, but not protected by the state</h2>
+  <div class="kd">
+    <div class="k"><span class="tag">Known</span>UNHCR registration brings humanitarian assistance, not legal status from Kenya.</div>
+    <div class="d"><span class="tag">Distinction</span>This is why he sees no future in the camp: assistance without the state protection a Convention refugee would have.</div>
+  </div>
+  <div class="sc-nav"><button class="linkback" data-go="sc-i2">&larr; Back to choices</button><button class="btn btn-quiet" data-go="sc-i2a">See other question</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-onward">Next step &rarr;</button></div>
+</section>
+
+<!-- onward travel -->
+<section class="screen" id="sc-onward" data-audio="audio/s11.mp3">
+  <p class="sc-kicker">Onward travel · 02</p>
+  <h2>From Kenya toward the U.S.</h2>
+  <p class="lede">He borrows money to reach U.S. family; the journey takes about nine months. Via the Darién Gap into Panama; pays a smuggler in Mexico for the U.S. crossing.</p>
+  <div class="route" aria-label="Route sequence">
+    <span class="stop">Kenya</span><span class="arr" aria-hidden="true">&rarr;</span>
+    <span class="stop">Colombia</span><span class="arr" aria-hidden="true">&rarr;</span>
+    <span class="stop">Panama</span><span class="arr" aria-hidden="true">&rarr;</span>
+    <span class="stop">Mexico</span><span class="arr" aria-hidden="true">&rarr;</span>
+    <span class="stop">U.S.</span>
+  </div>
+  <p class="fine" style="margin-top:12px">Routes change: many African migrants now fly to Nicaragua on cheap flights and visas. The exercise works the same way.</p>
+  <div class="sc-nav"><button class="linkback" data-go="sc-i2">&larr; Back</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-i3">At the border &rarr;</button></div>
+</section>
+
+<!-- checkpoint 3 -->
+<section class="screen" id="sc-i3" data-audio="audio/s12.mp3">
+  <div class="prog" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="now"></span></div>
+  <p class="sc-kicker">Investigate 03 / 03</p>
+  <h2>U.S. border: two facts at once</h2>
+  <p class="lede">CBP apprehends Yusu&rsquo;s group during an unauthorized entry attempt. He asks for asylum.</p>
+  <figure class="sc-figure"><img src="img/scene-usborder.jpg" alt="Watercolor illustration: a dark-blue silhouette with a shoulder bag stands before a tall rust-brown border fence in the desert; a canopy checkpoint with an official seen from behind." loading="lazy"><figcaption>U.S. border. Illustrative scene; Yusu appears only as a silhouette.</figcaption></figure>
+  <p class="fine">Where is he an asylum seeker, and where an unauthorized migrant?</p>
+  <div class="lenses">
+    <button class="lens a" data-go="sc-i3a"><span class="l-tag">A · Entry</span><strong>The reported entry event</strong><span>What the crossing tells us</span></button>
+    <button class="lens b" data-go="sc-i3b"><span class="l-tag">B · Claim</span><strong>What the request means</strong><span>What asking for protection tells us</span></button>
+  </div>
+  <p class="fine" style="margin-top:14px">At the U.S. border he becomes an asylum seeker. In Colombia, Panama, and Mexico he was an unauthorized migrant in transit.</p>
+</section>
+
+<section class="screen" id="sc-i3a" data-audio="audio/s13.mp3">
+  <div class="prog" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="now"></span></div>
+  <p class="sc-kicker">Lens A · Entry</p>
+  <h2>What the entry event tells us</h2>
+  <div class="kd">
+    <div class="k"><span class="tag">Known</span>CBP apprehended the group during an attempted U.S. entry without authorization.</div>
+    <div class="d"><span class="tag">Distinction</span>Each unauthorized crossing makes him an unauthorized migrant in that country. That is a legal status, not a moral judgment.</div>
+  </div>
+  <div class="sc-nav"><button class="linkback" data-go="sc-i3">&larr; Back to choices</button><button class="btn btn-quiet" data-go="sc-i3b">See other question</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-write">Next step &rarr;</button></div>
+</section>
+
+<section class="screen" id="sc-i3b" data-audio="audio/s14.mp3">
+  <div class="prog" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="now"></span></div>
+  <p class="sc-kicker">Lens B · Claim</p>
+  <h2>What the asylum request tells us</h2>
+  <div class="kd">
+    <div class="k"><span class="tag">Known</span>Yusu asked for asylum, so he is seeking protection.</div>
+    <div class="d"><span class="tag">Distinction</span>An asylum seeker has filed a claim that is not yet decided. He can be an asylum seeker and an unauthorized entrant at the same time.</div>
+  </div>
+  <div class="sc-nav"><button class="linkback" data-go="sc-i3">&larr; Back to choices</button><button class="btn btn-quiet" data-go="sc-i3a">See other question</button><span class="spacer"></span><button class="btn btn-gold" data-go="sc-write">Next step &rarr;</button></div>
+</section>
+
+<!-- short response -->
+<section class="screen" id="sc-write" data-audio="audio/s15.mp3">
+  <p class="sc-kicker">Your evidence · Short response</p>
+  <h2>Explain Yusu&rsquo;s changing categories</h2>
+  <p class="lede">100 words max. The key has 7 categories. For each, name the moment and cite a case fact.</p>
+  <div class="qtrio">
+    <div class="qcard"><strong>When?</strong><span>Somalia &rarr; Kenya &rarr; onward travel &rarr; U.S. border</span></div>
+    <div class="qcard"><strong>Category?</strong><span>Name every category that applies at that point.</span></div>
+    <div class="qcard"><strong>Proof?</strong><span>Cite the fact and one important missing fact.</span></div>
+  </div>
+  <label class="sr-only" for="respText">Your 100-word response</label>
+  <textarea id="respText" style="margin-top:16px" placeholder="Write your evidence-based explanation here&hellip;"></textarea>
+  <p class="wc" id="respCount">0 / 100 words</p>
+  <p class="fine">Pause and write your answer before viewing the self-check.</p>
+  <div class="sc-nav">
+    <button class="btn btn-quiet" id="copyBtn" type="button">Copy my response</button>
+    <span class="spacer"></span>
+    <button class="btn btn-gold" data-go="sc-check">See self-check &rarr;</button>
+  </div>
+  <p class="privnote">Nothing you write here is saved or sent anywhere. Copy your text into your notes or your assignment before leaving the page.</p>
+</section>
+
+<!-- self-check -->
+<section class="screen" id="sc-check" data-audio="audio/s16.mp3">
+  <p class="sc-kicker">Evidence check · Module 9</p>
+  <h2>A category describes a moment, not a person.</h2>
+  <p class="lede">Compare your claims with the evidence. Revisit any conclusion that needs an unreported fact.</p>
+  <dl class="keygrid">
+    <div class="keyrow"><dt>Inside Somalia</dt><dd>Climate-forced migrant; forced migrant; internally displaced person (IDP).</dd></div>
+    <div class="keyrow"><dt>Leaving Somalia</dt><dd>Emigrant.</dd></div>
+    <div class="keyrow"><dt>In Kenya</dt><dd>Immigrant; camp refugee.</dd></div>
+    <div class="keyrow"><dt>In transit</dt><dd>Immigrant; unauthorized migrant.</dd></div>
+    <div class="keyrow"><dt>U.S. border</dt><dd>Asylum seeker.</dd></div>
+    <div class="keyrow notest"><dt>Not established</dt><dd>State-recognized Convention refugee status; family reunification; asylum outcome.</dd></div>
+  </dl>
+  <div class="takeaway"><p><strong>Keep the method:</strong> describe the reported act precisely, name the moment it applies to, and say what the case does not establish. More than one description can apply at the same time.</p></div>
+  <div class="sc-nav">
+    <button class="btn btn-ghost" id="restartBtn" type="button" style="color:var(--navy);border-color:var(--line)">Restart &#8635;</button>
+    <span class="spacer"></span>
+    <a class="btn btn-gold" href="../../../modules/module-09.html">Back to Module 9 &rarr;</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<section class="about" aria-labelledby="about-title">
+  <div class="inner">
+    <h2 id="about-title">About this learning lab</h2>
+    <p style="max-width:70ch">Part 1 exercise of Module 9: Borders, Sovereignty, and Policy. The lecture argues that the border does not find out who you are — it decides. This case study practices the other half of that skill: applying categories precisely, to moments rather than people, and separating what a case reports from what it establishes.</p>
+    <div class="gma-paired">
+      <div><h3>Undergraduate</h3><ol><li>Explain how legal frameworks and rights claims constrain migration control, and where those constraints do not reach</li></ol></div>
+      <div><h3>Graduate</h3><ol><li>Evaluate legal tensions and policy approaches to border management</li></ol></div>
+    </div>
+    <p style="margin:12px 0 0;font-size:.85rem;color:var(--muted)">The Module 9 paired learning outcomes this lab supports. Exercise design: María D. Bermúdez. Yusu appears only as a silhouette; scenes are illustrative and assert no individual biography. Instructors: <a href="teachers.html">facilitator guide and answer key</a> (passcode-protected).</p>
+  </div>
+</section>
+
+<footer>Global Migration 101 · Refugees &amp; Migrants in Our Common Home — Villanova University</footer>
+
+<audio id="narrPlayer" preload="none"></audio>
+
+<script>
+(function(){
+'use strict';
+var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+var current = null, narrOn = false;
+var player = document.getElementById('narrPlayer');
+
+function show(id){
+  screens.forEach(function(s){ s.classList.remove('active'); });
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.classList.add('active');
+  current = id;
+  var app = document.getElementById('app');
+  var y = app.getBoundingClientRect().top + window.pageYOffset - 70;
+  window.scrollTo({top: Math.max(y,0)});
+  playNarr(el);
+}
+function playNarr(el){
+  if(!player) return;
+  player.pause();
+  var src = el.getAttribute('data-audio');
+  if(narrOn && src){ player.src = src; player.play().catch(function(){}); }
+}
+document.addEventListener('click', function(e){
+  var go = e.target.closest('[data-go]');
+  if(go){ show(go.getAttribute('data-go')); }
+});
+var narrBtn = document.getElementById('narrToggle');
+narrBtn.addEventListener('click', function(){
+  narrOn = !narrOn;
+  narrBtn.setAttribute('aria-pressed', narrOn ? 'true' : 'false');
+  if(narrOn && current){ playNarr(document.getElementById(current)); } else { player.pause(); }
+});
+document.getElementById('heroStart').addEventListener('click', function(){
+  if(current === null) show('sc-how');
+});
+document.getElementById('restartBtn').addEventListener('click', function(){
+  document.getElementById('respText').value=''; updateWC();
+  show('sc-how');
+});
+var ta = document.getElementById('respText'), wc = document.getElementById('respCount');
+function updateWC(){
+  var n = (ta.value.trim().match(/\S+/g) || []).length;
+  wc.textContent = n + ' / 100 words';
+  wc.className = 'wc' + (n > 100 ? ' over' : (n >= 60 ? ' inrange' : ''));
+}
+ta.addEventListener('input', updateWC);
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var btn = this;
+  function done(ok){ btn.textContent = ok ? 'Copied ✓' : 'Select and copy manually'; setTimeout(function(){ btn.textContent = 'Copy my response'; }, 2200); }
+  var text = 'Yusu’s Journey — my evidence response\n\n' + ta.value;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);}, function(){done(false);}); }
+  else { try { ta.select(); document.execCommand('copy'); done(true); } catch(e){ done(false); } }
+});
+show('sc-how');
+})();
+</script>
+</body>
+</html>

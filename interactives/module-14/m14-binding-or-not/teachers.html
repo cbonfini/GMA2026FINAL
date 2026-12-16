@@ -459,7 +459,7 @@ footer a{color:#fff}
     var subtle = window.crypto && window.crypto.subtle;
     if (!subtle || !window.TextDecoder) { unsupported(); return; }
 
-    var password = input.value;
+    var password = input.value.trim().toLowerCase();
     if (!password) { setMsg("Enter the password to continue.", "error"); return; }
 
     button.disabled = true;

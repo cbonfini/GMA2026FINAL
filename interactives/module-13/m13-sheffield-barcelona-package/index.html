@@ -1319,7 +1319,7 @@ function init() {
 
   form.onsubmit = function (e) {
     if (e && e.preventDefault) e.preventDefault();
-    var pass = input.value;
+    var pass = input.value.trim().toLowerCase();
     if (!pass) { fail('Enter the passphrase to continue.'); return false; }
     btn.disabled = true;
     btn.textContent = 'Checking\u2026';

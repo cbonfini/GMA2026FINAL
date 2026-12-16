@@ -13,12 +13,12 @@
   var modeFlash = document.getElementById('mode-flash');
 
   var MODULE_TITLES = {
-    1:"Foundations of Global Migration",2:"Migration Data and Global Trends",3:"Drivers of Migration",
-    4:"Migration Through History",5:"Migration Journey and Experience",6:"Refugees, Asylum, and Forced Displacement",
-    7:"Borders, Sovereignty, and Policy",8:"Migration, Labor, and the Economy",
-    9:"Migrant Lives and Identities",10:"Cities, Communities, and Integration",11:"Religion, Ethics, and Migration",
-    12:"Media, Narratives, and Representation",13:"Climate Change and Migration",
-    14:"Solutions, Governance, and the Future"
+    1:"Foundations of Global Migration",2:"Migration Data and Global Trends",3:"Religion, Ethics, and Migration",
+    4:"Drivers of Migration",5:"Climate Change and Migration",6:"Refugees, Asylum, and Forced Displacement",
+    7:"Migration Through History",8:"Migration Journey and Experience",
+    9:"Borders, Sovereignty, and Policy",10:"Migration, Labor, and the Economy",
+    11:"Migrant Lives and Identities",12:"Media, Narratives, and Representation",
+    13:"Cities, Communities, and Integration",14:"Solutions, Governance, and the Future"
   };
 
   function start(data) {

@@ -193,7 +193,7 @@
     try { sessionStorage.setItem("rmch_teach", "1"); } catch (e) {}
   }
   function attempt() {
-    var v = document.getElementById("pw").value.trim();
+    var v = document.getElementById("pw").value.trim().toLowerCase();
     if (djb2(v) === KEY) { unlock(); }
     else { document.getElementById("err").hidden = false; }
   }

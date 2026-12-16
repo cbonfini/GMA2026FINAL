@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teachers&rsquo; Area — Quote Quest</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../../assets/img/RMCH_Icon_Color_web.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#073F64;--blue:#348DBC;--primary:#1D6E9E;--primary-050:#E7F2F9;--gold:#F7A803;--gold-ink:#8A5C00;--terra:#A64B03;--green-ink:#4E7A1E;--ink:#3F3F3A;--muted:#63635C;--line:#D4E2EC;--line-soft:#E4ECF2;--bg:#F2F7FB;--surface:#fff;--font-d:"Montserrat",Arial,sans-serif;--font-b:"Inter",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-b);color:var(--ink);background:var(--bg);line-height:1.6}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;padding:12px 18px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#0E5584 75%,var(--primary) 100%);color:#fff;padding:46px 0 42px}
+.hero .kicker{font-family:var(--font-d);font-weight:800;font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.1;margin:0 0 10px}
+.hero p{color:#CBE0EF;max-width:60ch;margin:0}
+.hero .back{display:inline-block;margin-top:18px;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:.9rem}
+.hero .back:hover{border-color:#fff}
+main{max-width:900px;margin:22px auto 60px;padding:0 20px}
+.gate-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;box-shadow:0 10px 30px rgba(7,63,100,.08);padding:clamp(24px,4vw,40px);max-width:560px;margin:0 auto}
+.gate-card h2{font-family:var(--font-d);color:var(--navy);margin:0 0 8px}
+.gate-card p{color:var(--muted);font-size:.95rem}
+.gate-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.gate-row input{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit}
+.gate-row input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-050)}
+.btn{font-family:var(--font-d);font-weight:700;letter-spacing:.03em;border-radius:10px;padding:12px 24px;border:0;background:var(--gold);color:#271C00}
+.gate-err{color:var(--terra);font-size:.9rem;margin:10px 0 0;min-height:1.2em}
+.sec{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:clamp(22px,3.5vw,36px);margin-bottom:20px}
+.sec .kick{font-family:var(--font-d);font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.sec .kick::after{content:"";height:3px;width:40px;background:var(--gold);border-radius:2px}
+.sec h2{font-family:var(--font-d);font-weight:800;color:var(--navy);font-size:1.35rem;margin:0 0 10px}
+.sec h3{font-family:var(--font-d);color:var(--navy);font-size:1.02rem;margin:20px 0 6px}
+.sec p{max-width:72ch}
+.sec ul,.sec ol{padding-left:22px;max-width:72ch}
+.sec li{margin-bottom:6px}
+.key-row{border:1px solid var(--line-soft);border-left:5px solid var(--blue);border-radius:10px;background:#F8FBFD;padding:13px 17px;margin:0 0 10px}
+.key-row b{color:var(--navy);font-family:var(--font-d)}
+.key-row .pts{float:right;font-size:.8rem;font-weight:700;color:var(--gold-ink);background:#FFF3D6;border-radius:999px;padding:3px 10px;margin-left:10px}
+.callout{border-left:5px solid var(--gold);background:#FFFBF0;border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0}
+.callout b{color:var(--navy)}
+.qa{border:1px solid var(--line-soft);border-radius:12px;background:#FDFEFF;padding:14px 18px;margin:0 0 10px}
+.qa b{display:block;color:var(--terra);font-family:var(--font-d);margin-bottom:4px}
+footer{border-top:1px solid var(--line-soft);background:var(--surface);padding:20px;text-align:center;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#teachers-content">Skip to the guidance</a>
+<div id="gma-sitebar" style="font-family:Montserrat,Arial,sans-serif;background:#fff;border-bottom:1px solid #e4ecf2;padding:9px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:9999"><a href="../../../index.html" style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;color:#073F64;text-decoration:none;letter-spacing:.03em"><img src="../../../assets/img/RMCH_Icon_Color_web.png" alt="" style="height:26px;width:auto">GLOBAL MIGRATION 101</a><nav aria-label="Course site" style="margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;font-family:Inter,Arial,sans-serif;font-size:.84rem"><a href="../../../index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Home</a><a href="../../../modules.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Modules</a><a href="../../../presentations/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Lectures</a><a href="../../../interactives.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;background:#eef4f9;color:#073F64;font-weight:600;white-space:nowrap">Interactives</a><a href="../../../interviews.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Interviews</a><a href="../../../glossary/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Glossary</a><a href="../../../resources.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Resources</a><a href="../../../teaching-guide.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Teaching Guide</a></nav></div><script>if(window.self!==window.top){var gsb=document.getElementById('gma-sitebar');if(gsb)gsb.style.display='none';}</script>
+<header class="hero"><div class="wrap">
+<p class="kicker">Global Migration 101 · Module 9 · Part 2</p>
+<h1>Teachers&rsquo; Area — Quote Quest</h1>
+<p>Correct matches, María Bermúdez’s detailed analysis, discussion questions, and misconceptions to address.</p>
+<a class="back" href="index.html">&larr; Open the lab</a> <a class="back" href="../../../modules/module-09.html">Module 9 page</a>
+</div></header>
+<main>
+<div class="gate-card" id="gate">
+  <h2>Faculty passcode</h2>
+  <p>This area holds Mar&iacute;a Berm&uacute;dez&rsquo;s facilitation guidance and answer key — spoilers for the exercise. Enter the faculty passcode to continue.</p>
+  <form id="gate-form">
+    <label class="sr-only" for="gate-code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Passcode</label>
+    <div class="gate-row"><input id="gate-code" type="password" autocomplete="off" placeholder="Enter passcode" required><button class="btn" type="submit">Enter</button></div>
+    <p class="gate-err" id="gate-error" role="alert"></p>
+    <p style="font-size:.85rem;color:var(--muted);margin:8px 0 0">Don&rsquo;t have the passcode? Contact your Refugees &amp; Migrants in Our Common Home program coordinator.</p>
+  </form>
+</div>
+<div id="teachers-content" hidden>
+
+<section class="sec">
+<p class="kick">Running the lab</p>
+<h2>Quote Quest — facilitation guide</h2>
+<p>A 15&ndash;20 minute rhetoric exercise. Students match three statements on immigration to their speakers, read a short analysis of each after checking, see four cross-cutting patterns, then write a 200&ndash;300 word analysis. The lab stores nothing: ask students to copy their analysis into your LMS before closing the page.</p>
+<div class="callout"><b>Correct answers:</b> Quote A = Enoch Powell, 1968 &middot; Quote B = Donald Trump, 2016 &middot; Quote C = Barack Obama, 2005.</div>
+</section>
+
+<section class="sec">
+<p class="kick">Answer key</p>
+<h2>Detailed analysis</h2>
+<div class="key-row"><b>Quote A — Enoch Powell, April 1968 (&ldquo;Rivers of Blood&rdquo; speech).</b> A British Conservative MP opposing Commonwealth immigration into the United Kingdom. Powell&rsquo;s concern centered on integration failure and demographic change; his rhetoric employed language of incompatibility between immigrant groups and established British society. The speech provoked immediate backlash from his own party leader but resonated with constituencies anxious about social cohesion.</div>
+<div class="key-row"><b>Quote B — Donald Trump, 2016 (presidential campaign statement).</b> Frames immigration as a matter of national selection criteria and assimilative capacity. The emphasis on &ldquo;sovereign nation&rdquo; rights and selectivity echoes immigration control rhetoric across political contexts; the language centers on state capacity to evaluate and choose immigrants based on potential success metrics.</div>
+<div class="key-row"><b>Quote C — Barack Obama, 2005 (U.S. Senate floor speech).</b> Then a Democratic Senator from Illinois, speaking on immigration reform. His rhetoric emphasizes rule of law, fairness to those in &ldquo;the line&rdquo;, and border security. His concern is not cultural assimilation (as in Powell) or immigrant selection (as in Trump) but procedural integrity and legal orderliness — a Democratic position that frames immigration as a regulatory problem rather than a cultural one.</div>
+<h3>Patterns students should observe</h3>
+<ol>
+<li><b>Cross-ideological consensus on restriction.</b> All three speakers, regardless of party or country, frame immigration negatively — as a problem requiring management. None celebrate or advocate for expansive immigration.</li>
+<li><b>Shifting rationales.</b> Powell emphasizes cultural incompatibility; Trump emphasizes selection criteria; Obama emphasizes legal procedure. The problem is diagnosed differently depending on political context.</li>
+<li><b>Temporal trends.</b> Powell (1968) and Trump (2016) both reference cultural and assimilative concerns; Obama (2005) frames the issue as procedural — a rhetorical evolution toward legal-technical language.</li>
+<li><b>Consistent othering.</b> All three quotes construct immigrants as a distinct group requiring management by the state, rather than as potential members of the political community.</li>
+</ol>
+</section>
+
+<section class="sec">
+<p class="kick">In discussion</p>
+<h2>Critical questions for advanced discussion</h2>
+<ul>
+<li>How does Powell&rsquo;s language of integration failure differ from Trump&rsquo;s language of selection? What does each assumption about immigration reveal?</li>
+<li>Is Obama&rsquo;s emphasis on legal procedure and rule of law a &ldquo;softer&rdquo; position than Trump&rsquo;s selection rhetoric, or does it serve the same restrictive function through different language?</li>
+<li>Why might politicians across the ideological spectrum converge on restrictive immigration framing? What political interests or anxieties might this reflect?</li>
+<li>How does the geographic context (UK vs. United States) shape the framing of each argument?</li>
+</ul>
+<h3>Pedagogical objectives</h3>
+<ul>
+<li><b>Denaturalize immigration rhetoric:</b> political opposition to immigration is not inherent to one ideology or party; it is a cross-cutting political strategy.</li>
+<li><b>Develop rhetorical literacy:</b> analyze the specific language, framing, and assumptions embedded in political discourse — not to accept or reject statements on partisan grounds, but to examine how arguments construct problems and solutions.</li>
+<li><b>Contextualize historical change:</b> political rhetoric shifts over time and across contexts while maintaining similar restrictive outcomes.</li>
+<li><b>Engage with migration studies scholarship:</b> the &ldquo;migration crisis&rdquo; frame, securitization of borders, and how political actors construct migrant populations as problems.</li>
+</ul>
+<h3>Misconceptions and corrections</h3>
+<div class="qa"><b>&ldquo;Only conservative or right-wing politicians oppose immigration.&rdquo;</b>The Obama quote demonstrates that Democratic and center-left politicians also adopt restrictive immigration positions. The framing differs, but the outcome is similar. Labor unions, progressive advocates, and left-wing parties have historically opposed immigration on economic or social grounds.</div>
+<div class="qa"><b>&ldquo;Immigration policy is a uniquely American or recent concern.&rdquo;</b>The Powell quotation, from 1968 Britain, demonstrates that immigration anxiety and restrictive policy have long histories in multiple national contexts. The &ldquo;problem&rdquo; framing predates contemporary globalization debates.</div>
+<div class="qa"><b>&ldquo;Different political sides mean different policies.&rdquo;</b>Despite rhetorical differences (assimilation vs. selection vs. procedure), all three positions result in immigration restriction. Teach students to look beyond rhetoric to actual policy outcomes.</div>
+<h3>Extensions and adaptations</h3>
+<ul>
+<li><b>Comparative geography:</b> add quotes from politicians in other national contexts (Canada, Australia, Germany, Mexico) to explore whether immigration discourse differs by geography or development level.</li>
+<li><b>Diachronic analysis:</b> examine how a single party&rsquo;s rhetoric on immigration has changed over decades. Does the Democratic Party&rsquo;s framing shift between 2005 and 2024?</li>
+<li><b>Counternarratives:</b> research statements from pro-immigration advocates or immigrant-led organizations. How do they reframe the same issues?</li>
+<li><b>Media analysis:</b> collect headlines about immigration from different news sources. Do they mirror the political rhetoric examined here?</li>
+</ul>
+<h3>References</h3>
+<ul>
+<li>Powell, J. E. &ldquo;Rivers of Blood.&rdquo; Speech to the General Meeting of the Conservative Political Centre, Birmingham, 20 April 1968.</li>
+<li>Obama, B. H. Congressional Record: Senate Floor Speech on Comprehensive Immigration Reform Act. 112 Cong. Rec. S3830, 23 March 2005.</li>
+<li>Trump, D. J. Campaign Statement. Presidential Campaign, 2016.</li>
+<li>Castles, S., De Haas, H., &amp; Miller, M. J. <i>The Age of Migration</i>. 4th ed. New York: Guilford Press, 2014.</li>
+<li>Winders, J. <i>Immigration Politics: Local Networks and National Politics</i>. New Brunswick: Rutgers University Press, 2013.</li>
+</ul>
+</section>
+
+</div>
+</main>
+<footer>Global Migration 101 · Refugees &amp; Migrants in Our Common Home — Villanova University · Exercise design: Mar&iacute;a D. Berm&uacute;dez</footer>
+<script>
+/* Passcode gate — same passcode and mechanism as the program's other Teachers' Areas. */
+(function(){
+const PASS_HASH="b69e3e725c69e9328ee7271f788b3aeceb15ce0fa81c15fcb172b0899281159b";
+const SESSION_KEY="gm101-teachers-unlocked";
+const gate=document.getElementById("gate"),content=document.getElementById("teachers-content"),
+form=document.getElementById("gate-form"),input=document.getElementById("gate-code"),errorEl=document.getElementById("gate-error");
+async function sha256Hex(t){const d=new TextEncoder().encode(t);const b=await crypto.subtle.digest("SHA-256",d);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function checkCode(c){const n=c.trim().toLowerCase();if(window.crypto&&crypto.subtle){return await sha256Hex(n)===PASS_HASH}return n==="commonhome2026"}
+function unlock(){gate.remove();content.hidden=false;const h=content.querySelector("h2");if(h){h.setAttribute("tabindex","-1");h.focus()}}
+form.addEventListener("submit",async e=>{e.preventDefault();if(await checkCode(input.value)){try{sessionStorage.setItem(SESSION_KEY,"1")}catch(_){}unlock()}else{errorEl.textContent="That passcode isn\u2019t right. Please check with your program contact.";input.select()}});
+try{if(sessionStorage.getItem(SESSION_KEY)==="1")unlock()}catch(_){}
+})();
+</script>
+</body>
+</html>
