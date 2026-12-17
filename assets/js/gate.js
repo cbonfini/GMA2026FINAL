@@ -1,4 +1,4 @@
-/* Global Migration 101 — faculty access gate (Modules 2–14).
+/* Mother Cabrini Global Migration Academy — faculty access gate (Modules 2–14).
    Client-side passcode barrier. Module 1 remains open to everyone. */
 (function () {
   'use strict';
@@ -51,7 +51,7 @@
       '<div style="background:#fff;border-radius:16px;max-width:430px;width:100%;padding:34px 34px 28px;font-family:Inter,Arial,sans-serif;color:#33332E;box-shadow:0 30px 80px rgba(0,0,0,.35)">' +
       '<img src="' + p + 'assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees &amp; Migrants in Our Common Home" style="height:44px;margin-bottom:16px">' +
       '<h1 style="font-family:Montserrat,Arial,sans-serif;font-size:1.25rem;margin:0 0 6px;color:#073F64">Course access</h1>' +
-      '<p style="margin:0 0 16px;font-size:.92rem;color:#55524B;line-height:1.5">Global Migration 101 curriculum materials are for participating faculty and their classes. Enter the course passcode to continue.</p>' +
+      '<p style="margin:0 0 16px;font-size:.92rem;color:#55524B;line-height:1.5">Mother Cabrini Global Migration Academy curriculum materials are for participating faculty and their classes. Enter the course passcode to continue.</p>' +
       '<form id="gma-gate-form" style="display:flex;gap:8px">' +
       '<input id="gma-gate-input" type="password" autocomplete="off" aria-label="Course passcode" placeholder="Passcode" style="flex:1;font:inherit;font-size:.95rem;padding:10px 14px;border:1.5px solid #D8D3C7;border-radius:10px;min-width:0">' +
       '<button type="submit" style="font:inherit;font-weight:700;font-size:.92rem;background:#1D6E9E;color:#fff;border:none;border-radius:10px;padding:10px 20px;cursor:pointer">Unlock</button>' +

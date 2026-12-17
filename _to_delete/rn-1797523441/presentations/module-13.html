@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture: Cities, Communities, and Integration — Mother Cabrini Global Migration Academy</title>
+<meta name="description" content="Narrated presentation for Module 4: Drivers of Migration — understanding why people move.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/RMCH_Icon_Color_web.png">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<style>
+.sync-wrap{position:relative;display:block;width:100%;max-height:calc(100vh - 190px)}
+.sync-wrap img.slide-art{width:100%;max-height:calc(100vh - 190px)}
+.sync-build .sync-base,.sync-dim .sync-base{transition:opacity .5s ease,filter .5s ease}
+.sync-dim .sync-base{filter:brightness(.5) saturate(.45)}
+.sync-build .sync-base{opacity:.14}
+.sync-r{position:absolute;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease;border-radius:8px;pointer-events:none}
+.sync-r.on{opacity:1}
+.sync-r.pulse{animation:syncPulse 1.5s ease}
+@keyframes syncPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,110,158,0)}35%{box-shadow:0 0 0 6px rgba(29,110,158,.5)}}
+@media (prefers-reduced-motion:reduce){.sync-dim .sync-base,.sync-build .sync-base{filter:none;opacity:1}.sync-r{display:none}.sync-r.pulse{animation:none}}
+
+
+
+/* ---- mobile reflow for dense slides (WCAG 1.4.10 reflow) ---- */
+@media (max-width:700px){
+  .nslide{aspect-ratio:auto !important;height:auto !important;min-height:72vw !important;overflow:visible !important;width:100% !important}
+  .nslide .stitle{position:static !important;padding:7% 4.5% 2% !important;display:block !important}
+  .nslide [style*="position:absolute;inset:0"]{position:static !important;padding:4% 4.5% 6% !important}
+  .nslide [style*="position:absolute;left:4.5%"]{position:static !important;margin:10px 4.5% 6% !important}
+  .nslide .scene{position:static !important;padding:6% 6% 8% !important}
+  .nslide .wraprow{flex-wrap:wrap !important}
+  .nslide .wraprow>*{flex:1 1 46% !important;min-width:46% !important}
+  .nslide .wraprow svg{max-width:64px !important}
+  .nslide .takegrid{grid-template-columns:1fr 1fr !important;grid-template-rows:none !important}
+  .nslide .stackrow{flex-direction:column !important;position:static !important;padding:4% 4.5% 6% !important}
+  .nslide .stackrow>div{flex:0 0 auto !important}
+  .nslide .segbot{display:none}
+}
+
+/* ---- full-bleed designer slide images ---- */
+.nslide .slideimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+@media (max-width:700px){.nslide .slideimg{position:static !important;height:auto !important}}
+</style>
+<style>
+/* ===== native video-style slides ===== */
+.nslide{position:relative;background:#fff;aspect-ratio:16/9;width:min(100%,calc((100vh - 200px)*1.7778));margin-left:auto;margin-right:auto;overflow:hidden;padding:0;container-type:inline-size}
+.nslide .segbar{position:absolute;top:0;left:0;right:0;height:2.6%;display:flex;z-index:6}
+.nslide .segbar .g{background:#8EC152;width:22%}.nslide .segbar .b{background:#348DBC;width:34%}.nslide .segbar .o{background:#EC7006;width:13%}.nslide .segbar .y{background:#F7A803;width:9%}.nslide .segbar .p{background:#B47AB3;width:10%}.nslide .segbar .sp{flex:1}
+.nslide .segbot{position:absolute;bottom:0;right:0;width:46%;height:2.2%;display:flex;z-index:6}
+.nslide .segbot .b{background:#348DBC;width:55%}.nslide .segbot .g{background:#8EC152;width:20%}.nslide .segbot .o{background:#EC7006;width:15%}.nslide .segbot .p{background:#B47AB3;width:10%}
+.nslide .stitle{position:absolute;top:4.6%;left:4.5%;font-family:Montserrat,Arial;font-weight:800;color:#348DBC;font-size:clamp(15px,2.2cqw,27px);margin:0;z-index:6}
+.nslide{--blue:#348DBC;--navy:#073F64;--orange:#EC7006;--green:#8EC152;--purple:#B47AB3;--gold:#F7A803;--ltblue:#65B4E5;--gray:#545454}
+
+.nslide.dk{background:var(--navy)}
+.nslide.dk .stitle{color:#fff}
+.nslide .hot{box-shadow:0 0 0 3px var(--orange), 0 8px 24px rgba(236,112,6,.28)}
+/* timed visibility — full opacity or gone */
+.nslide .tv{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.nslide .tv.on{opacity:1;visibility:visible}
+.nslide .rise{transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,visibility .5s}
+.nslide .rise.on{transform:none}
+/* scenes */
+.nslide .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5%;padding:10.5% 7% 6%}
+.nslide .cap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);text-align:center;font-size:clamp(15px,2.3cqw,26px);line-height:1.3;max-width:82%}
+.nslide .cap em{color:var(--orange);font-style:normal}
+.nslide svg.illo{width:min(44%,400px);height:auto}
+/* chips + banners + cards */
+.nslide .chiprow{display:flex;gap:1.2%;flex-wrap:wrap;justify-content:center}
+.nslide .chip{background:rgba(52,141,188,.1);border:1.5px solid var(--blue);color:var(--navy);border-radius:99px;padding:.5% 1.6%;font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .chip.oc{border-color:var(--orange);background:rgba(236,112,6,.09)}
+.nslide .chip.gc{border-color:var(--green);background:rgba(142,193,82,.12)}
+.nslide .chip.pc{border-color:var(--purple);background:rgba(180,122,179,.12)}
+.nslide .banner{background:rgba(52,141,188,.12);border-left:6px solid var(--blue);border-radius:6px;padding:1.4% 3%;text-align:center;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(13px,1.95cqw,22px);line-height:1.35}
+.nslide .quotecard{background:#fff;border:2.5px solid var(--blue);border-radius:12px;padding:2.2% 3%;max-width:78%;box-shadow:0 6px 22px rgba(7,63,100,.12);text-align:center}
+.nslide .quotecard .qt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(15px,2.2cqw,25px);line-height:1.35}
+.nslide .quotecard .qa{color:var(--gray);font:600 clamp(11px,1.4cqw,16px) Inter,Arial;margin-top:8px}
+/* grow groups (cards share full width/height) */
+.nslide .cols{display:flex;min-height:0}
+.nslide .col{flex:1 1 0;padding:.5% 1.4%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-left:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-width:0}
+.nslide .col:first-child{border-left:0}
+.nslide .col:not(.on){flex-grow:.001;padding:0;border-left-color:transparent;overflow:hidden}
+.nslide .col svg.ic{width:clamp(30px,4.8cqw,54px);height:auto;margin:2px 0;transition:width .5s ease}
+.nslide .col h3{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.15;margin:1px 0;transition:font-size .5s ease}
+.nslide .col .d{color:var(--gray);font-size:clamp(9.5px,1.25cqw,14px);line-height:1.3;max-width:38ch;transition:font-size .5s ease}
+.nslide .grow-group[data-n="1"] .col svg.ic{width:clamp(64px,10cqw,110px)}
+.nslide .grow-group[data-n="1"] .col h3{font-size:clamp(21px,3cqw,34px)}
+.nslide .grow-group[data-n="1"] .col .d{font-size:clamp(14px,1.85cqw,20px);max-width:46ch}
+.nslide .grow-group[data-n="2"] .col svg.ic{width:clamp(48px,7.5cqw,84px)}
+.nslide .grow-group[data-n="2"] .col h3{font-size:clamp(16px,2.4cqw,27px)}
+.nslide .grow-group[data-n="2"] .col .d{font-size:clamp(12px,1.55cqw,17px)}
+.nslide .grow-group[data-n="3"] .col svg.ic{width:clamp(38px,5.8cqw,66px)}
+.nslide .grow-group[data-n="3"] .col h3{font-size:clamp(13px,1.95cqw,22px)}
+.nslide .grow-group[data-n="3"] .col .d{font-size:clamp(10.5px,1.35cqw,15px)}
+/* vertical grow rows */
+.nslide .rowsv{display:flex;flex-direction:column;min-height:0}
+.nslide .rowv{flex:1 1 0;display:flex;align-items:center;gap:2.5%;padding:.6% 2%;border-top:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-height:0}
+.nslide .rowv:first-child{border-top:0}
+.nslide .rowv:not(.on){flex-grow:.001;padding:0;border-top-color:transparent;overflow:hidden}
+.nslide .rowv .myth{flex:0 0 30%;color:var(--gray);font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .rowv .myth s{color:#9aa3ab}
+.nslide .rowv .real{flex:1;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(14px,2.1cqw,25px);line-height:1.25}
+.nslide .rowv .real em{font-style:normal;color:var(--orange)}
+.nslide .rowv .real .tealx{color:#1FA9A5}
+/* focus strip (defs slide) */
+.nslide .focus{flex:1;position:relative;margin-top:1%}
+.nslide .fpanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3.5%;padding:0 6%}
+.nslide .fpanel svg.illo{width:clamp(66px,12%,120px)}
+.nslide .fpanel .ftxt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.9cqw,22px);line-height:1.35;max-width:60ch;text-align:left}
+.nslide .fpanel .ftxt small{display:block;font:500 .72em Inter,Arial;color:var(--gray);margin-top:4px}
+.nslide .fpanel .bignum{font-family:Montserrat,Arial;font-weight:800;color:var(--purple);font-size:clamp(32px,5.6cqw,62px);line-height:1;flex:0 0 auto}
+.nslide .qband{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 3%}
+/* stats */
+.nslide .nums{display:flex;align-items:center;gap:4%;width:100%}
+.nslide .num{flex:1;text-align:center}
+.nslide .bignm{font-family:Montserrat,Arial;font-weight:800;font-size:clamp(38px,7.6cqw,88px);line-height:1;letter-spacing:-.02em}
+.nslide .n-b{color:var(--blue)}.nslide .n-o{color:var(--orange)}.nslide .n-g{color:#5a9435}.nslide .n-p{color:var(--purple)}
+.nslide .lbl{color:var(--gray);font-size:clamp(12px,1.6cqw,18px);margin-top:4px}
+.nslide .vr{width:2px;align-self:stretch;background:var(--navy);opacity:.45}
+.nslide .gridwrap{display:flex;align-items:center;gap:3%;margin-top:1%}
+.nslide .gridwrap .gcap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.85cqw,20px);line-height:1.35;max-width:44ch;text-align:left}
+.nslide .thesisline{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);text-align:center;font-size:clamp(14px,2.1cqw,23px);border-top:3px solid var(--green);padding-top:1.5%;margin-top:1%;width:78%}
+/* centered theory scenes + fluid graphics */
+.nslide .scene.theory{padding:11.5% 6.5% 6%}
+.nslide .trow{display:flex;align-items:center;justify-content:center;gap:5%;width:100%}
+.nslide .bigcirc{flex:0 0 auto;width:min(33%,310px);aspect-ratio:1;border:5px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5%;box-shadow:0 8px 26px rgba(7,63,100,.12)}
+.nslide .bigcirc h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(15px,2.5cqw,29px);margin:0 0 6px;line-height:1.12}
+.nslide .bigcirc .d{color:var(--gray);font-size:clamp(11px,1.45cqw,16px);line-height:1.35;max-width:26ch}
+.nslide .tside{flex:0 1 46%;display:flex;flex-direction:column;gap:10px;position:relative}
+.nslide .tcap{font-family:Montserrat,Arial;font-weight:600;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.4}
+.nslide .tcap small{color:var(--gray);font-weight:500}
+.nslide .fluid{position:absolute;inset:0}
+.nslide .circ{position:absolute;border:3px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.8%}
+.nslide .circ h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(11px,1.7cqw,20px);margin:0 0 3px;line-height:1.1}
+.nslide .circ .d{font-size:clamp(9px,1.15cqw,13px);color:var(--gray);line-height:1.3}
+.nslide .c-g{border-color:var(--green)}.nslide .c-o{border-color:var(--orange)}.nslide .c-p{border-color:var(--purple)}.nslide .c-y{border-color:var(--gold)}.nslide .c-lb{border-color:var(--ltblue)}
+.nslide .core{background:var(--blue);border:none}
+.nslide .core h3{color:#fff}
+.nslide .callout6{position:absolute;background:#fff;border:2px solid var(--blue);border-radius:8px;padding:.6% 1%;font-size:clamp(8px,1.05cqw,12.5px);line-height:1.3;color:var(--gray);box-shadow:2px 3px 0 rgba(7,63,100,.15);z-index:4}
+.nslide .callout6 b{display:block;color:var(--navy)}
+.nslide svg.arrowsN{position:absolute;inset:0;width:100%;height:100%}
+.nslide .inset{position:absolute;left:2.5%;bottom:5%;width:27%;background:#fff;border:2px solid var(--ltblue);border-radius:10px;padding:1.1% 1.3%;box-shadow:0 4px 14px rgba(7,63,100,.14);z-index:4}
+.nslide .inset .it{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(9px,1.15cqw,13.5px);line-height:1.25;margin-top:4px}
+.nslide .inset .it small{color:var(--gray);font-weight:500}
+/* readings + cover extras */
+.nslide .readgrid{display:flex;flex-direction:column;gap:1cqw;width:92%;margin-top:1%;flex:0 0 auto}
+.nslide .read{display:flex;align-items:center;gap:2%;background:#fff;border:1.5px solid #073F6426;border-left:6px solid var(--blue);border-radius:8px;padding:1% 2%}
+.nslide .read b{font-family:Montserrat,Arial;color:var(--navy);font-size:clamp(11.5px,1.55cqw,18px)}
+.nslide .read span{color:var(--gray);font-size:clamp(10px,1.3cqw,15px)}
+.nslide .cover-title{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(28px,5.2cqw,62px);line-height:1.08;text-align:center;margin:0;letter-spacing:-.01em}
+.nslide .cover-sub{font-family:Montserrat,Arial;font-weight:700;color:var(--blue);font-size:clamp(15px,2.4cqw,28px);text-align:center;line-height:1.3;margin:0}
+.nslide .lockup{max-width:min(34%,320px);height:auto}
+@media (prefers-reduced-motion:reduce){.nslide .tv{transition:none}.nslide .col,.nslide .rowv{transition:none}}
+</style>
+<script src="../assets/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to slides</a>
+<header class="deck-top">
+  <a class="back" href="../index.html">Home</a>
+  <a class="back" href="../modules/module-13.html">← Module page</a>
+  <p class="deck-name">Cities, Communities, and Integration</p>
+  <div class="deck-tools">
+    <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
+    <button type="button" class="tool-btn" id="notesToggle" aria-expanded="false" aria-controls="notesPanel">Notes &amp; transcript</button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="Lecture slides: Cities, Communities, and Integration">
+<section class="slide nslide cover" id="s1" data-kind="cover" data-audio="audio/module-13/slide-01.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Cities, Communities, and Integration</h2>
+<div class="scene">
+  <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
+  <h1 class="cover-title">Cities, Communities,<br>and Integration</h1>
+  <p class="cover-sub tv rise" data-t="1.5">Where integration actually happens — and what makes cities welcoming or exclusionary</p>
+  <div class="chiprow tv rise" data-t="4"><span class="chip">The urban turn</span><span class="chip gc">Welcoming vs. exclusionary cities</span><span class="chip oc">Refugee-led solutions</span></div>
+  <div class="lbl" style="letter-spacing:.14em;font-weight:600">MOTHER CABRINI GLOBAL MIGRATION ACADEMY · HUMAN EXPERIENCE</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>More than half of all migrants worldwide live in urban areas — not in camps, not in rural regions, but in cities, where they must access housing, schools, health services, and employment alongside other residents. This module examines how cities and communities shape integration outcomes, what distinguishes welcoming cities from exclusionary ones, and how refugees, migrants, and host community members work together to solve problems. We look at sanctuary cities, local governance innovations, and the urban infrastructures of belonging.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s2" data-kind="visual" data-audio="audio/module-13/slide-02.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 2 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-02.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>When we picture where refugees and migrants live, we often imagine camps — large, organized settlements in remote areas. But refugee camps often were a site of conflict between refugees and host communities, and they limited the opportunities for refugees to learn, work, and integrate. Now, according to UNHCR data, approximately 76 percent of refugees now live outside formal camps, and the majority of them live in cities, navigating the same rental markets, school systems, and labor markets as everyone else. Because most refugees and migrants are in the Global South, cities like Kampala, Nairobi, Beirut, Bogotá, and Karachi are key to contemporary refugee response. But when large numbers of refugees arrive at once, existing urban systems and humanitarian aid models both have to adapt. Camps provided an entire built community for refugees — food rations, distributions, managed housing. Cities don&#x27;t offer that. Instead, newcomers typically self-organize through ethnic, religious, or work-based networks, and making sure they can access housing, employment, documentation, and services takes new approaches, not old ones.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s3" data-kind="visual" data-audio="audio/module-13/slide-03.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 3 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-03.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Before examining integration policy in depth, let’s examine what these terms actually mean, because they are used loosely and sometimes misleadingly in public discourse. Integration, in the scholarly literature, is understood as a multidimensional and bidirectional process. It is not synonymous with assimilation — which implies that migrants should shed their own cultural identities and take on those of the host society. Integration involves achieving meaningful participation in the economic, social, civic, and cultural dimensions of host-society life while retaining cultural identity.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s4" data-kind="visual" data-audio="audio/module-13/slide-04.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 4 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-04.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Critically, integration is bidirectional: it requires changes in host-society institutions — accessible services, anti-discrimination measures, welcoming public attitudes — not just adaptation by migrants. A key element of integration is social cohesion — the bonds of trust between members of society, both within and across social groups. If migrants are well-integrated into a community, then migrants and host community members will show strong social cohesion, on a collective, not individual, level. The UNHCR uses the term integration specifically to talk about &#x27;local integration&#x27; as a solution to long-term displacement. Local integration means that countries of first reception can integrate those refugees into their society, including legally granting them permanent residence or citizenship. While this sounds like an appealing solution, very few countries hosting large communities of refugees over a long period of time are eager to move in this direction.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s5" data-kind="visual" data-audio="audio/module-13/slide-05.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 5 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-05.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>When refugees and migrants arrive in a new city, they have to find food and shelter immediately and procure long-term access to healthcare and education — usually without direction from an agency or system. Housing is typically the first and most acute integration challenge: migrants and refugees face discrimination from landlords, higher costs, crowding, segregation into disadvantaged neighborhoods, and lack of access to social housing in many countries. When migrants want to seek employment, access health care, and enroll their children in school, they may learn that the government restricts their access to these services. In some cases, receiving documentation of their residence or their refugee status may make it easier to find employment or access services. In other cases, NGOs and community organizations partner with newcomers to meet basic needs. Informal employment or work is also an essential strategy for survival where access to formal employment is limited.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s6" data-kind="visual" data-audio="audio/module-13/slide-06.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 6 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-06.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>From an integration perspective, ensuring access to housing, employment, education, and healthcare are some of the best ways to support the successful integration of newcomers into communities. Historically, new communities who move into cities have often formed &#x27;ethnic enclaves,&#x27; areas where a significant proportion of the population belongs to the same ethnic or cultural group, either because of discrimination in the housing market or a desire to live near family and cultural resources. This kind of residential segregation can provide social support, cultural familiarity, access to community networks, and businesses serving the community, but may also limit social contact with host populations and perpetuate disadvantage.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s7" data-kind="visual" data-audio="audio/module-13/slide-07.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 7 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-07.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Health is a major marker of well-being, and often a priority for migrants is ensuring they have regular access to health care; however, health care may be prohibitively expensive, migrants may be refused service in public health systems, and they may face discrimination, language barriers, and a lack of cultural competence from practitioners. In countries with strong immigration enforcement policies, migrants who lack regular status may also avoid health care because of worries of deportation.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s8" data-kind="visual" data-audio="audio/module-13/slide-08.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 8 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-08.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Finally, education holds tremendous potential for supporting integration, because it builds the strengths and capacities of refugee and migrant youth, as well as building connections between migrants and host community members. Research conducted with migrant youth emphasizes that schools and public spaces are central to well-being, belonging, and peer connection. Overall, access to quality education for migrant children — with appropriate language support, qualified teachers, and anti-bullying frameworks — is the strongest predictor of successful long-term integration.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s9" data-kind="visual" data-audio="audio/module-13/slide-09.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 9 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-09.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Refugees are not only recipients of support — they are also leaders, contributors, and partners in creating solutions for their communities. Refugee-led organizations put that leadership into practice: they use lived experience to understand community challenges and develop relevant solutions in areas such as education, livelihoods, protection, and inclusion. The academic research backs this up. Kihato and Landau&#x27;s 2024 study examined a Cities Alliance initiative across secondary cities in the Horn of Africa — Hargeisa in Somaliland, Nairobi, Kampala, and Addis Ababa — where refugee-led organizations were increasingly recognized as primary actors in their own right, not just recipients of assistance. What made the initiative effective was a dual strategy: maintaining visible, formal engagement with international funders and government authorities while working to structurally integrate displaced populations into urban planning processes, housing registration, and service provision.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s10" data-kind="visual" data-audio="audio/module-13/slide-10.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 10 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-10.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Refugees with disabilities often experience additional barriers, and inclusive approaches are needed to ensure access to education, skills training, services, and opportunities. This is where community-led solutions matter most: rooted in local knowledge, they can adapt to needs — like disability access — that standardized programs often miss, which strengthens resilience and helps communities respond to migration challenges. Refugee Together for Social Transformation — RTST — Uganda demonstrates how refugee-led and disability-inclusive approaches can support integration through education, livelihoods, psychosocial support, protection, and community resilience.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s11" data-kind="visual" data-audio="audio/module-13/slide-11.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 11 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-11.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>No changes. Now the first slide to define &quot;sanctuary city&quot; in the module, since that definition was trimmed from Slide 3. The sanctuary city concept has become one of the most debated frameworks in urban migration governance. In the United States, sanctuary cities are cities and counties that limit cooperation with federal immigration enforcement — including not honoring voluntary immigration detainers, not sharing information about undocumented residents, and not deploying local police to enforce immigration law. In the United Kingdom, Sheffield made history by declaring itself the country&#x27;s first City of Sanctuary in 2005 — a city-wide commitment to welcome and include refugees and asylum seekers. In Spain, Barcelona launched its City of Refuge program to extend services and protections to undocumented residents. In cities across East Africa, municipal authorities have experimented with local frameworks for managing urban refugee populations outside of the formal camp system.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s12" data-kind="visual" data-audio="audio/module-13/slide-12.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 12 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-12.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Sanctuary city policies show what deliberate, long-term local welcome can look like. But some of the most dramatic examples of local reception happen not through years of policy-building, but almost overnight, in response to a sudden crisis. When Russian forces invaded Ukraine on February 24, 2022, Poland absorbed more than one million Ukrainian refugees within just a few weeks — the most rapid large-scale urban reception of forced migrants in post-World War II European history. How did Polish cities do this? In a 2026 study, published in Urban Affairs Review, researchers discovered several factors.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s13" data-kind="visual" data-audio="audio/module-13/slide-13.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 13 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-13.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Of everything the authors found, one factor mattered more than any other: mayoral leadership. Without a local politician who actively champions programs for refugees, a city tends to do only the bare minimum required by national law. A strong mayor acted as what the researchers called the city&#x27;s &quot;spark plug&quot; — using their voice to shape community attitudes, aggressively seeking out extra funding, and pushing past bureaucratic red tape. A strong economy, a welcoming public, good infrastructure — all of it depends on someone actually mobilizing it. Leadership isn&#x27;t one factor among several; it&#x27;s the factor that makes the others usable.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s14" data-kind="visual" data-audio="audio/module-13/slide-14.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 14 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-14.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>There was no single &quot;right&quot; way for Polish cities to respond. Different cities succeeded by building on different local strengths. Warsaw and Poznań used Big City Coordination, combining strong mayoral leadership with formal committees, businesses, and trained city staff. Katowice and Wrocław relied more on Community Dialogue, bringing residents, universities, and service providers together. Łódź used Creative Administration, compensating for limited resources with specialized departments and dedicated integration leaders. And Białystok pursued Grassroots Partnership, working directly with dozens of local partner organizations to deliver practical support quickly. Four different starting points. Four different strategies. The important lesson is that effective local integration depends less on following one model than on recognizing what a community already has and mobilizing it well.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s15" data-kind="visual" data-audio="audio/module-13/slide-15.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 15 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-15.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>A strong economy, good schools, and great hospitals are a real advantage — but they don&#x27;t organize themselves. In addition, a city doesn&#x27;t have to wait until its residents are fully comfortable with immigration before building supportive programs. The study’s authors found that strong mayoral leadership can actively shift a hesitant public, not just respond to an already-welcoming one. When cities faced a genuinely difficult challenge — like a large number of refugees who couldn&#x27;t immediately find work — bold leaders treated the urgency as a wake-up call to build new programs, rather than letting the difficulty paralyze the city&#x27;s response.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s16" data-kind="visual" data-audio="audio/module-13/slide-16.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 16 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-16.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Integration is not a single thing — it is multiple simultaneous processes that policymakers often conflate. Economic integration means participation in the labor market and access to economic opportunity. Social integration means building relationships across community lines — between migrants and host-country nationals, between communities. Civic integration means participation in democratic institutions — voting where permitted, engaging in civic organizations, understanding how political systems work. Cultural integration involves language acquisition and navigation of cultural norms. These dimensions do not automatically move together. A migrant who is economically well-integrated — employed in a skilled position, paying taxes, contributing economically — may remain socially isolated, with no meaningful relationships with host-country nationals, and culturally excluded.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s17" data-kind="visual" data-audio="audio/module-13/slide-17.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 17 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-17.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The multiculturalism debate is one of the most heated in European politics, and it directly shapes integration policy in every country where faculty in this course will teach. In the 2010s, several major European leaders declared that multiculturalism had failed — that policies of accommodating cultural difference had prevented integration and produced parallel societies. This political narrative was enormously influential. But the empirical evidence is considerably more complicated. The integration failures that critics attributed to multiculturalism — ethnic enclaves, low labor market participation, weak civic engagement — were concentrated in specific communities and specific countries, and their causes are empirically contested.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s18" data-kind="visual" data-audio="audio/module-13/slide-18.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 18 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-18.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Migration is governed at multiple levels simultaneously, and the tensions between those levels are one of the most important structural features of urban integration policy. National governments control border enforcement, immigration law, refugee determination procedures, and the legal status frameworks within which migrants live. Regional governments in federal systems may control health, education, and social services. And local governments — mayors, city councils, municipal agencies — are the ones who actually deliver the schools, health clinics, housing programs, transportation systems, and community centers that migrants interact with daily. When these levels of government are not aligned — when a progressive city wants to be welcoming but national law restricts what it can do, or when a national government wants integration but local communities resist — migrants are caught in the resulting governance incoherence.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s19" data-kind="visual" data-audio="audio/module-13/slide-19.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 19 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-19.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>No changes. Now reinforced by RTST/Uganda content earlier in the sequence (Slides 9–10) — a student has already met a concrete Kampala example before reaching this more general Uganda policy discussion. When global media and policy-makers discuss migrant integration in cities, the conversation almost invariably centers on European or North American cities — Berlin, Paris, London, New York, Toronto. Yet the majority of the world&#x27;s displaced people live in cities of the Global South, often in secondary cities that are not capitals, not major media centers, and not connected to the international humanitarian system in the way that formal camp settings are. Secondary cities in Uganda, Kenya, South Sudan, Somalia, and Ethiopia have absorbed hundreds of thousands of displaced people through improvised local responses, community resilience, and in some cases remarkably progressive national policies. Uganda&#x27;s self-settlement approach deserves particular attention. Uganda permits refugees to settle anywhere in the country, allocates small plots of land to rural refugees, and allows all refugees to work and move freely.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s20" data-kind="visual" data-audio="audio/module-13/slide-20.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 20 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-20.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Understanding the research on urban integration is necessary but not sufficient — a community intervention design framework begins with a fundamental principle: there is no universal model of integration that can be copied from one context to another. What works in Cologne does not necessarily work in Karachi. What works for Syrian refugees in Germany may not work for Venezuelan migrants in Bogotá. Effective design starts with rigorous analysis of the specific community context: Who are the migrants? What are their legal statuses, languages, skills, and social networks? What integration gaps exist — employment, housing, education, social connection, legal documentation? What assets exist in the community — existing civil society organizations, employer networks, faith communities, educational institutions?</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s21" data-kind="visual" data-audio="audio/module-13/slide-21.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 21 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-21.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Urban integration raises some of the most practically urgent questions in the entire course. Sheffield&#x27;s sanctuary city status — a symbolic, city-wide declaration of welcome, not a change to immigration law itself — invites us to think carefully about what symbolic inclusion can and cannot achieve: is it a substitute for structural change, or a necessary precondition for it? Organizations such as Every Campus a Refuge — which reimagines a college campus as a small city, mobilizing housing, cafeterias, health services, and volunteer expertise to host refugee families directly — are worth exploring. Your own institutions may have resources that could be mobilized. What would it take? What would the risks be? Who would need to be involved? The Uganda question is one of the most morally significant in global refugee policy: this is a relatively poor country hosting over two million refugees under a genuinely progressive policy, and it receives less international financial support than much wealthier European countries that host far fewer refugees. What happens to a model policy that the world praises but does not pay for?</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s22" data-kind="visual" data-audio="audio/module-13/slide-22.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 22 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-22.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>This module has moved from the broad patterns of urban migration to concrete governance questions about what makes cities welcoming or exclusionary. The headline finding from the research is deceptively simple: cities are where integration happens, and the infrastructure of cities — housing, schools, health clinics, public spaces, employment systems — determines outcomes more powerfully than any national integration policy document. Sanctuary cities demonstrate both the potential and the limits of local ambition: they can build real inclusion within their competences but cannot substitute for the legal framework that national governments control. Refugee-led organizations and community-led solutions are not peripheral — they are often the most trusted, most effective, and most culturally competent integration actors available, and the shift toward co-production and refugee leadership represents a genuine paradigm change in humanitarian practice.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s23" data-kind="visual">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 23 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-23.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<p>No narration on this slide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s24" data-kind="visual">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 24 of 24</h2>
+<img class="slideimg" src="img/module-13/slide-24.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<p>No narration on this slide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section></main>
+
+<div class="notes-panel" id="notesPanel" hidden tabindex="-1" role="region" aria-label="Slide notes and transcript"></div>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <div class="deck-progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+  <button type="button" class="nav-btn" id="prevBtn">← Previous</button>
+  <span class="deck-counter" id="deckCounter">1 / 25</span>
+  <button type="button" class="nav-btn" id="nextBtn">Next →</button>
+</nav>
+<p class="deck-foot-note">Mother Cabrini Global Migration Academy · Refugees &amp; Migrants in Our Common Home — Villanova University · Keyboard: ← → to navigate, N for notes</p>
+<div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+<audio id="narrPlayer" preload="none"></audio>
+<script src="../assets/js/deck.js"></script>
+<script>
+/* Native slide engine — narration-synced video-style scenes.
+   Every element with data-t (and optional data-tend) is fully visible in [t, tend).
+   Final state = t→infinity (elements without data-tend). Narration OFF, reduced
+   motion, print, and audio-ended all show the final state. Timings estimated from
+   the word-for-word transcripts — edit data-t/data-tend attributes to fine-tune. */
+(function(){
+  'use strict';
+  var player = document.getElementById('narrPlayer');
+  var narrBtn = document.getElementById('narrToggle');
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.nslide'));
+
+  function applySec(sec, t){
+    sec.querySelectorAll('[data-t]').forEach(function(el){
+      var bt = parseFloat(el.getAttribute('data-t'));
+      var te = el.getAttribute('data-tend');
+      var on = (t === Infinity) ? (te === null) : (t >= bt && (te === null || t < parseFloat(te)));
+      el.classList.toggle('on', on);
+      var hot = el.getAttribute('data-hot');
+      if (hot){ var hr = hot.split('~'); el.classList.toggle('hot', t !== Infinity && t >= parseFloat(hr[0]) && t < parseFloat(hr[1])); }
+    });
+    sec.querySelectorAll('.grow-group').forEach(function(g){
+      g.setAttribute('data-n', g.querySelectorAll('.col.on').length);
+    });
+    sec.querySelectorAll('[data-count]').forEach(function(c){
+      var st = parseFloat(c.getAttribute('data-start'));
+      var target = parseFloat(c.getAttribute('data-count'));
+      var dec = parseInt(c.getAttribute('data-dec')||'0');
+      var frac = (t === Infinity) ? 1 : Math.min(1, Math.max(0,(t-st)/1.4));
+      c.textContent = (target*frac).toFixed(dec) + (c.getAttribute('data-suffix')||'');
+    });
+  }
+  function narrOn(){ return narrBtn && narrBtn.getAttribute('aria-pressed') === 'true'; }
+  function active(){ return document.querySelector('.nslide.active'); }
+
+  // final state everywhere at load
+  slides.forEach(function(s){ applySec(s, Infinity); });
+  if (reduced || !player) return;
+
+  player.addEventListener('timeupdate', function(){
+    var a = active(); if (!a) return;
+    if (narrOn() && a.getAttribute('data-audio') && player.src.indexOf(a.getAttribute('data-audio').replace('audio/','')) !== -1){
+      applySec(a, player.currentTime);
+    }
+  });
+  player.addEventListener('seeked', function(){ var a=active(); if(a && narrOn()) applySec(a, player.currentTime); });
+  player.addEventListener('ended', function(){ var a=active(); if(a) applySec(a, Infinity); });
+  if (narrBtn) narrBtn.addEventListener('click', function(){
+    setTimeout(function(){
+      var a = active(); if (!a) return;
+      applySec(a, narrOn() ? player.currentTime || 0 : Infinity);
+    }, 60);
+  });
+  // when a slide becomes active: start from 0 if narration on, else final state
+  slides.forEach(function(sec){
+    new MutationObserver(function(){
+      if (sec.classList.contains('active')) applySec(sec, narrOn() && sec.getAttribute('data-audio') ? 0 : Infinity);
+    }).observe(sec, {attributes:true, attributeFilter:['class']});
+  });
+  window.__nApply = function(id, t){ var el = document.getElementById(id); if (el) applySec(el, t === -1 ? Infinity : t); };
+  window.addEventListener('beforeprint', function(){ slides.forEach(function(s){ applySec(s, Infinity); }); });
+})();
+</script>
+<script>
+document.querySelectorAll('.pgrid').forEach(function(g){
+  for (var i=0;i<100;i++){
+    var el = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx', 6+(i%20)*10.6); el.setAttribute('cy', 8+Math.floor(i/20)*17);
+    el.setAttribute('r', 4.2);
+    el.setAttribute('fill', (i===7||i===33||i===61||i===88) ? '#EC7006' : '#B9CFDE');
+    g.appendChild(el);
+  }
+});
+</script>
+</body>
+</html>

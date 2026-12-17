@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teachers’ Area — Media, Narratives, and Representation</title>
+<style>
+  :root{
+    --blue:#328CBE; --blue-d:#1F5F82; --char:#4B4B46; --lblue:#64B4E6;
+    --green:#8CC350; --green-d:#5D8A33; --gold:#F5AA00;
+    --orange:#EB6E00; --orange-d:#A34D00; --purple:#B478B4;
+    --muted:#7A7A75; --tint:#EDF3F9; --tintw:#F7FAFD; --rule:#D9E3EA;
+    --font:"Montserrat","Gotham",Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font);color:var(--char);background:#fff;line-height:1.55;
+    -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  .ribbon{display:flex;height:8px;width:100%;flex:0 0 auto}
+  .ribbon i{display:block;height:100%}
+  .ribbon .g{flex:30.58;background:#8EC152} .ribbon .b{flex:34.91;background:#348DBC}
+  .ribbon .o{flex:11.98;background:#EC7006} .ribbon .y{flex:13.01;background:#F7A803}
+  .ribbon .p{flex:9.96;background:#B47AB3}
+  .ribbon.flip .p{order:1}.ribbon.flip .y{order:2}.ribbon.flip .o{order:3}
+  .ribbon.flip .b{order:4}.ribbon.flip .g{order:5}
+  .wrap{max-width:920px;margin:0 auto;padding:10px 24px 44px;width:100%;flex:1 0 auto}
+  .eyebrow{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.14em;
+    text-transform:uppercase;margin:26px 0 6px}
+  h1{font-size:30px;font-weight:700;color:var(--orange);margin:0 0 10px;line-height:1.2}
+  h2{font-size:18px;font-weight:700;color:var(--blue);margin:34px 0 10px}
+  h3{font-size:14.5px;font-weight:700;color:var(--char);margin:0 0 4px}
+  p{font-size:14.5px;margin:0 0 12px}
+  .lede{font-size:15.5px;max-width:70ch}
+  .fine{font-size:12px;color:var(--muted)}
+  .logo{max-width:340px;width:70%;height:auto;display:block;margin:26px 0 4px}
+  .btn{display:inline-block;font-family:var(--font);font-size:14px;font-weight:700;color:#fff;
+    background:var(--blue);border:0;border-radius:8px;padding:12px 26px;cursor:pointer;
+    text-decoration:none;transition:filter .15s}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:focus-visible{outline:3px solid var(--lblue);outline-offset:2px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 6px}
+  .card{background:var(--tint);border-radius:10px;padding:22px 24px;display:flex;
+    flex-direction:column;gap:8px;align-items:flex-start}
+  .card .dot{width:30px;height:30px;border-radius:50%}
+  .card h3{font-size:16.5px}
+  .card p{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .card .meta{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--blue-d)}
+  .card .btn{margin-top:auto}
+  .obj{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  .obj div{background:var(--tintw);border-radius:8px;padding:13px 16px;font-size:13px;
+    display:flex;gap:11px;align-items:center}
+  .obj i{width:16px;height:16px;border-radius:50%;flex:0 0 16px}
+  .band{background:var(--tintw);border-radius:10px;padding:20px 24px;margin:14px 0}
+  .band p:last-child{margin:0}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 18px}
+  th{background:var(--blue);color:#fff;text-align:left;padding:8px 11px;font-size:12px}
+  td{border:1px solid var(--rule);padding:8px 11px;vertical-align:top}
+  tr:nth-child(odd) td{background:var(--tintw)}
+  code{font-family:Consolas,Menlo,monospace;font-size:12px;background:var(--tint);
+    padding:2px 5px;border-radius:4px}
+  pre{background:#2E3B42;color:#E8EFF3;border-radius:8px;padding:14px 16px;font-size:12px;
+    overflow-x:auto;line-height:1.5}
+  .foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--rule);font-size:11.5px;
+    color:var(--muted)}
+  
+  /* ---------- site chrome ---------- */
+  .sitenav{display:flex;justify-content:space-between;align-items:center;gap:16px;
+    max-width:920px;margin:0 auto;padding:14px 24px 10px;width:100%;flex-wrap:wrap}
+  .sitenav .brand{font-size:13px;font-weight:700;color:#1F5F82;text-decoration:none;letter-spacing:.02em}
+  .sitenav .links{display:flex;gap:18px;flex-wrap:wrap}
+  .sitenav .links a{font-size:12.5px;font-weight:700;color:#328CBE;text-decoration:none}
+  .sitenav .links a:hover{text-decoration:underline}
+  .sitenav .links a.here{color:#4B4B46;pointer-events:none}
+  .sitefoot{max-width:920px;margin:0 auto;padding:0 24px 26px;width:100%;
+    font-size:11px;color:#7A7A75}
+  .sitefoot a{color:#328CBE;text-decoration:none}
+
+  @media(max-width:640px){.cards,.obj{grid-template-columns:1fr} h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="ribbon" aria-hidden="true"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i></div>
+<nav class="sitenav" aria-label="Module navigation">
+  <a class="brand" href="index.html">Media, Narratives &amp; Representation</a>
+  <div class="links">
+    <a href="framespotter.html">Frame-spotter</a>
+    <a href="labelswitcher.html">Label Switcher</a>
+    <a href="teachers.html" class="here">Teachers&rsquo; Area</a>
+  </div>
+</nav>
+<div class="wrap">
+
+  <p class="eyebrow">Teachers&rsquo; Area</p>
+  <h1>Facilitator materials</h1>
+
+  <section id="gate">
+    <p class="lede">This area contains answer keys with spoilers for both activities, facilitation and
+      debrief notes, and embed code. Enter the passcode to continue.</p>
+    <div class="band" style="max-width:460px">
+      <label for="pw" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-d)">Passcode</label><br>
+      <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+        <input id="pw" type="password" autocomplete="off" style="font-family:var(--font);font-size:14px;padding:11px 14px;border:1.5px solid var(--rule);border-radius:8px;flex:1;min-width:180px">
+        <button class="btn" id="enter">Enter</button>
+      </div>
+      <p id="err" class="fine" style="color:var(--orange-d);margin:10px 0 0" hidden>That passcode isn&rsquo;t right. Check with your program coordinator and try again.</p>
+    </div>
+    <p class="fine">Don&rsquo;t have the passcode? Contact your Refugees &amp; Migrants in Our Common
+      Home program coordinator.</p>
+  </section>
+
+  <section id="inside" hidden>
+
+  <div class="band"><p><b>In one line:</b> both activities teach the same lesson from two directions
+    &mdash; Frame-spotter shows that word choice builds a frame; Label Switcher shows that a single
+    label can carry an entire policy response. Together they prepare students for the graded media
+    comparison analysis.</p></div>
+
+  <h2>At a glance</h2>
+  <table>
+    <tr><th>Activity</th><th>Length</th><th>Pass</th><th>Module tie-in</th></tr>
+    <tr><td><b>Frame-spotter</b></td><td>12 items, ~3 min</td><td>9 / 12 (75%)</td>
+        <td>Slide 2 &mdash; Definition &middot; Media Framing (Goffman; Entman)</td></tr>
+    <tr><td><b>Label Switcher</b></td><td>6 items, ~2 min</td><td>5 / 6 (83%)</td>
+        <td>Slide 5 &mdash; Concept &middot; Categorical Politics (Crawley &amp; Skleparis)</td></tr>
+  </table>
+  <p class="fine">Item order in Frame-spotter is shuffled per attempt. Label Switcher locks its answer
+    buttons until the student has viewed <i>both</i> versions of the story. Both activities may be
+    retried without limit; no data leaves the browser in these web versions. SCORM&nbsp;1.2 builds of
+    both activities exist for LMS gradebook reporting &mdash; ask your program coordinator.</p>
+
+  <h2>Frame-spotter &mdash; answer key</h2>
+  <table>
+    <tr><th>Headline</th><th>Frame</th><th>Cue doing the work</th></tr>
+    <tr><td>Fresh wave of migrants floods border towns as officials lose control</td><td><b>Security / threat</b></td><td>wave, floods, lose control</td></tr><tr><td>Ministers warn of swarms crossing the Channel as security is tightened</td><td><b>Security / threat</b></td><td>swarms, security</td></tr><tr><td>Border under siege as hordes gather and troops deploy</td><td><b>Security / threat</b></td><td>siege, hordes, troops</td></tr><tr><td>Migrant arrivals to cost taxpayers £2.4bn a year, report claims</td><td><b>Economic burden</b></td><td>cost taxpayers</td></tr><tr><td>Schools and hospitals buckle under the strain of new arrivals</td><td><b>Economic burden</b></td><td>buckle, strain</td></tr><tr><td>Councils warn housing system cannot absorb more claimants</td><td><b>Economic burden</b></td><td>cannot absorb, claimants</td></tr><tr><td>Rescued from the water: the desperate families plucked from a sinking boat</td><td><b>Humanitarian victim</b></td><td>rescued, desperate, plucked</td></tr><tr><td>Helpless and hungry, refugees wait for aid at the camp gates</td><td><b>Humanitarian victim</b></td><td>helpless, wait for aid</td></tr><tr><td>Charity appeals for the voiceless children of the crossing</td><td><b>Humanitarian victim</b></td><td>voiceless, appeals</td></tr><tr><td>The Syrian doctors keeping a rural surgery open</td><td><b>Cultural contribution</b></td><td>doctors, keeping</td></tr><tr><td>How a refugee-led bakery revived the high street</td><td><b>Cultural contribution</b></td><td>refugee-led, revived</td></tr><tr><td>New arrivals now fill one in six jobs in the care sector</td><td><b>Cultural contribution</b></td><td>fill (vs. 'take') — deliberately ambiguous with burden</td></tr>
+  </table>
+  <p class="fine">The final headline is deliberately ambiguous: counted as inputs it is contribution,
+    counted as competition it is burden. A student who answers &lsquo;burden&rsquo; has spotted
+    something real &mdash; the feedback treats it as a revealing choice, not an error. It makes an
+    excellent discussion opener.</p>
+
+  <h2>Label Switcher &mdash; answer key</h2>
+  <table>
+    <tr><th>Statement</th><th>Answer</th><th>Facilitation note</th></tr>
+    <tr><td>Why the people on the boat left home.</td><td><b>Stays the same</b></td><td>Neither version states a motive; each label supplies one. The intended 'aha' item — expect most wrong answers here.</td></tr><tr><td>Whether the reader assumes these people are owed protection.</td><td><b>Changes</b></td><td>The label's main cargo: refugee invokes a legal category with rights attached; migrant invokes none.</td></tr><tr><td>The number rescued, and where they came ashore.</td><td><b>Stays the same</b></td><td>The camera facts are identical in both versions.</td></tr><tr><td>What 'decisions about the group's future' likely means.</td><td><b>Changes</b></td><td>Asylum processing after 'refugees'; detention and return after 'migrants'. Same sentence, two futures.</td></tr><tr><td>Whether the children mentioned were on the boat.</td><td><b>Stays the same</b></td><td>Aboard in both versions — but ask whether the label changed how vividly students pictured them.</td></tr><tr><td>Claim being made vs rule being broken.</td><td><b>Changes</b></td><td>The hierarchy of worthiness in one word.</td></tr>
+  </table>
+
+  <h2>Debrief questions</h2>
+  <div class="band">
+    <p>1. Which frame&rsquo;s vocabulary felt most like plain description to you? (That is usually the
+      frame a student&rsquo;s own media diet has normalized.)</p>
+    <p>2. In Label Switcher, statement one catches most people. What does it feel like to discover the
+      label supplied a motive the story never stated?</p>
+    <p>3. Find one real headline from this week&rsquo;s coverage and run it through both tools: which
+      frame, and what would one changed word do?</p>
+    <p>4. Bridge to the assignment: the media comparison analysis asks the same four questions of
+      three real sources &mdash; voice, frame, language, image.</p>
+  </div>
+
+  <h2>Embedding in your LMS or course page</h2>
+  <p>Host the module folder anywhere static files can live (LMS file storage, GitHub Pages, a
+    departmental server), then embed an activity with an iframe:</p>
+  <pre>&lt;iframe src="framespotter.html"
+        width="100%" height="900"
+        style="border:0" title="Frame-spotter"&gt;&lt;/iframe&gt;</pre>
+  <pre>&lt;iframe src="labelswitcher.html"
+        width="100%" height="900"
+        style="border:0" title="Label Switcher"&gt;&lt;/iframe&gt;</pre>
+  <p class="fine">Each activity is a single self-contained file with no external dependencies, so it
+    can also be uploaded on its own.</p>
+
+  <h2>Sources behind the activities</h2>
+  <p class="fine">Goffman (1974); Entman (1993) &mdash; framing as selection and salience.
+    Crawley &amp; Skleparis (2018) &mdash; categorical fetishism. Sakki &amp; Martikainen (2021) &mdash;
+    visual strategies. Lueders, Jonas &amp; Prentice (2019); Mosso et&nbsp;al. (2021) &mdash; media
+    effects on attitudes. Buzan, W&aelig;ver &amp; de Wilde (1998) &mdash; securitization. All
+    headlines and the wire story are composite specimens, not quotations from real outlets.</p>
+
+  </section>
+
+<script>
+(function () {
+  function djb2(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  var KEY = 1663164417;
+  var gate = document.getElementById("gate"), inside = document.getElementById("inside");
+  function unlock() {
+    gate.hidden = true; inside.hidden = false;
+    try { sessionStorage.setItem("rmch_teach", "1"); } catch (e) {}
+  }
+  function attempt() {
+    var v = document.getElementById("pw").value.trim().toLowerCase();
+    if (djb2(v) === KEY) { unlock(); }
+    else { document.getElementById("err").hidden = false; }
+  }
+  document.getElementById("enter").addEventListener("click", attempt);
+  document.getElementById("pw").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") attempt();
+  });
+  try { if (sessionStorage.getItem("rmch_teach") === "1") unlock(); } catch (e) {}
+})();
+</script>
+
+</div>
+
+<p class="sitefoot">Mother Cabrini Global Migration Academy &middot; Refugees &amp; Migrants in Our Common Home &middot;
+  <a href="https://migrationandacademia.org">migrationandacademia.org</a> &middot;
+  <a href="index.html">Module home</a></p>
+<div class="ribbon flip" aria-hidden="true"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i></div>
+</body>
+</html>

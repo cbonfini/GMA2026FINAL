@@ -225,7 +225,7 @@ var LIMITS = [
   ["This is not legal, medical or case-management advice.", "Colombian regularization, health coverage and disability provisions change. Verify current requirements with qualified local practitioners before advising anyone."]
 ];
 
-var SOURCES = "The activity draws on the Global Migration 101 course dossier and student guide; RCUSA, Refugee Congress & ECDC, Integration Outcomes for Forcibly Displaced Persons (2022); Strang & Ager, \u201cRefugee Integration: Emerging Trends and Remaining Agendas\u201d (2010); Klarenbeek, \u201cReconceptualising Integration as a Two-Way Process\u201d (2021); Ross, McBrien & Byers, \u201cExpanding Educational Access to Create Self-Sufficiency\u201d (2019); and Banulescu-Bogdan, Mora & Tropp, \u201cWhy Colombians\u2019 Unease about Venezuelan Immigration Has Not Led to New Restrictions\u201d (Migration Policy Institute, 2025).";
+var SOURCES = "The activity draws on the Mother Cabrini Global Migration Academy course dossier and student guide; RCUSA, Refugee Congress & ECDC, Integration Outcomes for Forcibly Displaced Persons (2022); Strang & Ager, \u201cRefugee Integration: Emerging Trends and Remaining Agendas\u201d (2010); Klarenbeek, \u201cReconceptualising Integration as a Two-Way Process\u201d (2021); Ross, McBrien & Byers, \u201cExpanding Educational Access to Create Self-Sufficiency\u201d (2019); and Banulescu-Bogdan, Mora & Tropp, \u201cWhy Colombians\u2019 Unease about Venezuelan Immigration Has Not Led to New Restrictions\u201d (Migration Policy Institute, 2025).";
 
 /* ==========================================================
    STATE

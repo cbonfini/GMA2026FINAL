@@ -1,5 +1,5 @@
 /* ===========================================================
-   Global Migration 101 — Faculty Teaching Course
+   Mother Cabrini Global Migration Academy — Faculty Teaching Course
    Design System
    Palette: warm earth + deep teal "passage" accent
    Typography: Source Serif 4 (display) + Inter (body)
@@ -94,8 +94,8 @@ strong { font-weight: 650; }
   backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--border-soft);
 }
-.nav-inner { display: flex; align-items: center; gap: 22px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; color: var(--text); white-space: nowrap; }
+.nav-inner { display: flex; align-items: center; gap: 22px; min-height: 64px; padding: 6px 0; }
+.brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-display); font-weight: 600; font-size: .84rem; color: var(--text); white-space: normal; line-height: 1.25; max-width: 24ch; }
 .brand .mark {
   width: 30px; height: 30px; border-radius: 8px; flex: none;
   background: linear-gradient(135deg, var(--primary), var(--primary-300));
@@ -110,6 +110,7 @@ strong { font-weight: 650; }
 .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; cursor: pointer; margin-left: auto; }
 
 @media (max-width: 860px) {
+  .brand { max-width: calc(100vw - 118px); }
   .nav-links { position: fixed; inset: 64px 0 auto 0; flex-direction: column; background: var(--surface); padding: 12px 20px 20px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); display: none; }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 11px 12px; }

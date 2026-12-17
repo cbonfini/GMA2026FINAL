@@ -1,4 +1,4 @@
-/* Global Migration 101 — shared interactions (accessible, no dependencies) */
+/* Mother Cabrini Global Migration Academy — shared interactions (accessible, no dependencies) */
 (function () {
   'use strict';
 

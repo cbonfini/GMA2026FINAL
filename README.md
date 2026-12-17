@@ -1,6 +1,6 @@
-# GMA2026 — Global Migration 101 (2026 edition)
+# GMA2026 — Mother Cabrini Global Migration Academy (2026 edition)
 
-The 2026 build of the Global Migration 101 faculty teaching course hub.
+The 2026 build of the Mother Cabrini Global Migration Academy faculty teaching course hub.
 Base course site carried over from GMA101, with the design team's 2026
 working-copy deliverables merged in: refreshed presentations with new
 narration, 15 browser-playable interactives, and faculty downloads for

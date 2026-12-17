@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers&rsquo; Area — Leverage Point Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#328CBE;--charcoal:#4B4B46;--light-blue:#64B4E6;--green:#8CC350;--gold:#F5AA00;--orange:#F06E05;--purple:#B478B4;--wash:#F7F9FB;--line:#E3E3DE;--muted:#7C7C74;--font:'Inter',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--charcoal);line-height:1.65}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+a{color:var(--blue)}
+header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1000px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-right:auto}
+.brand b{display:block;font-size:.82rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--blue);line-height:1.2}
+.brand span span{display:block;font-size:.6rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.link{font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;text-decoration:none;color:var(--charcoal)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;padding:11px 20px;border-radius:4px;border:2px solid var(--blue);color:#fff;background:var(--blue);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--light-blue);border-color:var(--light-blue)}
+.eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:2.4px;font-weight:700;color:var(--blue);margin:0 0 12px}
+h1{font-size:clamp(2rem,5vw,3.2rem);text-transform:uppercase;letter-spacing:1px;margin:0;font-weight:800}
+h2{font-size:1.35rem;text-transform:uppercase;letter-spacing:1.1px;margin:0 0 6px;font-weight:800}
+.rule{border:0;border-top:4px solid var(--blue);margin:20px 0 0}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.wash{background:var(--wash)}
+.lede{color:#5E5E57;max-width:68ch}
+pre{background:#2E2E2A;color:#E8E8E2;padding:16px 18px;border-radius:6px;overflow:auto;font-size:.78rem;line-height:1.6;margin:12px 0 0}
+.copy{margin-top:10px;background:none;border:1px solid var(--charcoal);color:var(--charcoal);font:700 .68rem var(--font);letter-spacing:1.6px;text-transform:uppercase;padding:7px 13px;border-radius:4px;cursor:pointer}
+.copy:hover{background:var(--charcoal);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:6px;padding:20px;background:#fff}
+.box h3{margin:0 0 6px;font-size:1rem;text-transform:uppercase;letter-spacing:.8px}
+.box p{margin:0;font-size:.88rem;color:#66665F}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:6px;background:#fff;padding:22px 20px 18px}
+.card .kind{font-size:.62rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:6px}
+.card h3{font-size:1.02rem;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.card p{margin:0 0 16px;font-size:.85rem;color:#66665F}
+.card a{font-size:.68rem;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;text-decoration:none}
+footer{background:var(--charcoal);color:#B6B6B0;padding:40px 0;font-size:.82rem}
+footer a{color:var(--light-blue)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+#gate{padding:96px 0}
+.gate-card{max-width:440px;margin:0 auto;border:1px solid var(--line);border-radius:10px;padding:40px 36px;text-align:center;background:#fff}
+.gate-card img{height:52px;margin:0 auto 18px}
+.gate-card h1{font-size:1.5rem}
+.gate-card p{color:#5E5E57;font-size:.92rem;margin:14px 0 24px}
+.gate-field label{display:block;font-size:.66rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:var(--muted);text-align:left;margin-bottom:6px}
+.gate-row{display:flex;gap:10px}
+.gate-row input{flex:1;padding:11px 14px;border:1.5px solid var(--line);border-radius:4px;font-size:.95rem;font-family:inherit}
+.gate-row input:focus{outline:none;border-color:var(--blue)}
+.gate-error{color:var(--orange);font-size:.82rem;margin-top:12px;display:none}
+.gate-error.show{display:block}
+.gate-help{font-size:.76rem;color:var(--muted);margin-top:20px}
+
+#content{display:none}
+#content.show{display:block}
+#gate.hide{display:none}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="index.html">
+    <img src="assets/rmch-icon.png" alt="Refugees &amp; Migrants in Our Common Home" style="height:38px;width:auto;display:block">
+    <span><b>Leverage Point Explorer</b><span>Refugees &amp; Migrants in Our Common Home</span></span>
+  </a>
+  <a class="link" href="index.html">Module Home</a>
+  <a class="btn" href="module/index.html">Open the Module</a>
+</div></header>
+
+<div id="gate">
+  <div class="wrap">
+    <div class="gate-card">
+      <img src="assets/rmch-icon.png" alt="">
+      <h1>Teachers&rsquo; Area</h1>
+      <p>This area contains facilitator materials, embed codes, and teaching notes. Enter the faculty
+      passcode to continue.</p>
+      <div class="gate-field">
+        <label for="passcodeInput">Passcode</label>
+        <div class="gate-row">
+          <input type="password" id="passcodeInput" placeholder="Enter passcode" autocomplete="off">
+          <button class="btn" id="enterBtn">Enter</button>
+        </div>
+        <p class="gate-error" id="gateError">That passcode isn&rsquo;t right. Please try again.</p>
+      </div>
+      <p class="gate-help">Don&rsquo;t have the passcode? Contact your Refugees &amp; Migrants in Our Common
+      Home program coordinator.</p>
+    </div>
+  </div>
+</div>
+
+<div id="content">
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">For faculty</p>
+    <h1>Teachers&rsquo; Area</h1>
+    <hr class="rule">
+    <p class="lede" style="margin-top:22px">Everything needed to run Leverage Point Explorer inside a course:
+    embed code for the four major learning management systems, printable handouts, and guidance on debriefing
+    a plan that looks good early and backfires later.</p>
+    <p style="margin-top:18px">
+      <a class="btn" href="downloads/facilitator-guide.pdf" download>Facilitator guide &darr;</a>
+    </p>
+  </div>
+</section>
+
+<section class="wash">
+  <div class="wrap">
+    <p class="eyebrow">Embed</p>
+    <h2>Embed the module in your course</h2>
+    <hr class="rule">
+    <p class="lede" style="margin-top:20px">The embedded view is the same interactive tool, sized for an LMS
+    content page. Copy the code below and paste it wherever your LMS accepts HTML.</p>
+    <pre id="embed">&lt;iframe
+  src="https://YOUR-HOST/leverage-point-explorer/module/index.html"
+  title="Leverage Point Explorer"
+  width="100%"
+  height="1100"
+  style="border:2px solid #328CBE;border-radius:8px"
+  loading="lazy"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</pre>
+    <button class="copy" id="copyBtn">Copy embed code</button>
+
+    <div class="grid2">
+      <div class="box"><h3>Canvas</h3><p>Rich Content Editor &rarr; Insert &rarr; Embed &rarr; paste. Or open a Page and use the HTML editor view.</p></div>
+      <div class="box"><h3>Moodle</h3><p>Add a Page resource, open the toolbar HTML (&lt;/&gt;) button, and paste the embed code.</p></div>
+      <div class="box"><h3>Blackboard</h3><p>Build Content &rarr; Item &rarr; open the content editor's source code view (&lt;/&gt;) and paste.</p></div>
+      <div class="box"><h3>Brightspace (D2L)</h3><p>Content &rarr; Create a File &rarr; toggle the editor to HTML source and paste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Resources</p>
+    <h2>Facilitator materials</h2>
+    <hr class="rule">
+    <p class="lede" style="margin-top:20px">Start with the Facilitator Guide; the handouts are print-ready and
+    safe to reproduce for coursework.</p>
+    <div class="cards">
+      <article class="card">
+        <p class="kind">PDF</p>
+        <h3>Facilitator Guide</h3>
+        <p>Learning objectives, session plans, and guidance for debriefing a plan that backfires.</p>
+        <a href="downloads/facilitator-guide.pdf" download>Download PDF &darr;</a>
+      </article>
+      <article class="card">
+        <p class="kind">PDF</p>
+        <h3>Discussion Questions</h3>
+        <p>Seminar-ready prompts organized by theme, for use after students run their first plan.</p>
+        <a href="downloads/discussion-questions.pdf" download>Download PDF &darr;</a>
+      </article>
+      <article class="card">
+        <p class="kind">PDF</p>
+        <h3>Student Worksheet</h3>
+        <p>A log sheet for two or three plans tested, their Year 1 vs. Year 5 results, and a reflection.</p>
+        <a href="downloads/student-worksheet.pdf" download>Download PDF &darr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wash">
+  <div class="wrap">
+    <p class="eyebrow">Teaching notes</p>
+    <h2>Before you teach it</h2>
+    <hr class="rule">
+    <div class="grid2" style="margin-top:24px">
+      <div>
+        <h3 style="font-size:1rem;text-transform:none;letter-spacing:0">Suggested flow</h3>
+        <p class="lede">Assign the module as pre-work: run at least two different plans (10&ndash;15 minutes).
+        In class, poll which lever students picked first and why, before revealing that several single-lever
+        plans look strong at Year 1 and weak by Year 5. The Facilitator Guide includes full session plans.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;text-transform:none;letter-spacing:0">A note on combining levers</h3>
+        <p class="lede">Enforcement paired with expanded legal pathways is worth running live in class: it
+        produces a strong Year 1 result that gradually erodes, because the enforcement lever's long-term
+        backfire drags down what the expansion lever would have delivered alone. Students often assume more
+        levers is strictly better &mdash; this combination is the clearest counter-example the module has.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>About this module.</strong> A practice tool built for Mother Cabrini Global Migration Academy. The eight levers
+    and their modeled effects are drawn from documented policy research.</p>
+    <p style="margin-top:10px"><a href="https://www.migrationandacademia.org" target="_blank" rel="noopener">migrationandacademia.org</a></p>
+  </div>
+</footer>
+
+<script>
+const PASSCODE = "commonhome2026";
+
+function attemptEnter() {
+  const input = document.getElementById("passcodeInput");
+  const error = document.getElementById("gateError");
+  if (input.value.trim().toLowerCase() === PASSCODE) {
+    document.getElementById("gate").classList.add("hide");
+    document.getElementById("content").classList.add("show");
+    error.classList.remove("show");
+    try { sessionStorage.setItem("lpe_teacher_auth", "1"); } catch (e) {}
+  } else {
+    error.classList.add("show");
+    input.select();
+  }
+}
+
+document.getElementById("enterBtn").addEventListener("click", attemptEnter);
+document.getElementById("passcodeInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") attemptEnter();
+});
+
+try {
+  if (sessionStorage.getItem("lpe_teacher_auth") === "1") {
+    document.getElementById("gate").classList.add("hide");
+    document.getElementById("content").classList.add("show");
+  }
+} catch (e) {}
+
+document.getElementById("copyBtn").addEventListener("click", () => {
+  const text = document.getElementById("embed").textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copyBtn");
+    const original = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = original; }, 1800);
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture: Migration, Labor, and the Economy — Mother Cabrini Global Migration Academy</title>
+<meta name="description" content="Narrated presentation for Module 4: Drivers of Migration — understanding why people move.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/RMCH_Icon_Color_web.png">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<style>
+.sync-wrap{position:relative;display:block;width:100%;max-height:calc(100vh - 190px)}
+.sync-wrap img.slide-art{width:100%;max-height:calc(100vh - 190px)}
+.sync-build .sync-base,.sync-dim .sync-base{transition:opacity .5s ease,filter .5s ease}
+.sync-dim .sync-base{filter:brightness(.5) saturate(.45)}
+.sync-build .sync-base{opacity:.14}
+.sync-r{position:absolute;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease;border-radius:8px;pointer-events:none}
+.sync-r.on{opacity:1}
+.sync-r.pulse{animation:syncPulse 1.5s ease}
+@keyframes syncPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,110,158,0)}35%{box-shadow:0 0 0 6px rgba(29,110,158,.5)}}
+@media (prefers-reduced-motion:reduce){.sync-dim .sync-base,.sync-build .sync-base{filter:none;opacity:1}.sync-r{display:none}.sync-r.pulse{animation:none}}
+
+
+
+/* ---- mobile reflow for dense slides (WCAG 1.4.10 reflow) ---- */
+@media (max-width:700px){
+  .nslide{aspect-ratio:auto !important;height:auto !important;min-height:72vw !important;overflow:visible !important;width:100% !important}
+  .nslide .stitle{position:static !important;padding:7% 4.5% 2% !important;display:block !important}
+  .nslide [style*="position:absolute;inset:0"]{position:static !important;padding:4% 4.5% 6% !important}
+  .nslide [style*="position:absolute;left:4.5%"]{position:static !important;margin:10px 4.5% 6% !important}
+  .nslide .scene{position:static !important;padding:6% 6% 8% !important}
+  .nslide .wraprow{flex-wrap:wrap !important}
+  .nslide .wraprow>*{flex:1 1 46% !important;min-width:46% !important}
+  .nslide .wraprow svg{max-width:64px !important}
+  .nslide .takegrid{grid-template-columns:1fr 1fr !important;grid-template-rows:none !important}
+  .nslide .stackrow{flex-direction:column !important;position:static !important;padding:4% 4.5% 6% !important}
+  .nslide .stackrow>div{flex:0 0 auto !important}
+  .nslide .segbot{display:none}
+}
+
+/* ---- full-bleed designer slide images ---- */
+.nslide .slideimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+@media (max-width:700px){.nslide .slideimg{position:static !important;height:auto !important}}
+</style>
+<style>
+/* ===== native video-style slides ===== */
+.nslide{position:relative;background:#fff;aspect-ratio:16/9;width:min(100%,calc((100vh - 200px)*1.7778));margin-left:auto;margin-right:auto;overflow:hidden;padding:0;container-type:inline-size}
+.nslide .segbar{position:absolute;top:0;left:0;right:0;height:2.6%;display:flex;z-index:6}
+.nslide .segbar .g{background:#8EC152;width:22%}.nslide .segbar .b{background:#348DBC;width:34%}.nslide .segbar .o{background:#EC7006;width:13%}.nslide .segbar .y{background:#F7A803;width:9%}.nslide .segbar .p{background:#B47AB3;width:10%}.nslide .segbar .sp{flex:1}
+.nslide .segbot{position:absolute;bottom:0;right:0;width:46%;height:2.2%;display:flex;z-index:6}
+.nslide .segbot .b{background:#348DBC;width:55%}.nslide .segbot .g{background:#8EC152;width:20%}.nslide .segbot .o{background:#EC7006;width:15%}.nslide .segbot .p{background:#B47AB3;width:10%}
+.nslide .stitle{position:absolute;top:4.6%;left:4.5%;font-family:Montserrat,Arial;font-weight:800;color:#348DBC;font-size:clamp(15px,2.2cqw,27px);margin:0;z-index:6}
+.nslide{--blue:#348DBC;--navy:#073F64;--orange:#EC7006;--green:#8EC152;--purple:#B47AB3;--gold:#F7A803;--ltblue:#65B4E5;--gray:#545454}
+
+.nslide.dk{background:var(--navy)}
+.nslide.dk .stitle{color:#fff}
+.nslide .hot{box-shadow:0 0 0 3px var(--orange), 0 8px 24px rgba(236,112,6,.28)}
+/* timed visibility — full opacity or gone */
+.nslide .tv{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.nslide .tv.on{opacity:1;visibility:visible}
+.nslide .rise{transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,visibility .5s}
+.nslide .rise.on{transform:none}
+/* scenes */
+.nslide .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5%;padding:10.5% 7% 6%}
+.nslide .cap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);text-align:center;font-size:clamp(15px,2.3cqw,26px);line-height:1.3;max-width:82%}
+.nslide .cap em{color:var(--orange);font-style:normal}
+.nslide svg.illo{width:min(44%,400px);height:auto}
+/* chips + banners + cards */
+.nslide .chiprow{display:flex;gap:1.2%;flex-wrap:wrap;justify-content:center}
+.nslide .chip{background:rgba(52,141,188,.1);border:1.5px solid var(--blue);color:var(--navy);border-radius:99px;padding:.5% 1.6%;font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .chip.oc{border-color:var(--orange);background:rgba(236,112,6,.09)}
+.nslide .chip.gc{border-color:var(--green);background:rgba(142,193,82,.12)}
+.nslide .chip.pc{border-color:var(--purple);background:rgba(180,122,179,.12)}
+.nslide .banner{background:rgba(52,141,188,.12);border-left:6px solid var(--blue);border-radius:6px;padding:1.4% 3%;text-align:center;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(13px,1.95cqw,22px);line-height:1.35}
+.nslide .quotecard{background:#fff;border:2.5px solid var(--blue);border-radius:12px;padding:2.2% 3%;max-width:78%;box-shadow:0 6px 22px rgba(7,63,100,.12);text-align:center}
+.nslide .quotecard .qt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(15px,2.2cqw,25px);line-height:1.35}
+.nslide .quotecard .qa{color:var(--gray);font:600 clamp(11px,1.4cqw,16px) Inter,Arial;margin-top:8px}
+/* grow groups (cards share full width/height) */
+.nslide .cols{display:flex;min-height:0}
+.nslide .col{flex:1 1 0;padding:.5% 1.4%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-left:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-width:0}
+.nslide .col:first-child{border-left:0}
+.nslide .col:not(.on){flex-grow:.001;padding:0;border-left-color:transparent;overflow:hidden}
+.nslide .col svg.ic{width:clamp(30px,4.8cqw,54px);height:auto;margin:2px 0;transition:width .5s ease}
+.nslide .col h3{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.15;margin:1px 0;transition:font-size .5s ease}
+.nslide .col .d{color:var(--gray);font-size:clamp(9.5px,1.25cqw,14px);line-height:1.3;max-width:38ch;transition:font-size .5s ease}
+.nslide .grow-group[data-n="1"] .col svg.ic{width:clamp(64px,10cqw,110px)}
+.nslide .grow-group[data-n="1"] .col h3{font-size:clamp(21px,3cqw,34px)}
+.nslide .grow-group[data-n="1"] .col .d{font-size:clamp(14px,1.85cqw,20px);max-width:46ch}
+.nslide .grow-group[data-n="2"] .col svg.ic{width:clamp(48px,7.5cqw,84px)}
+.nslide .grow-group[data-n="2"] .col h3{font-size:clamp(16px,2.4cqw,27px)}
+.nslide .grow-group[data-n="2"] .col .d{font-size:clamp(12px,1.55cqw,17px)}
+.nslide .grow-group[data-n="3"] .col svg.ic{width:clamp(38px,5.8cqw,66px)}
+.nslide .grow-group[data-n="3"] .col h3{font-size:clamp(13px,1.95cqw,22px)}
+.nslide .grow-group[data-n="3"] .col .d{font-size:clamp(10.5px,1.35cqw,15px)}
+/* vertical grow rows */
+.nslide .rowsv{display:flex;flex-direction:column;min-height:0}
+.nslide .rowv{flex:1 1 0;display:flex;align-items:center;gap:2.5%;padding:.6% 2%;border-top:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-height:0}
+.nslide .rowv:first-child{border-top:0}
+.nslide .rowv:not(.on){flex-grow:.001;padding:0;border-top-color:transparent;overflow:hidden}
+.nslide .rowv .myth{flex:0 0 30%;color:var(--gray);font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .rowv .myth s{color:#9aa3ab}
+.nslide .rowv .real{flex:1;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(14px,2.1cqw,25px);line-height:1.25}
+.nslide .rowv .real em{font-style:normal;color:var(--orange)}
+.nslide .rowv .real .tealx{color:#1FA9A5}
+/* focus strip (defs slide) */
+.nslide .focus{flex:1;position:relative;margin-top:1%}
+.nslide .fpanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3.5%;padding:0 6%}
+.nslide .fpanel svg.illo{width:clamp(66px,12%,120px)}
+.nslide .fpanel .ftxt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.9cqw,22px);line-height:1.35;max-width:60ch;text-align:left}
+.nslide .fpanel .ftxt small{display:block;font:500 .72em Inter,Arial;color:var(--gray);margin-top:4px}
+.nslide .fpanel .bignum{font-family:Montserrat,Arial;font-weight:800;color:var(--purple);font-size:clamp(32px,5.6cqw,62px);line-height:1;flex:0 0 auto}
+.nslide .qband{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 3%}
+/* stats */
+.nslide .nums{display:flex;align-items:center;gap:4%;width:100%}
+.nslide .num{flex:1;text-align:center}
+.nslide .bignm{font-family:Montserrat,Arial;font-weight:800;font-size:clamp(38px,7.6cqw,88px);line-height:1;letter-spacing:-.02em}
+.nslide .n-b{color:var(--blue)}.nslide .n-o{color:var(--orange)}.nslide .n-g{color:#5a9435}.nslide .n-p{color:var(--purple)}
+.nslide .lbl{color:var(--gray);font-size:clamp(12px,1.6cqw,18px);margin-top:4px}
+.nslide .vr{width:2px;align-self:stretch;background:var(--navy);opacity:.45}
+.nslide .gridwrap{display:flex;align-items:center;gap:3%;margin-top:1%}
+.nslide .gridwrap .gcap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.85cqw,20px);line-height:1.35;max-width:44ch;text-align:left}
+.nslide .thesisline{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);text-align:center;font-size:clamp(14px,2.1cqw,23px);border-top:3px solid var(--green);padding-top:1.5%;margin-top:1%;width:78%}
+/* centered theory scenes + fluid graphics */
+.nslide .scene.theory{padding:11.5% 6.5% 6%}
+.nslide .trow{display:flex;align-items:center;justify-content:center;gap:5%;width:100%}
+.nslide .bigcirc{flex:0 0 auto;width:min(33%,310px);aspect-ratio:1;border:5px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5%;box-shadow:0 8px 26px rgba(7,63,100,.12)}
+.nslide .bigcirc h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(15px,2.5cqw,29px);margin:0 0 6px;line-height:1.12}
+.nslide .bigcirc .d{color:var(--gray);font-size:clamp(11px,1.45cqw,16px);line-height:1.35;max-width:26ch}
+.nslide .tside{flex:0 1 46%;display:flex;flex-direction:column;gap:10px;position:relative}
+.nslide .tcap{font-family:Montserrat,Arial;font-weight:600;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.4}
+.nslide .tcap small{color:var(--gray);font-weight:500}
+.nslide .fluid{position:absolute;inset:0}
+.nslide .circ{position:absolute;border:3px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.8%}
+.nslide .circ h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(11px,1.7cqw,20px);margin:0 0 3px;line-height:1.1}
+.nslide .circ .d{font-size:clamp(9px,1.15cqw,13px);color:var(--gray);line-height:1.3}
+.nslide .c-g{border-color:var(--green)}.nslide .c-o{border-color:var(--orange)}.nslide .c-p{border-color:var(--purple)}.nslide .c-y{border-color:var(--gold)}.nslide .c-lb{border-color:var(--ltblue)}
+.nslide .core{background:var(--blue);border:none}
+.nslide .core h3{color:#fff}
+.nslide .callout6{position:absolute;background:#fff;border:2px solid var(--blue);border-radius:8px;padding:.6% 1%;font-size:clamp(8px,1.05cqw,12.5px);line-height:1.3;color:var(--gray);box-shadow:2px 3px 0 rgba(7,63,100,.15);z-index:4}
+.nslide .callout6 b{display:block;color:var(--navy)}
+.nslide svg.arrowsN{position:absolute;inset:0;width:100%;height:100%}
+.nslide .inset{position:absolute;left:2.5%;bottom:5%;width:27%;background:#fff;border:2px solid var(--ltblue);border-radius:10px;padding:1.1% 1.3%;box-shadow:0 4px 14px rgba(7,63,100,.14);z-index:4}
+.nslide .inset .it{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(9px,1.15cqw,13.5px);line-height:1.25;margin-top:4px}
+.nslide .inset .it small{color:var(--gray);font-weight:500}
+/* readings + cover extras */
+.nslide .readgrid{display:flex;flex-direction:column;gap:1cqw;width:92%;margin-top:1%;flex:0 0 auto}
+.nslide .read{display:flex;align-items:center;gap:2%;background:#fff;border:1.5px solid #073F6426;border-left:6px solid var(--blue);border-radius:8px;padding:1% 2%}
+.nslide .read b{font-family:Montserrat,Arial;color:var(--navy);font-size:clamp(11.5px,1.55cqw,18px)}
+.nslide .read span{color:var(--gray);font-size:clamp(10px,1.3cqw,15px)}
+.nslide .cover-title{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(28px,5.2cqw,62px);line-height:1.08;text-align:center;margin:0;letter-spacing:-.01em}
+.nslide .cover-sub{font-family:Montserrat,Arial;font-weight:700;color:var(--blue);font-size:clamp(15px,2.4cqw,28px);text-align:center;line-height:1.3;margin:0}
+.nslide .lockup{max-width:min(34%,320px);height:auto}
+@media (prefers-reduced-motion:reduce){.nslide .tv{transition:none}.nslide .col,.nslide .rowv{transition:none}}
+</style>
+<script src="../assets/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to slides</a>
+<header class="deck-top">
+  <a class="back" href="../index.html">Home</a>
+  <a class="back" href="../modules/module-10.html">← Module page</a>
+  <p class="deck-name">Migration, Labor, and the Economy</p>
+  <div class="deck-tools">
+    <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
+    <button type="button" class="tool-btn" id="notesToggle" aria-expanded="false" aria-controls="notesPanel">Notes &amp; transcript</button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="Lecture slides: Migration, Labor, and the Economy">
+<section class="slide nslide cover" id="s1" data-kind="cover" data-audio="audio/module-10/slide-01.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Migration, Labor, and the Economy</h2>
+<div class="scene">
+  <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
+  <h1 class="cover-title">Migration, Labor,<br>and the Economy</h1>
+  <p class="cover-sub tv rise" data-t="1.5">Whose work underpins the global economy — and on what terms?</p>
+  <div class="chiprow tv rise" data-t="4"><span class="chip">Labor markets &amp; remittances</span><span class="chip gc">Vulnerability &amp; exploitation</span><span class="chip oc">Systems for inclusion</span></div>
+  <div class="lbl" style="letter-spacing:.14em;font-weight:600">MOTHER CABRINI GLOBAL MIGRATION ACADEMY · SYSTEMS &amp; GOVERNANCE</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>When we think about the global economy, we rarely think about the millions of migrants whose labor underpins it. From construction sites in Dubai to care homes in London to harvest fields in California, migrant workers do work that economies depend on - yet they often labor in conditions of precarity, low wages, and limited rights. This module examines the structural relationship between migration and labor markets, explores remittances as a development tool, and confronts the exploitation that too many migrant workers face.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s2" data-kind="visual" data-audio="audio/module-10/slide-02.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 2 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-02.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Before we move on, take a few moments to think about something in your own life that is influenced by migrant labor: agriculture, health care, hospitality, manufacturing, construction, tourism, education, mining, or business services. Some of us do not regularly think about the role migrant labor plays in the goods and services we rely on. Others think about it often or have direct personal experience with migrant labor. We come to this learning from different lived experiences, but we share a global economy in which migrant labor plays an important role. Like many parts of our world, that economy is not without flaws. We will now look at the data, the stories, and the systems. As you listen, take notes and follow along with the Module 10 student guide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s3" data-kind="visual" data-audio="audio/module-10/slide-03.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 3 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-03.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The scale of migrant labor in the global economy is staggering. According to the International Labour Organization&#x27;s 2022 global estimates, approximately 169 million international migrant workers contribute to economies around the world - nearly one in every twenty workers globally. These workers are not evenly distributed. High-income regions, including the Gulf States, North America, and Northern and Western Europe, host the largest concentrations. Within this workforce, there is important variation by gender. Men make up roughly 57 percent of migrant workers overall, while women are heavily represented in domestic service, caregiving, and informal work - sectors where labor protections may be weak or absent. To examine why these patterns exist, we next turn to several theories of labor migration.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s4" data-kind="visual" data-audio="audio/module-10/slide-04.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 4 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-04.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Scholars offer several frameworks for why labor migration happens, and each carries different policy implications. Neoclassical approaches focus on an individual&#x27;s expected gains: people may move when likely earnings at a destination outweigh the costs and risks of moving. The new economics of labor migration shifts attention from the individual to the household. Families may support migration to diversify income, manage risk, or respond to limited credit and insurance options. Dual labor market theory emphasizes persistent labor demand in destination economies, especially for work that is difficult, insecure, or poorly rewarded. Network and institutional approaches show how family ties, recruiters, employers, and policy systems shape who can move and how. Each theory explains part of the picture, but no single theory explains it all. Migration is multifactorial: economic incentives, household strategies, labor demand, social networks, institutions, and constraints interact. Hein de Haas&#x27;s aspiration-capability framework helps integrate these factors by asking both whether people aspire to move and whether they have the resources and freedom to do so. Later, the Migrants, Money and Trust journeys will make these interacting forces visible in individual stories.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s5" data-kind="visual" data-audio="audio/module-10/slide-05.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 5 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-05.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Migrant labor is not randomly distributed across the economy. It is concentrated in specific industries and occupations that destination countries depend on structurally. Agriculture relies on seasonal and migrant workers in many major food-producing countries. Construction in the Gulf Cooperation Council states is another visible example: migrant workers from South and Southeast Asia have built airports, stadiums, hotels, highways, and other infrastructure. Domestic and care work is equally important and often less visible. Migrant women provide child care, elder care, household work, and nursing that make other paid work possible. This can create a global care chain: women from the Global South leave their own families to care for families in the Global North, while care responsibilities at home are transferred to relatives or other paid workers. The care chain is one example of the gendered and racialized dimensions of migrant labor. These patterns remind us that labor shortages, social expectations, migration rules, and global inequality all help determine who performs essential work and under what conditions. Pause for a moment: what social impacts might these care arrangements have on the families and communities left behind?</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s6" data-kind="visual" data-audio="audio/module-10/slide-06.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 6 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-06.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Remittances - the money that migrants send home to their families - represent one of the most significant economic dimensions of global migration. According to the World Bank&#x27;s 2024 data, global remittance flows reached approximately 905 billion U.S. dollars in 2024, with 685 billion going to low- and middle-income countries. To put that in perspective, this sum exceeds the combined total of foreign direct investment and official development assistance flowing to those same countries. Remittances are not only large; they are remarkably stable. Unlike foreign direct investment, which may fall during global financial crises, remittances can increase when origin countries face shocks because migrants send more money home when their families are in greater need.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s7" data-kind="visual" data-audio="audio/module-10/slide-07.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 7 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-07.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The relationship between remittances and development is contested. Development agencies have emphasized that remittances can reduce poverty, stabilize household consumption, fund housing and education, and support small businesses. This view positions migration as a form of grassroots development that official aid programs cannot easily replicate. Critics, however, warn against treating remittances as a substitute for public investment or structural change. If remittances primarily fund immediate consumption, they may not produce long-term economic transformation. Inequality may grow between households that receive remittances and those that do not. The emigration of skilled workers may also reduce human capacity in origin countries. The key point is not that remittances are either good or bad. Their effects depend on who can migrate, how money is transferred, local opportunities, public policy, and the broader economic conditions in which households make decisions.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s8" data-kind="visual" data-audio="audio/module-10/slide-08.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 8 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-08.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>When we talk about migrant labor exploitation, we should resist treating it only as a problem of bad individuals. Exploitation is often structured into recruitment, immigration, and employment systems that reduce workers&#x27; choices. One common mechanism is recruitment debt: workers pay fees that may take months of wages to repay, creating pressure to accept unsafe or unfair conditions. Employers or recruiters may confiscate passports, withhold wages, or tie housing and legal status to continued employment. Contract substitution adds another layer. A worker may be promised one job and wage before departure, then receive a different and inferior contract after arrival. In some sponsorship systems, a worker&#x27;s visa may be transferred or sold to another employer while the original sponsor remains legally responsible, creating confusion about duties, wages, and accountability. Irregular immigration status can give employers even more power because workers may fear deportation if they report abuse. Platform-based gig work does not automatically remove these risks; it can intensify them when algorithms control access to work while legal responsibility remains unclear. Across these examples, vulnerability is produced by systems that make it costly or dangerous for workers to say no, leave, or seek help.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s9" data-kind="visual" data-audio="audio/module-10/slide-09.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 9 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-09.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The kafala, or sponsorship, system operating across the Gulf Cooperation Council states provides one of the most extensively documented cases of structural migrant labor vulnerability. Under kafala, a migrant worker&#x27;s legal status is tied directly to an employer-sponsor. Depending on the country and current reforms, workers may face restrictions on changing jobs, renewing residence status, or leaving the country. This produces a power imbalance that is not incidental; it is built into the legal and administrative architecture. When Qatar was awarded the 2022 FIFA World Cup, international scrutiny of migrant working and living conditions intensified dramatically. The case shows how global events, employers, governments, recruiters, and international governing bodies can all shape responsibility for worker protection.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s10" data-kind="visual" data-audio="audio/module-10/slide-10.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 10 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-10.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Not all migrant workers have formal, regulated employment relationships. Many work in the informal economy - economic activity that is not fully registered, regulated, or protected. Informal migrant labor is not limited to lower-income countries. It is embedded in agriculture, construction, food service, domestic work, manufacturing, and other sectors across many destination economies. Workers in informal employment may lack enforceable minimum wages, occupational safety protections, workers&#x27; compensation, paid leave, or reliable remedies when wages are stolen. For undocumented workers, the threat of detention or deportation can create a powerful silencing effect. Employers may benefit from workers&#x27; labor while workers bear the risk of reporting violations. Informality is therefore not simply an individual choice or a temporary gap in paperwork. It can be a durable labor-market arrangement shaped by migration rules, enforcement practices, employer incentives, and limited pathways into protected work.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s11" data-kind="visual" data-audio="audio/module-10/slide-11.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 11 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-11.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>After examining exploitation and informality, it is equally important to recognize migrant agency, expertise, and innovation. Migrants and refugees often bring professional knowledge, languages, networks, and cultural skills that can support new businesses and social enterprises. Entrepreneurship can create income, independence, and connections in a new community, but opportunity is not automatic. Access to capital, documentation, credential recognition, language support, and customers can determine whether an idea becomes a sustainable livelihood. Eat Offbeat offers one concrete example: the New York social enterprise creates meaningful work for refugee and immigrant chefs by building from their culinary knowledge and experience. Other approaches connect newcomers to financial services, training, and markets, as in Colombia&#x27;s EMPROPAZ initiative, or use remittances to strengthen rural enterprise and employment. These examples do not replace fair labor policy. They show how partnerships and system design can remove barriers and help people convert existing strengths into economic opportunity.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s12" data-kind="visual" data-audio="audio/module-10/slide-12.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 12 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-12.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The economics of sending money home are not as simple as they appear. The World Bank&#x27;s Remittance Prices Worldwide database reported that the average global cost of sending 200 U.S. dollars was about 6.4 percent in early 2024 - more than twice the 3 percent target in the United Nations Sustainable Development Goals. For a low-income worker, even a small fee difference can change how much reaches a household. The transfer channel matters: bank transfers have often cost more than mobile-money and other digital options, although access, regulation, exchange rates, identification requirements, and digital literacy also shape the real cost. Reducing remittance costs is therefore part of the United Nations 2030 Agenda. It requires more than a better app. Governments, regulators, financial institutions, and technology providers all influence whether services are affordable, secure, and accessible. One private-sector example in the source material is a pledge by Singapore-based Remi Technology to work with licensed financial institutions toward transaction costs below 1 percent in selected corridors by 2030. The broader question is how partnerships can lower costs without excluding migrants who have limited documentation or access to formal banking.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s13" data-kind="visual" data-audio="audio/module-10/slide-13.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 13 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-13.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Women make up nearly half of international migrants, but their labor-market experiences are not evenly distributed. Migrant women are strongly represented in domestic work, care, nursing, and hospitality - sectors where employment can be isolated, undervalued, or weakly protected. Rodríguez-Modroño and colleagues, writing in Work, Employment and Society in 2022, describe digital care platforms as creating new mechanisms of invisibility for migrant women care workers. An app may look like a simple marketplace even when it sets prices, allocates work, ranks workers, and controls access to future jobs. Workers may be classified as independent partners and asked to absorb the costs of travel, training, illness, or unsafe placements. Because care work often occurs inside private homes, workers may also be isolated from coworkers and reporting channels. The platform can earn a fee from every transaction while shifting legal and economic risk onto the worker. In this way, an app-based consumer interface can obscure labor relations and externalize risk while the platform continues to profit. App design is therefore not neutral. It can reveal or obscure power, responsibility, and the human labor behind a service.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s14" data-kind="visual" data-audio="audio/module-10/slide-14.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 14 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-14.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>A persistent policy argument says that if wealthy countries invest in development in poorer countries, migration will decrease. This &#x27;root causes&#x27; narrative has shaped major aid programs, but the evidence is more complicated. Migration is multifactorial: economic incentives, household strategies, destination-country labor demand, social networks, institutions, and constraints interact. Development may initially increase migration by expanding education, information, income, and transportation - the capabilities that make movement possible. Hein de Haas&#x27;s aspiration-capability framework helps explain the pattern. People may aspire to migrate without having the resources or freedom to do so; development can increase those capabilities before longer-term changes reduce some forms of emigration. This is sometimes represented as a migration hump, but the curve is not automatic or identical across countries. The policy implication is important: development aid may improve well-being, yet it is not a substitute for migration governance, safe pathways, labor protections, or honest planning for destination-country labor demand.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s15" data-kind="visual" data-audio="audio/module-10/slide-15.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 15 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-15.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>International protections for migrant workers are extensive on paper but uneven in practice. International Labour Organization Conventions 97 and 143 establish important principles for migrant-worker recruitment, equality of treatment, and responses to abusive migration and employment conditions. The United Nations migrant workers convention offers a broader rights framework, yet many major destination countries have not ratified it. The ILO&#x27;s decent-work agenda also emphasizes employment opportunity, social protection, rights at work, social dialogue, and gender equality. These standards matter, but a gap remains between adopting a standard, ratifying it, enforcing it, and making a remedy accessible to an individual worker. The United Nations Sustainable Development Goals provide additional implementation levers. Target 8.7 addresses forced labor, modern slavery, and trafficking. Target 8.8 calls for labor rights and safe working environments, explicitly including migrant workers and women migrants. Target 10.7 calls for orderly, safe, regular, and responsible migration through well-managed policies. The central design question is how to turn international commitments into rules, budgets, inspections, reporting channels, and remedies that workers can actually use.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s16" data-kind="visual" data-audio="audio/module-10/slide-16.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 16 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-16.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>How can institutions support the economic inclusion of migrants and refugees? The sustainable livelihoods framework offers a practical way to analyze the question. It begins with the assets people and households already have: human capabilities and knowledge; social relationships and networks; financial resources; physical resources such as housing, transportation, and tools; and, where relevant, natural resources. It then asks how policies, institutions, shocks, and social conditions shape whether people can use those assets to build a secure livelihood. This approach is strengths-based, but it is not naive. A person may have skills and strong networks while still being blocked by documentation rules, credential recognition, discrimination, limited credit, or unsafe work. Effective livelihood design therefore connects individual and community assets to changes in the surrounding system.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s17" data-kind="visual" data-audio="audio/module-10/slide-17.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 17 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-17.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Let us bring the module&#x27;s key ideas together. First, migrant workers are embedded in the global economy and concentrated in sectors that destination countries rely on, including agriculture, construction, care, health care, hospitality, and manufacturing. Second, remittances are a major and often resilient source of household income, but their development effects depend on costs, access, policy, and local opportunity. They should not be treated as a substitute for public investment. Third, exploitation is often structural. Recruitment debt, tied visas, document control, irregular status, weak enforcement, and platform design can restrict workers&#x27; ability to leave, report abuse, or claim rights. Fourth, migrant agency matters. Entrepreneurship, community networks, and social innovation can create pathways to inclusion when institutions remove barriers to capital, credentials, documentation, and markets. Fifth, systems shape outcomes. International standards, migration policy, labor regulation, financial services, employer practices, technology, and consumer demand all influence who gains and who carries the risk. This presentation ends with one key idea: migration sustains the global economy - but the global economy often fails to sustain migrants.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s18" data-kind="visual">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 18 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-18.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<p>No narration on this slide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s19" data-kind="visual" data-audio="audio/module-10/slide-19.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 19 of 19</h2>
+<img class="slideimg" src="img/module-10/slide-19.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>You will now move to two connected activities. First, complete the Module 10 fillable student guide. Give yourself about an hour to review the key ideas, assess your understanding, and reflect on the guided questions using evidence from the module. Next, begin the Migrants, Money and Trust interactive journeys. You will step into the experiences of five people following different migration pathways and make labor and financial decisions along each journey. Your choices will affect indicators such as safety, savings, debt, trust, and community standing. You will return to these journeys later, compare your decisions and outcomes, and reflect on how your learning changed the way you understood the systems around each person.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section></main>
+
+<div class="notes-panel" id="notesPanel" hidden tabindex="-1" role="region" aria-label="Slide notes and transcript"></div>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <div class="deck-progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+  <button type="button" class="nav-btn" id="prevBtn">← Previous</button>
+  <span class="deck-counter" id="deckCounter">1 / 25</span>
+  <button type="button" class="nav-btn" id="nextBtn">Next →</button>
+</nav>
+<p class="deck-foot-note">Mother Cabrini Global Migration Academy · Refugees &amp; Migrants in Our Common Home — Villanova University · Keyboard: ← → to navigate, N for notes</p>
+<div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+<audio id="narrPlayer" preload="none"></audio>
+<script src="../assets/js/deck.js"></script>
+<script>
+/* Native slide engine — narration-synced video-style scenes.
+   Every element with data-t (and optional data-tend) is fully visible in [t, tend).
+   Final state = t→infinity (elements without data-tend). Narration OFF, reduced
+   motion, print, and audio-ended all show the final state. Timings estimated from
+   the word-for-word transcripts — edit data-t/data-tend attributes to fine-tune. */
+(function(){
+  'use strict';
+  var player = document.getElementById('narrPlayer');
+  var narrBtn = document.getElementById('narrToggle');
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.nslide'));
+
+  function applySec(sec, t){
+    sec.querySelectorAll('[data-t]').forEach(function(el){
+      var bt = parseFloat(el.getAttribute('data-t'));
+      var te = el.getAttribute('data-tend');
+      var on = (t === Infinity) ? (te === null) : (t >= bt && (te === null || t < parseFloat(te)));
+      el.classList.toggle('on', on);
+      var hot = el.getAttribute('data-hot');
+      if (hot){ var hr = hot.split('~'); el.classList.toggle('hot', t !== Infinity && t >= parseFloat(hr[0]) && t < parseFloat(hr[1])); }
+    });
+    sec.querySelectorAll('.grow-group').forEach(function(g){
+      g.setAttribute('data-n', g.querySelectorAll('.col.on').length);
+    });
+    sec.querySelectorAll('[data-count]').forEach(function(c){
+      var st = parseFloat(c.getAttribute('data-start'));
+      var target = parseFloat(c.getAttribute('data-count'));
+      var dec = parseInt(c.getAttribute('data-dec')||'0');
+      var frac = (t === Infinity) ? 1 : Math.min(1, Math.max(0,(t-st)/1.4));
+      c.textContent = (target*frac).toFixed(dec) + (c.getAttribute('data-suffix')||'');
+    });
+  }
+  function narrOn(){ return narrBtn && narrBtn.getAttribute('aria-pressed') === 'true'; }
+  function active(){ return document.querySelector('.nslide.active'); }
+
+  // final state everywhere at load
+  slides.forEach(function(s){ applySec(s, Infinity); });
+  if (reduced || !player) return;
+
+  player.addEventListener('timeupdate', function(){
+    var a = active(); if (!a) return;
+    if (narrOn() && a.getAttribute('data-audio') && player.src.indexOf(a.getAttribute('data-audio').replace('audio/','')) !== -1){
+      applySec(a, player.currentTime);
+    }
+  });
+  player.addEventListener('seeked', function(){ var a=active(); if(a && narrOn()) applySec(a, player.currentTime); });
+  player.addEventListener('ended', function(){ var a=active(); if(a) applySec(a, Infinity); });
+  if (narrBtn) narrBtn.addEventListener('click', function(){
+    setTimeout(function(){
+      var a = active(); if (!a) return;
+      applySec(a, narrOn() ? player.currentTime || 0 : Infinity);
+    }, 60);
+  });
+  // when a slide becomes active: start from 0 if narration on, else final state
+  slides.forEach(function(sec){
+    new MutationObserver(function(){
+      if (sec.classList.contains('active')) applySec(sec, narrOn() && sec.getAttribute('data-audio') ? 0 : Infinity);
+    }).observe(sec, {attributes:true, attributeFilter:['class']});
+  });
+  window.__nApply = function(id, t){ var el = document.getElementById(id); if (el) applySec(el, t === -1 ? Infinity : t); };
+  window.addEventListener('beforeprint', function(){ slides.forEach(function(s){ applySec(s, Infinity); }); });
+})();
+</script>
+<script>
+document.querySelectorAll('.pgrid').forEach(function(g){
+  for (var i=0;i<100;i++){
+    var el = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx', 6+(i%20)*10.6); el.setAttribute('cy', 8+Math.floor(i/20)*17);
+    el.setAttribute('r', 4.2);
+    el.setAttribute('fill', (i===7||i===33||i===61||i===88) ? '#EC7006' : '#B9CFDE');
+    g.appendChild(el);
+  }
+});
+</script>
+</body>
+</html>

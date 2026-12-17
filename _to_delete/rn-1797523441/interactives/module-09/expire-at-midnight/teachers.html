@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teachers&rsquo; Area — Expire at Midnight</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../../assets/img/RMCH_Icon_Color_web.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#073F64;--blue:#348DBC;--primary:#1D6E9E;--primary-050:#E7F2F9;--gold:#F7A803;--gold-ink:#8A5C00;--terra:#A64B03;--green-ink:#4E7A1E;--ink:#3F3F3A;--muted:#63635C;--line:#D4E2EC;--line-soft:#E4ECF2;--bg:#F2F7FB;--surface:#fff;--font-d:"Montserrat",Arial,sans-serif;--font-b:"Inter",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-b);color:var(--ink);background:var(--bg);line-height:1.6}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;padding:12px 18px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{left:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#0E5584 75%,var(--primary) 100%);color:#fff;padding:46px 0 42px}
+.hero .kicker{font-family:var(--font-d);font-weight:800;font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.1;margin:0 0 10px}
+.hero p{color:#CBE0EF;max-width:60ch;margin:0}
+.hero .back{display:inline-block;margin-top:18px;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:.9rem}
+.hero .back:hover{border-color:#fff}
+main{max-width:900px;margin:22px auto 60px;padding:0 20px}
+.gate-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;box-shadow:0 10px 30px rgba(7,63,100,.08);padding:clamp(24px,4vw,40px);max-width:560px;margin:0 auto}
+.gate-card h2{font-family:var(--font-d);color:var(--navy);margin:0 0 8px}
+.gate-card p{color:var(--muted);font-size:.95rem}
+.gate-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.gate-row input{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit}
+.gate-row input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-050)}
+.btn{font-family:var(--font-d);font-weight:700;letter-spacing:.03em;border-radius:10px;padding:12px 24px;border:0;background:var(--gold);color:#271C00}
+.gate-err{color:var(--terra);font-size:.9rem;margin:10px 0 0;min-height:1.2em}
+.sec{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:clamp(22px,3.5vw,36px);margin-bottom:20px}
+.sec .kick{font-family:var(--font-d);font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.sec .kick::after{content:"";height:3px;width:40px;background:var(--gold);border-radius:2px}
+.sec h2{font-family:var(--font-d);font-weight:800;color:var(--navy);font-size:1.35rem;margin:0 0 10px}
+.sec h3{font-family:var(--font-d);color:var(--navy);font-size:1.02rem;margin:20px 0 6px}
+.sec p{max-width:72ch}
+.sec ul,.sec ol{padding-left:22px;max-width:72ch}
+.sec li{margin-bottom:6px}
+.key-row{border:1px solid var(--line-soft);border-left:5px solid var(--blue);border-radius:10px;background:#F8FBFD;padding:13px 17px;margin:0 0 10px}
+.key-row b{color:var(--navy);font-family:var(--font-d)}
+.key-row .pts{float:right;font-size:.8rem;font-weight:700;color:var(--gold-ink);background:#FFF3D6;border-radius:999px;padding:3px 10px;margin-left:10px}
+.callout{border-left:5px solid var(--gold);background:#FFFBF0;border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0}
+.callout b{color:var(--navy)}
+.qa{border:1px solid var(--line-soft);border-radius:12px;background:#FDFEFF;padding:14px 18px;margin:0 0 10px}
+.qa b{display:block;color:var(--terra);font-family:var(--font-d);margin-bottom:4px}
+footer{border-top:1px solid var(--line-soft);background:var(--surface);padding:20px;text-align:center;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#teachers-content">Skip to the guidance</a>
+<div id="gma-sitebar" style="font-family:Montserrat,Arial,sans-serif;background:#fff;border-bottom:1px solid #e4ecf2;padding:9px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:9999"><a href="../../../index.html" style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;color:#073F64;text-decoration:none;letter-spacing:.03em"><img src="../../../assets/img/RMCH_Icon_Color_web.png" alt="" style="height:26px;width:auto">MOTHER CABRINI GLOBAL MIGRATION ACADEMY</a><nav aria-label="Course site" style="margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;font-family:Inter,Arial,sans-serif;font-size:.84rem"><a href="../../../index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Home</a><a href="../../../modules.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Modules</a><a href="../../../presentations/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Lectures</a><a href="../../../interactives.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;background:#eef4f9;color:#073F64;font-weight:600;white-space:nowrap">Interactives</a><a href="../../../interviews.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Interviews</a><a href="../../../glossary/index.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Glossary</a><a href="../../../resources.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Resources</a><a href="../../../teaching-guide.html" style="color:#3D566B;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">Teaching Guide</a></nav></div><script>if(window.self!==window.top){var gsb=document.getElementById('gma-sitebar');if(gsb)gsb.style.display='none';}</script>
+<header class="hero"><div class="wrap">
+<p class="kicker">Mother Cabrini Global Migration Academy · Module 9 · Part 3 · Signature experience</p>
+<h1>Teachers&rsquo; Area — Expire at Midnight</h1>
+<p>How to run the intake simulation, the patterns to expect, and how to facilitate the discomfort it is designed to produce.</p>
+<a class="back" href="index.html">&larr; Open the lab</a> <a class="back" href="../../../modules/module-09.html">Module 9 page</a>
+</div></header>
+<main>
+<div class="gate-card" id="gate">
+  <h2>Faculty passcode</h2>
+  <p>This area holds Mar&iacute;a Berm&uacute;dez&rsquo;s facilitation guidance and answer key — spoilers for the exercise. Enter the faculty passcode to continue.</p>
+  <form id="gate-form">
+    <label class="sr-only" for="gate-code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Passcode</label>
+    <div class="gate-row"><input id="gate-code" type="password" autocomplete="off" placeholder="Enter passcode" required><button class="btn" type="submit">Enter</button></div>
+    <p class="gate-err" id="gate-error" role="alert"></p>
+    <p style="font-size:.85rem;color:var(--muted);margin:8px 0 0">Don&rsquo;t have the passcode? Contact your Refugees &amp; Migrants in Our Common Home program coordinator.</p>
+  </form>
+</div>
+<div id="teachers-content" hidden>
+
+<section class="sec">
+<p class="kick">Running the lab</p>
+<h2>Expire at Midnight — facilitation guide</h2>
+<p>The Module 9 signature experience: a 10&ndash;15 minute branching intake simulation at ages 5, 9, 13, and 17&nbsp;+&nbsp;364 days, ending in a private 300&ndash;400 word reflection. Answers and reflections exist only on the student&rsquo;s screen; collect the reflection through your LMS or journal workflow. There is no score and no preferred answer — say that out loud before students begin.</p>
+<div class="callout"><b>Purpose:</b> an exercise in moral literacy and complicity. It asks students to recognize that borders are not natural features of the world; they are drawn by human beings making judgments about who belongs — and that <i>they</i> are drawing these borders, not just observing them. The power of the exercise lies in making visible what is usually invisible: the arbitrary nature of policy cutoffs (age of majority, asylum eligibility, criminal responsibility). Students discover that their line-drawing reveals their own assumptions about deservingness, development, and national obligation.</div>
+<p>The title references the pressure of time in migration contexts — the deadline, the removal date, the aging-out of child protection systems. It also suggests precarity: none of these protections are permanent; they have end dates. The exercise asks: how long is &ldquo;long enough&rdquo;?</p>
+</section>
+
+<section class="sec">
+<p class="kick">What to expect</p>
+<h2>Expected patterns, and how to facilitate each</h2>
+<h3>Pattern 1 — the &ldquo;vulnerability gradient&rdquo;</h3>
+<p>Most students answer &ldquo;yes&rdquo; for younger children and shift toward &ldquo;no&rdquo; or &ldquo;uncertain&rdquo; as the young person ages — internalized assumptions about childhood innocence, dependency, and capacity.</p>
+<div class="callout"><b>Ask the class:</b> &ldquo;At what age does a person become responsible for their own displacement?&rdquo; A seventeen-year-old did not choose to be displaced any more than a five-year-old did. The shift in answers often reflects anxiety about cost, integration, or adult-sized responsibility — not a genuine change in the child&rsquo;s vulnerability or culpability.</div>
+<h3>Pattern 2 — the &ldquo;practical reasoning&rdquo; defense</h3>
+<p>Some students justify &ldquo;no&rdquo; with budget limits, integration capacity, or that older youth should &ldquo;fend for themselves&rdquo; — framing the answer as rational rather than moral. The exercise asks them to name this choice explicitly.</p>
+<div class="callout"><b>Reframe:</b> &ldquo;If the state <i>could</i> provide care to this seventeen-year-old, should it?&rdquo; This separates feasibility from obligation, forcing students to articulate their actual ethical position rather than hide behind pragmatism.</div>
+<h3>Pattern 3 — the consistent responder</h3>
+<p>A consistent &ldquo;yes&rdquo; suggests a universalist position on state obligation to unaccompanied minors; a consistent &ldquo;no&rdquo; suggests a different principle (only citizens deserve care) or a view that no child has the right to settle without family sponsorship.</p>
+<div class="callout"><b>Press on the line that does exist.</b> Even a &ldquo;yes&rdquo; responder has a limit — at 18? At 25? When? And a &ldquo;no&rdquo; responder will have moments of hesitation (surely a five-year-old alone is different?). The goal is to make the line visible.</div>
+</section>
+
+<section class="sec">
+<p class="kick">In discussion</p>
+<h2>Difficult questions that will arise</h2>
+<div class="qa"><b>&ldquo;But how would the state afford this?&rdquo;</b>A real question but a deflection. Many states fund extensive care for citizens. The question is not &ldquo;can we afford it&rdquo; but &ldquo;do we believe we should.&rdquo; To engage it: &ldquo;Other wealthy nations care for unaccompanied minors at higher rates. What prevents the U.S. from doing the same?&rdquo;</div>
+<div class="qa"><b>&ldquo;What if they don&rsquo;t really need it? What if they can work?&rdquo;</b>This reveals the assumption that self-sufficiency cancels obligation — worth naming. A child who can work is often a child who <i>must</i> work, not one who doesn&rsquo;t need protection.</div>
+<div class="qa"><b>&ldquo;What if they&rsquo;re criminals or dangerous?&rdquo;</b>Fear-based reasoning. The question is not &ldquo;are all of them safe&rdquo; but &ldquo;do we protect minors based on individual assessment or age-based policy?&rdquo; Most nations protect minors even when they have committed crimes. The exercise assumes the young people depicted are not criminals — they are people who have experienced displacement.</div>
+<h3>Facilitation notes</h3>
+<ul>
+<li>This exercise will generate discomfort. Some students will feel defensive; some complicit; some will retreat into abstraction (&ldquo;it depends on the case&rdquo;). Sit with the discomfort.</li>
+<li>Set ground rules: this is not about shaming anyone&rsquo;s answer. Many thoughtful people draw different lines. The point is not consensus but clarity about what your line reveals.</li>
+<li>Do not let the exercise collapse into &ldquo;what is the right policy?&rdquo; The exercise is metacognitive — about watching your own moral reasoning at work. Policy discussion comes after.</li>
+<li>If a student says &ldquo;I would say yes to all of them&rdquo;: &ldquo;And how does that position sit with current U.S. immigration law?&rdquo; If &ldquo;no to all&rdquo;: &ldquo;Even the five-year-old? Alone? With no family?&rdquo; Push into the places where conviction wavers.</li>
+</ul>
+<h3>Learning objectives</h3>
+<ul>
+<li>Borders are constructed through individual and collective choices, not natural law.</li>
+<li>Policy cutoffs (age of majority, asylum eligibility) are inherently arbitrary and reveal deeper moral choices about belonging and obligation.</li>
+<li>Personal reasoning about who &ldquo;deserves&rdquo; protection is shaped by often-unexamined assumptions about vulnerability, capability, and deservingness.</li>
+<li>Moral literacy requires honest self-examination about where and why you draw lines.</li>
+<li>Borders define not only who enters; they define who we are as citizens and communities.</li>
+</ul>
+<h3>Connection to scholarship</h3>
+<ul>
+<li>Agamben, G. <i>Homo Sacer: Sovereign Power and Bare Life</i>. Stanford University Press, 1998 — on how states decide who is included in or excluded from protection.</li>
+<li>Fassin, D. <i>Humanitarian Reason: A Moral History of the Present</i>. University of California Press, 2012 — on how humanitarian categories construct deserving and undeserving populations.</li>
+<li>Ticktin, M. <i>Casualties of Care: Immigration and the Politics of Compassion</i>. University of California Press, 2011 — on how moral arguments about vulnerability are deployed in immigration contexts.</li>
+<li>Harrell-Bond, B. E. &amp; Voutira, E. &ldquo;In Search of &lsquo;Invisible&rsquo; Assistance.&rdquo; <i>Journal of Refugee Studies</i> 20(2), 2007, 257&ndash;277.</li>
+</ul>
+</section>
+
+</div>
+</main>
+<footer>Mother Cabrini Global Migration Academy · Refugees &amp; Migrants in Our Common Home — Villanova University · Exercise design: Mar&iacute;a D. Berm&uacute;dez</footer>
+<script>
+/* Passcode gate — same passcode and mechanism as the program's other Teachers' Areas. */
+(function(){
+const PASS_HASH="b69e3e725c69e9328ee7271f788b3aeceb15ce0fa81c15fcb172b0899281159b";
+const SESSION_KEY="gm101-teachers-unlocked";
+const gate=document.getElementById("gate"),content=document.getElementById("teachers-content"),
+form=document.getElementById("gate-form"),input=document.getElementById("gate-code"),errorEl=document.getElementById("gate-error");
+async function sha256Hex(t){const d=new TextEncoder().encode(t);const b=await crypto.subtle.digest("SHA-256",d);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function checkCode(c){const n=c.trim().toLowerCase();if(window.crypto&&crypto.subtle){return await sha256Hex(n)===PASS_HASH}return n==="commonhome2026"}
+function unlock(){gate.remove();content.hidden=false;const h=content.querySelector("h2");if(h){h.setAttribute("tabindex","-1");h.focus()}}
+form.addEventListener("submit",async e=>{e.preventDefault();if(await checkCode(input.value)){try{sessionStorage.setItem(SESSION_KEY,"1")}catch(_){}unlock()}else{errorEl.textContent="That passcode isn\u2019t right. Please check with your program contact.";input.select()}});
+try{if(sessionStorage.getItem(SESSION_KEY)==="1")unlock()}catch(_){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture: Media, Narratives, and Representation — Mother Cabrini Global Migration Academy</title>
+<meta name="description" content="Narrated presentation for Module 4: Drivers of Migration — understanding why people move.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/RMCH_Icon_Color_web.png">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<style>
+.sync-wrap{position:relative;display:block;width:100%;max-height:calc(100vh - 190px)}
+.sync-wrap img.slide-art{width:100%;max-height:calc(100vh - 190px)}
+.sync-build .sync-base,.sync-dim .sync-base{transition:opacity .5s ease,filter .5s ease}
+.sync-dim .sync-base{filter:brightness(.5) saturate(.45)}
+.sync-build .sync-base{opacity:.14}
+.sync-r{position:absolute;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease;border-radius:8px;pointer-events:none}
+.sync-r.on{opacity:1}
+.sync-r.pulse{animation:syncPulse 1.5s ease}
+@keyframes syncPulse{0%,100%{box-shadow:0 0 0 0 rgba(29,110,158,0)}35%{box-shadow:0 0 0 6px rgba(29,110,158,.5)}}
+@media (prefers-reduced-motion:reduce){.sync-dim .sync-base,.sync-build .sync-base{filter:none;opacity:1}.sync-r{display:none}.sync-r.pulse{animation:none}}
+
+
+
+/* ---- mobile reflow for dense slides (WCAG 1.4.10 reflow) ---- */
+@media (max-width:700px){
+  .nslide{aspect-ratio:auto !important;height:auto !important;min-height:72vw !important;overflow:visible !important;width:100% !important}
+  .nslide .stitle{position:static !important;padding:7% 4.5% 2% !important;display:block !important}
+  .nslide [style*="position:absolute;inset:0"]{position:static !important;padding:4% 4.5% 6% !important}
+  .nslide [style*="position:absolute;left:4.5%"]{position:static !important;margin:10px 4.5% 6% !important}
+  .nslide .scene{position:static !important;padding:6% 6% 8% !important}
+  .nslide .wraprow{flex-wrap:wrap !important}
+  .nslide .wraprow>*{flex:1 1 46% !important;min-width:46% !important}
+  .nslide .wraprow svg{max-width:64px !important}
+  .nslide .takegrid{grid-template-columns:1fr 1fr !important;grid-template-rows:none !important}
+  .nslide .stackrow{flex-direction:column !important;position:static !important;padding:4% 4.5% 6% !important}
+  .nslide .stackrow>div{flex:0 0 auto !important}
+  .nslide .segbot{display:none}
+}
+
+/* ---- full-bleed designer slide images ---- */
+.nslide .slideimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+@media (max-width:700px){.nslide .slideimg{position:static !important;height:auto !important}}
+</style>
+<style>
+/* ===== native video-style slides ===== */
+.nslide{position:relative;background:#fff;aspect-ratio:16/9;width:min(100%,calc((100vh - 200px)*1.7778));margin-left:auto;margin-right:auto;overflow:hidden;padding:0;container-type:inline-size}
+.nslide .segbar{position:absolute;top:0;left:0;right:0;height:2.6%;display:flex;z-index:6}
+.nslide .segbar .g{background:#8EC152;width:22%}.nslide .segbar .b{background:#348DBC;width:34%}.nslide .segbar .o{background:#EC7006;width:13%}.nslide .segbar .y{background:#F7A803;width:9%}.nslide .segbar .p{background:#B47AB3;width:10%}.nslide .segbar .sp{flex:1}
+.nslide .segbot{position:absolute;bottom:0;right:0;width:46%;height:2.2%;display:flex;z-index:6}
+.nslide .segbot .b{background:#348DBC;width:55%}.nslide .segbot .g{background:#8EC152;width:20%}.nslide .segbot .o{background:#EC7006;width:15%}.nslide .segbot .p{background:#B47AB3;width:10%}
+.nslide .stitle{position:absolute;top:4.6%;left:4.5%;font-family:Montserrat,Arial;font-weight:800;color:#348DBC;font-size:clamp(15px,2.2cqw,27px);margin:0;z-index:6}
+.nslide{--blue:#348DBC;--navy:#073F64;--orange:#EC7006;--green:#8EC152;--purple:#B47AB3;--gold:#F7A803;--ltblue:#65B4E5;--gray:#545454}
+
+.nslide.dk{background:var(--navy)}
+.nslide.dk .stitle{color:#fff}
+.nslide .hot{box-shadow:0 0 0 3px var(--orange), 0 8px 24px rgba(236,112,6,.28)}
+/* timed visibility — full opacity or gone */
+.nslide .tv{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.nslide .tv.on{opacity:1;visibility:visible}
+.nslide .rise{transform:translateY(12px);transition:opacity .5s ease,transform .5s ease,visibility .5s}
+.nslide .rise.on{transform:none}
+/* scenes */
+.nslide .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5%;padding:10.5% 7% 6%}
+.nslide .cap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);text-align:center;font-size:clamp(15px,2.3cqw,26px);line-height:1.3;max-width:82%}
+.nslide .cap em{color:var(--orange);font-style:normal}
+.nslide svg.illo{width:min(44%,400px);height:auto}
+/* chips + banners + cards */
+.nslide .chiprow{display:flex;gap:1.2%;flex-wrap:wrap;justify-content:center}
+.nslide .chip{background:rgba(52,141,188,.1);border:1.5px solid var(--blue);color:var(--navy);border-radius:99px;padding:.5% 1.6%;font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .chip.oc{border-color:var(--orange);background:rgba(236,112,6,.09)}
+.nslide .chip.gc{border-color:var(--green);background:rgba(142,193,82,.12)}
+.nslide .chip.pc{border-color:var(--purple);background:rgba(180,122,179,.12)}
+.nslide .banner{background:rgba(52,141,188,.12);border-left:6px solid var(--blue);border-radius:6px;padding:1.4% 3%;text-align:center;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(13px,1.95cqw,22px);line-height:1.35}
+.nslide .quotecard{background:#fff;border:2.5px solid var(--blue);border-radius:12px;padding:2.2% 3%;max-width:78%;box-shadow:0 6px 22px rgba(7,63,100,.12);text-align:center}
+.nslide .quotecard .qt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(15px,2.2cqw,25px);line-height:1.35}
+.nslide .quotecard .qa{color:var(--gray);font:600 clamp(11px,1.4cqw,16px) Inter,Arial;margin-top:8px}
+/* grow groups (cards share full width/height) */
+.nslide .cols{display:flex;min-height:0}
+.nslide .col{flex:1 1 0;padding:.5% 1.4%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-left:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-width:0}
+.nslide .col:first-child{border-left:0}
+.nslide .col:not(.on){flex-grow:.001;padding:0;border-left-color:transparent;overflow:hidden}
+.nslide .col svg.ic{width:clamp(30px,4.8cqw,54px);height:auto;margin:2px 0;transition:width .5s ease}
+.nslide .col h3{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.15;margin:1px 0;transition:font-size .5s ease}
+.nslide .col .d{color:var(--gray);font-size:clamp(9.5px,1.25cqw,14px);line-height:1.3;max-width:38ch;transition:font-size .5s ease}
+.nslide .grow-group[data-n="1"] .col svg.ic{width:clamp(64px,10cqw,110px)}
+.nslide .grow-group[data-n="1"] .col h3{font-size:clamp(21px,3cqw,34px)}
+.nslide .grow-group[data-n="1"] .col .d{font-size:clamp(14px,1.85cqw,20px);max-width:46ch}
+.nslide .grow-group[data-n="2"] .col svg.ic{width:clamp(48px,7.5cqw,84px)}
+.nslide .grow-group[data-n="2"] .col h3{font-size:clamp(16px,2.4cqw,27px)}
+.nslide .grow-group[data-n="2"] .col .d{font-size:clamp(12px,1.55cqw,17px)}
+.nslide .grow-group[data-n="3"] .col svg.ic{width:clamp(38px,5.8cqw,66px)}
+.nslide .grow-group[data-n="3"] .col h3{font-size:clamp(13px,1.95cqw,22px)}
+.nslide .grow-group[data-n="3"] .col .d{font-size:clamp(10.5px,1.35cqw,15px)}
+/* vertical grow rows */
+.nslide .rowsv{display:flex;flex-direction:column;min-height:0}
+.nslide .rowv{flex:1 1 0;display:flex;align-items:center;gap:2.5%;padding:.6% 2%;border-top:1.5px solid #073F6422;transition:flex-grow .6s ease,opacity .5s ease,visibility .5s,padding .6s ease;min-height:0}
+.nslide .rowv:first-child{border-top:0}
+.nslide .rowv:not(.on){flex-grow:.001;padding:0;border-top-color:transparent;overflow:hidden}
+.nslide .rowv .myth{flex:0 0 30%;color:var(--gray);font:600 clamp(11px,1.5cqw,17px) Inter,Arial;line-height:1.3}
+.nslide .rowv .myth s{color:#9aa3ab}
+.nslide .rowv .real{flex:1;font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(14px,2.1cqw,25px);line-height:1.25}
+.nslide .rowv .real em{font-style:normal;color:var(--orange)}
+.nslide .rowv .real .tealx{color:#1FA9A5}
+/* focus strip (defs slide) */
+.nslide .focus{flex:1;position:relative;margin-top:1%}
+.nslide .fpanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3.5%;padding:0 6%}
+.nslide .fpanel svg.illo{width:clamp(66px,12%,120px)}
+.nslide .fpanel .ftxt{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.9cqw,22px);line-height:1.35;max-width:60ch;text-align:left}
+.nslide .fpanel .ftxt small{display:block;font:500 .72em Inter,Arial;color:var(--gray);margin-top:4px}
+.nslide .fpanel .bignum{font-family:Montserrat,Arial;font-weight:800;color:var(--purple);font-size:clamp(32px,5.6cqw,62px);line-height:1;flex:0 0 auto}
+.nslide .qband{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 3%}
+/* stats */
+.nslide .nums{display:flex;align-items:center;gap:4%;width:100%}
+.nslide .num{flex:1;text-align:center}
+.nslide .bignm{font-family:Montserrat,Arial;font-weight:800;font-size:clamp(38px,7.6cqw,88px);line-height:1;letter-spacing:-.02em}
+.nslide .n-b{color:var(--blue)}.nslide .n-o{color:var(--orange)}.nslide .n-g{color:#5a9435}.nslide .n-p{color:var(--purple)}
+.nslide .lbl{color:var(--gray);font-size:clamp(12px,1.6cqw,18px);margin-top:4px}
+.nslide .vr{width:2px;align-self:stretch;background:var(--navy);opacity:.45}
+.nslide .gridwrap{display:flex;align-items:center;gap:3%;margin-top:1%}
+.nslide .gridwrap .gcap{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(13px,1.85cqw,20px);line-height:1.35;max-width:44ch;text-align:left}
+.nslide .thesisline{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);text-align:center;font-size:clamp(14px,2.1cqw,23px);border-top:3px solid var(--green);padding-top:1.5%;margin-top:1%;width:78%}
+/* centered theory scenes + fluid graphics */
+.nslide .scene.theory{padding:11.5% 6.5% 6%}
+.nslide .trow{display:flex;align-items:center;justify-content:center;gap:5%;width:100%}
+.nslide .bigcirc{flex:0 0 auto;width:min(33%,310px);aspect-ratio:1;border:5px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5%;box-shadow:0 8px 26px rgba(7,63,100,.12)}
+.nslide .bigcirc h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(15px,2.5cqw,29px);margin:0 0 6px;line-height:1.12}
+.nslide .bigcirc .d{color:var(--gray);font-size:clamp(11px,1.45cqw,16px);line-height:1.35;max-width:26ch}
+.nslide .tside{flex:0 1 46%;display:flex;flex-direction:column;gap:10px;position:relative}
+.nslide .tcap{font-family:Montserrat,Arial;font-weight:600;color:var(--navy);font-size:clamp(12px,1.65cqw,19px);line-height:1.4}
+.nslide .tcap small{color:var(--gray);font-weight:500}
+.nslide .fluid{position:absolute;inset:0}
+.nslide .circ{position:absolute;border:3px solid var(--blue);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.8%}
+.nslide .circ h3{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(11px,1.7cqw,20px);margin:0 0 3px;line-height:1.1}
+.nslide .circ .d{font-size:clamp(9px,1.15cqw,13px);color:var(--gray);line-height:1.3}
+.nslide .c-g{border-color:var(--green)}.nslide .c-o{border-color:var(--orange)}.nslide .c-p{border-color:var(--purple)}.nslide .c-y{border-color:var(--gold)}.nslide .c-lb{border-color:var(--ltblue)}
+.nslide .core{background:var(--blue);border:none}
+.nslide .core h3{color:#fff}
+.nslide .callout6{position:absolute;background:#fff;border:2px solid var(--blue);border-radius:8px;padding:.6% 1%;font-size:clamp(8px,1.05cqw,12.5px);line-height:1.3;color:var(--gray);box-shadow:2px 3px 0 rgba(7,63,100,.15);z-index:4}
+.nslide .callout6 b{display:block;color:var(--navy)}
+.nslide svg.arrowsN{position:absolute;inset:0;width:100%;height:100%}
+.nslide .inset{position:absolute;left:2.5%;bottom:5%;width:27%;background:#fff;border:2px solid var(--ltblue);border-radius:10px;padding:1.1% 1.3%;box-shadow:0 4px 14px rgba(7,63,100,.14);z-index:4}
+.nslide .inset .it{font-family:Montserrat,Arial;font-weight:700;color:var(--navy);font-size:clamp(9px,1.15cqw,13.5px);line-height:1.25;margin-top:4px}
+.nslide .inset .it small{color:var(--gray);font-weight:500}
+/* readings + cover extras */
+.nslide .readgrid{display:flex;flex-direction:column;gap:1cqw;width:92%;margin-top:1%;flex:0 0 auto}
+.nslide .read{display:flex;align-items:center;gap:2%;background:#fff;border:1.5px solid #073F6426;border-left:6px solid var(--blue);border-radius:8px;padding:1% 2%}
+.nslide .read b{font-family:Montserrat,Arial;color:var(--navy);font-size:clamp(11.5px,1.55cqw,18px)}
+.nslide .read span{color:var(--gray);font-size:clamp(10px,1.3cqw,15px)}
+.nslide .cover-title{font-family:Montserrat,Arial;font-weight:800;color:var(--navy);font-size:clamp(28px,5.2cqw,62px);line-height:1.08;text-align:center;margin:0;letter-spacing:-.01em}
+.nslide .cover-sub{font-family:Montserrat,Arial;font-weight:700;color:var(--blue);font-size:clamp(15px,2.4cqw,28px);text-align:center;line-height:1.3;margin:0}
+.nslide .lockup{max-width:min(34%,320px);height:auto}
+@media (prefers-reduced-motion:reduce){.nslide .tv{transition:none}.nslide .col,.nslide .rowv{transition:none}}
+</style>
+<script src="../assets/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to slides</a>
+<header class="deck-top">
+  <a class="back" href="../index.html">Home</a>
+  <a class="back" href="../modules/module-12.html">← Module page</a>
+  <p class="deck-name">Media, Narratives, and Representation</p>
+  <div class="deck-tools">
+    <button type="button" class="tool-btn" id="narrToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Narration</button>
+    <button type="button" class="tool-btn" id="notesToggle" aria-expanded="false" aria-controls="notesPanel">Notes &amp; transcript</button>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="Lecture slides: Media, Narratives, and Representation">
+<section class="slide nslide cover" id="s1" data-kind="cover" data-audio="audio/module-12/slide-01.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Media, Narratives, and Representation</h2>
+<div class="scene">
+  <img class="lockup" src="../assets/img/RMCH_Primary_Horizontal_Color_web.png" alt="Refugees and Migrants in Our Common Home">
+  <h1 class="cover-title">Media, Narratives,<br>and Representation</h1>
+  <p class="cover-sub tv rise" data-t="1.5">How does the story of migration get told — and what happens when it is told badly?</p>
+  <div class="chiprow tv rise" data-t="4"><span class="chip">Narratives &amp; media bias</span><span class="chip gc">How coverage shapes opinion</span><span class="chip oc">Reading the news critically</span></div>
+  <div class="lbl" style="letter-spacing:.14em;font-weight:600">MOTHER CABRINI GLOBAL MIGRATION ACADEMY · NARRATIVES &amp; ETHICS</div>
+</div>
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The way migration is covered in the news, discussed on social media, and represented in political speech has enormous consequences for policy, for social cohesion, and for the people being discussed. This module examines how media frame migration, what research shows about the effects of negative imagery and securitizing language on public attitudes, how misinformation circulates, and what better alternatives look like. We look at racialized hierarchies in refugee representation, the psychology of selective exposure to hostile media, and the relationship between narrative and policy.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s2" data-kind="visual" data-audio="audio/module-12/slide-02.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 2 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-02.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>To understand how migration is represented in public discourse, we need a clear framework. Media framing theory, developed by Erving Goffman and systematized by Robert Entman, argues that the way information is presented shapes interpretation at least as powerfully as the factual content itself. What is emphasized, what is left out, what metaphors are used, whose voices are given authority—these choices constitute a frame that tells audiences not just what happened, but how to feel about it and what to do about it. Research on media coverage of migration across Europe and North America has identified four dominant frames that recur across national contexts. The security or threat frame uses spatial metaphors of invasion—floods, waves, hordes—to construct migration as an overwhelming, uncontrollable force threatening the host society.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s3" data-kind="visual" data-audio="audio/module-12/slide-03.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 3 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-03.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Media framing is not just about aesthetics; it has documented psychological effects. Research by Adrian Luders and colleagues, published in the European Journal of Social Psychology in two thousand nineteen, showed through a laboratory experiment that frustrated psychological needs, particularly needs for security, belonging, and predictability, drive people to selectively expose themselves to negative media coverage of refugees, which then reinforces their hostile attitudes, which drives them to seek more negative coverage. This is a vicious cycle with important implications. Media effects on migration attitudes are not simply about what people read once, but about how repeated exposure to negative framing interacts with underlying psychological needs to create increasingly entrenched positions.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s4" data-kind="visual" data-audio="audio/module-12/slide-04.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 4 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-04.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The visual dimension of migration coverage is particularly powerful because photographs operate on emotional and cognitive registers that text cannot fully reach. Inari Saki and Jari Martikainen&#x27;s two thousand twenty-one content analysis of one thousand four hundred seventy-three newspaper photographs from Finnish, German, and Hungarian publications during the two thousand fifteen to two thousand sixteen European migration situation provides an exceptionally detailed taxonomy of how visual rhetoric works. They identified six strategies: massifying, which erases individual identity by showing undifferentiated crowds; criminalizing, which associates migrants with police confrontations and security infrastructure; demonizing, which uses visual cues, dark imagery, aggressive postures to construct migrants as threatening; spectacularizing, which frames migration as an exceptional crisis; victimizing, which constructs migrants as passive, helpless sufferers dependent on rescue; and normalizing, which shows migrants in everyday humanizing contexts.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s5" data-kind="visual" data-audio="audio/module-12/slide-05.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 5 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-05.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The political use of migration categories in media coverage is one of the clearest examples of how language functions as policy. When British tabloids shifted their coverage of people crossing the Mediterranean from calling them refugees to migrants in two thousand and fifteen, the linguistic change was not merely descriptive. It was a political act that shaped policy responses, changed public attitudes, and influenced legislative debate. Crawley and Sklparis&#x27; categorical fetishism critique applies as much to media discourse as to legal categories. The refugee-migrant binary in European media coverage creates a hierarchy of worthiness in which genuine refugees deserve protection while mere migrants do not, a distinction that their interviews revealed was empirically incoherent when applied to actual people crossing the Mediterranean.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s6" data-kind="visual" data-audio="audio/module-12/slide-06.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 6 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-06.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Migration is one of the most misinformation-prone subjects in contemporary political discourse. False claims about immigrants&#x27; criminal behavior, their use of welfare and public services, their health status, and their supposed plan to demographically replace native populations circulate at scale on social media and through politically motivated pseudo-news operations. These are not minor inaccuracies—they shape public opinion and electoral outcomes. One of the most persistent migration myths is that immigrants commit crime at higher rates than native-born citizens. The research evidence across the United States, Germany, the United Kingdom, Australia, and other major host countries consistently shows the opposite: immigrants, including undocumented immigrants, commit serious crimes at lower rates than native-born citizens.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s7" data-kind="visual" data-audio="audio/module-12/slide-07.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 7 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-07.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The concept of securitization developed by Barry Buzan, Ole Waever, and Jaap de Wilde in their 1998 framework describes the process by which political actors move an issue from the realm of ordinary politics, where competing interests are balanced through democratic deliberation, to the realm of existential security threat, where emergency measures are justified and normal rules are suspended. Migration has been extensively securitized in European and North American political discourse, particularly since 2001 and more intensively since 2015. The consequences are significant. Once migration is framed as an existential threat rather than a policy challenge, exceptional enforcement measures—militarizing borders, suspending asylum procedures, detaining asylum seekers—become politically legitimized in ways that would otherwise be unacceptable.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s8" data-kind="visual" data-audio="audio/module-12/slide-08.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 8 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-08.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>If dominant media framing is the problem, what does better coverage look like? Solutions journalism, a framework developed by the Solutions Journalism Network and practiced by a growing number of newsrooms, deliberately covers not just the problem but the response, documenting what is working, what is failing, and why. Applied to migration, solutions journalism might cover a successful integration program in a German city, a refugee-led cooperative business in Uganda, or a municipal government that found effective ways to extend services to undocumented residents—stories that exist but are systematically undercovered relative to conflict and crisis. Human interest and narrative journalism—covering individual people&#x27;s lives, names, families, and stories—produces humanizing effects that statistical data alone cannot achieve.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s9" data-kind="visual" data-audio="audio/module-12/slide-09.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 9 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-09.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>One of the most important meta-questions in migration media analysis is whether neutral coverage is even possible and whether it is always desirable. Traditional journalism ethics centers on objectivity and balance, presenting multiple perspectives without taking sides. But in migration coverage, strict balance creates a specific problem. Presenting empirical findings from peer-reviewed research alongside false claims from political actors as if they are equally valid produces misinformation through the form of journalistic neutrality. This is what philosophers of science and science communicators call false equivalence. When a study finds that immigrants commit serious crimes at lower rates than native-born citizens, presenting this alongside a politician&#x27;s claim that immigrants bring crime without qualification implies that these are equally supported positions and systematically misleads audiences about the actual evidence.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s10" data-kind="visual" data-audio="audio/module-12/slide-10.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 10 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-10.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The 2022 Ukrainian refugee response in Europe provided one of the most analytically clear demonstrations of racialized media framing in recent history. Zogata Kush, Obrink Hobzova, and Sekiera&#x27;s 2023 study in the Journal of Refugee Studies analyzed how Polish and Czech media covered Ukrainian refugees in the weeks after the February 2022 invasion and identified a set of discursive mechanisms that constructed Ukrainians as uniquely deserving of protection. Cultural and civilizational proximity, these are people just like us, was a prominent element. Christian religious identity provided another axis of similarity. Whiteness was in some cases explicitly invoked by journalists and commentators as a marker of similarity.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s11" data-kind="visual" data-audio="audio/module-12/slide-11.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 11 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-11.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The module&#x27;s signature experience is a media comparison analysis, and this slide provides the analytical framework for conducting it rigorously. The goal is to take the framing theory and empirical research from this module and apply them to specific real media texts. The basic design involves selecting three sources covering the same migration event, a mainstream newspaper or broadcast outlet, a tabloid or populist outlet, and a community, ethnic, or NGO publication, and analyzing each along the same dimensions. Who is speaking in this story? Whose voices are quoted as authorities? What is the dominant frame? Security threat, economic burden, humanitarian victim, cultural contribution? What specific language choices and metaphors are employed? What images are selected, and what visual strategies do they use from the Saki Martikainen taxonomy?</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s12" data-kind="visual" data-audio="audio/module-12/slide-12.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 12 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-12.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>The research in this module draws on multiple methods and produces a convergent picture. Saki and Martikainen&#x27;s content analysis of nearly one thousand five hundred newspaper photographs from Finnish, German, and Hungarian outlets found that massifying and spectacularizing visual strategies, those that show crowds and construct migration as a crisis event, appeared in more than sixty percent of the images sampled. Mosso and colleagues&#x27; twenty twenty-one experiment with two hundred Italian participants found that exposure to negative immigration rhetoric in mass media measurably increased both self-reported in-group favoritism and physiological hostility measures compared to a neutral control condition, demonstrating that media effects operate on the body as well as on stated opinions.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s13" data-kind="visual" data-audio="audio/module-12/slide-13.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 13 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-13.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>Media and narrative shape public perception and policy in ways that are well-documented and consequential. The research in this module, from Ludas&#x27; vicious cycle to Mosso&#x27;s physiological effects to Skinner&#x27;s partisan polarization to Sacchi and Martikainen&#x27;s visual analysis to Zogata-Kush&#x27;s racialized deservingness taxonomy, establishes with empirical rigor what critical theorists had long argued: migration coverage is not neutral documentation but a system of meaning-making with real political and human consequences. The discussion questions in this module ask students to take the next step from analysis to responsibility.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s14" data-kind="visual" data-audio="audio/module-12/slide-14.mp3">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 14 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-14.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<h3>Narration transcript</h3><p>This module has demonstrated with empirical rigor that migration media coverage is not a neutral relay of facts, but a powerful system of meaning-making that shapes public attitudes, political choices, and ultimately the lives of the people it covers. The vicious cycle of media effects, frustrated needs, selective exposure, reinforced hostility, more selective exposure suggests that simple fact-checking and correction are insufficient responses to migration misinformation. The language analysis, refugee versus migrant, undocumented versus illegal, reminds us that words are not merely descriptions but interventions in political reality. The visual analysis from Saki and Martikainen gives us a vocabulary for examining photographs with the same analytical rigor we apply to texts.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s15" data-kind="visual">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 15 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-15.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<p>No narration on this slide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s16" data-kind="visual">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 16 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-16.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<p>No narration on this slide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section>
+<section class="slide nslide" id="s17" data-kind="visual">
+<div class="segbar"><i class="g"></i><i class="b"></i><i class="o"></i><i class="y"></i><i class="p"></i><i class="sp"></i></div>
+<h2 class="sr-only">Slide 17 of 17</h2>
+<img class="slideimg" src="img/module-12/slide-17.png" alt="">
+<aside class="slide-notes print-notes" hidden>
+<p>No narration on this slide.</p>
+</aside>
+<div class="segbot"><i class="b"></i><i class="g"></i><i class="o"></i><i class="p"></i></div>
+</section></main>
+
+<div class="notes-panel" id="notesPanel" hidden tabindex="-1" role="region" aria-label="Slide notes and transcript"></div>
+
+<nav class="deck-nav" aria-label="Slide navigation">
+  <div class="deck-progress" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+  <button type="button" class="nav-btn" id="prevBtn">← Previous</button>
+  <span class="deck-counter" id="deckCounter">1 / 25</span>
+  <button type="button" class="nav-btn" id="nextBtn">Next →</button>
+</nav>
+<p class="deck-foot-note">Mother Cabrini Global Migration Academy · Refugees &amp; Migrants in Our Common Home — Villanova University · Keyboard: ← → to navigate, N for notes</p>
+<div class="sr-only" role="status" aria-live="polite" id="announcer"></div>
+<audio id="narrPlayer" preload="none"></audio>
+<script src="../assets/js/deck.js"></script>
+<script>
+/* Native slide engine — narration-synced video-style scenes.
+   Every element with data-t (and optional data-tend) is fully visible in [t, tend).
+   Final state = t→infinity (elements without data-tend). Narration OFF, reduced
+   motion, print, and audio-ended all show the final state. Timings estimated from
+   the word-for-word transcripts — edit data-t/data-tend attributes to fine-tune. */
+(function(){
+  'use strict';
+  var player = document.getElementById('narrPlayer');
+  var narrBtn = document.getElementById('narrToggle');
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.nslide'));
+
+  function applySec(sec, t){
+    sec.querySelectorAll('[data-t]').forEach(function(el){
+      var bt = parseFloat(el.getAttribute('data-t'));
+      var te = el.getAttribute('data-tend');
+      var on = (t === Infinity) ? (te === null) : (t >= bt && (te === null || t < parseFloat(te)));
+      el.classList.toggle('on', on);
+      var hot = el.getAttribute('data-hot');
+      if (hot){ var hr = hot.split('~'); el.classList.toggle('hot', t !== Infinity && t >= parseFloat(hr[0]) && t < parseFloat(hr[1])); }
+    });
+    sec.querySelectorAll('.grow-group').forEach(function(g){
+      g.setAttribute('data-n', g.querySelectorAll('.col.on').length);
+    });
+    sec.querySelectorAll('[data-count]').forEach(function(c){
+      var st = parseFloat(c.getAttribute('data-start'));
+      var target = parseFloat(c.getAttribute('data-count'));
+      var dec = parseInt(c.getAttribute('data-dec')||'0');
+      var frac = (t === Infinity) ? 1 : Math.min(1, Math.max(0,(t-st)/1.4));
+      c.textContent = (target*frac).toFixed(dec) + (c.getAttribute('data-suffix')||'');
+    });
+  }
+  function narrOn(){ return narrBtn && narrBtn.getAttribute('aria-pressed') === 'true'; }
+  function active(){ return document.querySelector('.nslide.active'); }
+
+  // final state everywhere at load
+  slides.forEach(function(s){ applySec(s, Infinity); });
+  if (reduced || !player) return;
+
+  player.addEventListener('timeupdate', function(){
+    var a = active(); if (!a) return;
+    if (narrOn() && a.getAttribute('data-audio') && player.src.indexOf(a.getAttribute('data-audio').replace('audio/','')) !== -1){
+      applySec(a, player.currentTime);
+    }
+  });
+  player.addEventListener('seeked', function(){ var a=active(); if(a && narrOn()) applySec(a, player.currentTime); });
+  player.addEventListener('ended', function(){ var a=active(); if(a) applySec(a, Infinity); });
+  if (narrBtn) narrBtn.addEventListener('click', function(){
+    setTimeout(function(){
+      var a = active(); if (!a) return;
+      applySec(a, narrOn() ? player.currentTime || 0 : Infinity);
+    }, 60);
+  });
+  // when a slide becomes active: start from 0 if narration on, else final state
+  slides.forEach(function(sec){
+    new MutationObserver(function(){
+      if (sec.classList.contains('active')) applySec(sec, narrOn() && sec.getAttribute('data-audio') ? 0 : Infinity);
+    }).observe(sec, {attributes:true, attributeFilter:['class']});
+  });
+  window.__nApply = function(id, t){ var el = document.getElementById(id); if (el) applySec(el, t === -1 ? Infinity : t); };
+  window.addEventListener('beforeprint', function(){ slides.forEach(function(s){ applySec(s, Infinity); }); });
+})();
+</script>
+<script>
+document.querySelectorAll('.pgrid').forEach(function(g){
+  for (var i=0;i<100;i++){
+    var el = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx', 6+(i%20)*10.6); el.setAttribute('cy', 8+Math.floor(i/20)*17);
+    el.setAttribute('r', 4.2);
+    el.setAttribute('fill', (i===7||i===33||i===61||i===88) ? '#EC7006' : '#B9CFDE');
+    g.appendChild(el);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* Global Migration 101 — accessible slide engine (no dependencies)
+/* Mother Cabrini Global Migration Academy — accessible slide engine (no dependencies)
    Keyboard: ←/→/PageUp/PageDown navigate, Home/End jump, N toggles notes.
    Deep links: #/5 opens slide 5. Narration audio per slide (optional). */
 (function () {
