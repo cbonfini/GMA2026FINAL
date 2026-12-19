@@ -59,7 +59,8 @@
       '<p id="gma-gate-err" style="margin:10px 0 0;font-size:.85rem;color:#B3261E;display:none">That passcode isn&rsquo;t right &mdash; check with the course team.</p>' +
       '<p style="margin:14px 0 0;font-size:.88rem;color:#33332E;background:#FFF8E8;border:1px solid #F1DFAE;border-radius:10px;padding:10px 14px">Don&rsquo;t have the passcode? <a href="https://villanova.az1.qualtrics.com/jfe/form/SV_5yvqyXNXeb7opx4" target="_blank" rel="noopener" style="color:#8A5C00;font-weight:700">Register to use this curriculum &rarr;</a></p>' +
       '<p style="margin:14px 0 0;font-size:.84rem;color:#55524B;border-top:1px solid #EFEBE2;padding-top:14px"><a href="' + p + 'modules/module-01.html" style="color:#1D6E9E">Module 1 is open to everyone &rarr;</a><br>' +
-      '<a href="' + p + 'index.html" style="color:#55524B">&larr; Back to the course home</a></p>' +
+      '<a href="' + p + 'index.html" style="color:#55524B">&larr; Back to the course home</a><br>' +
+      'For help or technical assistance, please reach out to <a href="mailto:globalmigration@villanova.edu" style="color:#1D6E9E">globalmigration@villanova.edu</a></p>' +
       '</div>';
     document.body.appendChild(g);
     var input = document.getElementById('gma-gate-input');
